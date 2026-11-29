@@ -172,3 +172,5 @@
 {"kind":"lock","date":"2026-11-28","capturedAt":"2026-11-29T01:13:57Z","team":"franchise-12","teamName":"sup fam | Crashed for Caleb","k":"478.p.10595","n":"Caleb Wilson","slot":"IL","st":"O","il":"injured","game":"Q1 9:20, 6-7 vs IND","gs":"live","pos":["PF"],"flags":[],"pre":{"st":"O","at":"2026-11-29T01:09:57Z"},"ie":1}
 {"kind":"lock","date":"2026-11-28","capturedAt":"2026-11-29T01:13:57Z","team":"franchise-12","teamName":"sup fam | Crashed for Caleb","k":"478.p.10452","n":"Kasparas Jakučionis","slot":"IL","st":"O","il":"injured","game":"Q1 9:53, 2-0 vs OKC","gs":"live","pos":["PG","SG"],"flags":[],"pre":{"st":"O","at":"2026-11-29T01:09:57Z"},"ie":0}
 {"kind":"state","date":"2026-11-28","capturedAt":"2026-11-29T01:17:57Z","p":"5012","n":"Damian Lillard","team":"franchise-02","slot":"BN","st":"O","g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-11-28","capturedAt":"2026-11-29T01:21:57Z","p":"5197","n":"Rudy Gobert","team":"franchise-15","slot":"Util","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-11-28","capturedAt":"2026-11-29T01:21:57Z","p":"6395","n":"LaMelo Ball","team":"franchise-07","slot":"BN","st":"O","g":null,"pos":["PG"]}
