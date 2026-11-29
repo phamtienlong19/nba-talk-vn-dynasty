@@ -184,3 +184,8 @@
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:17:08Z","p":"6164","n":"Ja Morant","team":"franchise-10","slot":"G","st":null,"g":"6:00 pm vs NOP","pos":["PG"]}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:17:08Z","p":"6216","n":"Jordan Poole","team":"franchise-10","slot":"Util","st":null,"g":"6:00 pm @ POR","pos":["PG","SG"]}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:17:08Z","p":"6733","n":"Moussa Diabaté","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:25:08Z","p":"4840","n":"Kyrie Irving","team":"franchise-02","slot":"SG","st":"P","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:25:08Z","p":"10510","n":"Dylan Cardwell","team":"franchise-02","slot":"PF","st":null,"g":"9:00 pm vs MIN","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:25:08Z","p":"5324","n":"Zach LaVine","team":"franchise-02","slot":"IL","st":"O","g":"9:00 pm vs MIN","pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:25:08Z","p":"6163","n":"Zion Williamson","team":"franchise-02","slot":"IL","st":"O","g":"6:00 pm @ POR","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:25:08Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"IL","st":null,"g":null,"pos":["PF","C"]}
