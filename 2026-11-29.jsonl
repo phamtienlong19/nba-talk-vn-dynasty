@@ -101,3 +101,7 @@
 {"kind":"lock","date":"2026-11-29","capturedAt":"2026-11-29T20:44:14Z","team":"franchise-16","teamName":"T T| Kratos Dynasty","k":"478.p.10279","n":"Jaylon Tyson","slot":"--","st":null,"il":null,"game":"Q1 10:36, 4-3 vs MIA","gs":"live","pos":["SG","SF","PF"],"flags":[],"pre":{"st":null,"at":"2026-11-29T20:40:14Z"},"ie":0}
 {"kind":"lock","date":"2026-11-29","capturedAt":"2026-11-29T20:44:14Z","team":"franchise-07","teamName":"Maxfixe","k":"478.p.10312","n":"Pelle Larsson","slot":"F","st":null,"il":null,"game":"Q1 10:36, 4-4 @ CLE","gs":"live","pos":["SG","SF"],"flags":[],"pre":{"st":null,"at":"2026-11-29T20:40:14Z"},"ie":0}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T20:48:14Z","p":"5185","n":"Giannis Antetokounmpo","team":"franchise-03","slot":"F","st":"Q","g":"Q1 8:47, 11-7 @ CLE","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T20:52:14Z","p":"6267","n":"Max Strus","team":"franchise-11","slot":"F","st":null,"g":"8:30 pm @ GSW","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T20:52:14Z","p":"5159","n":"Kentavious Caldwell-Pope","team":"franchise-11","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T20:52:14Z","p":"6755","n":"AJ Green","team":"franchise-11","slot":"--","st":null,"g":null,"pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T20:52:14Z","p":"6017","n":"Mo Bamba","team":"franchise-01","slot":"FC","st":null,"g":"5:00 pm vs PHX","pos":["C"]}
