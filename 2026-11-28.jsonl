@@ -193,3 +193,4 @@
 {"kind":"lock","date":"2026-11-28","capturedAt":"2026-11-29T01:41:58Z","team":"franchise-12","teamName":"sup fam | Crashed for Caleb","k":"478.p.10108","n":"Amen Thompson","slot":"SG","st":null,"il":null,"game":"Q1 11:17, 0-3 vs PHI","gs":"live","pos":["PG","SG"],"flags":[],"pre":{"st":null,"at":"2026-11-29T01:37:57Z"},"ie":0}
 {"kind":"state","date":"2026-11-28","capturedAt":"2026-11-29T02:21:57Z","p":"10089","n":"Jalen Slawson","team":"franchise-07","slot":"SF","st":"O","g":"Q3 8:16, 64-57 @ CHI","pos":["SF","PF"]}
 {"kind":"state","date":"2026-11-28","capturedAt":"2026-11-29T02:41:57Z","p":"5471","n":"Myles Turner","team":"franchise-03","slot":"C","st":"Q","g":"Q3 :01.0, 92-82 vs OKC","pos":["C"]}
+{"kind":"gap","date":"2026-11-28","capturedAt":"2026-11-29T03:31:15Z","from":"2026-11-29T02:58:48Z","to":"2026-11-29T03:31:15Z"}
