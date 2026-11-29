@@ -1,6 +1,6 @@
 # Review Packet
 
-Generated: 2026-11-29T15:49:59Z
+Generated: 2026-11-25T15:38:02Z
 
 ## Task
 Active Task
@@ -9,8 +9,8 @@ Active Task
 READY_FOR_REVIEW
 
 ## Git
-Branch: fix/red-runs
-Commit: 311b915
+Branch: fix/my-team-highlight-flake
+Commit: ee8239f
 Base: main
 Working tree: dirty
 
@@ -27,23 +27,12 @@ Fingerprint: FRESH
 
 ## Changes
 ```
- ai_exchange/IMPLEMENTATION_REPORT.md               |  11 +-
- ai_exchange/REVIEW_PACKET.md                       |  10 +-
- data/2026-27/standings/index.json                  |  38 ++-
- .../snapshots/ST-20261125T090200Z-e8ea16ed.json    | 271 +++++++++++++++++++++
- .../snapshots/ST-20261126T090200Z-2ef81fc5.json    | 271 +++++++++++++++++++++
- .../snapshots/ST-20261127T090200Z-4d13e520.json    | 271 +++++++++++++++++++++
- .../snapshots/ST-20261128T090100Z-d3849ff0.json    | 271 +++++++++++++++++++++
- data/yahoo/player_registry.json                    |  63 ++---
- data/yahoo/player_status.json                      |  74 +++---
- index.html                                         |   4 +-
- tests/test_scenario_rendering.py                   |   1 +
- 11 files changed, 1215 insertions(+), 70 deletions(-)
+
 ```
 
 ## Validation
 - site validation: PASS
-- tests: PASS (full run, 1009 ran, 2 skipped, at 311b915 with uncommitted changes)
+- tests: PASS (named run, 58 ran, 2 skipped, at ee8239f with uncommitted changes)
 - Yahoo refresh: last local snapshot: draft_analysis_2026-10-05T032730Z.json
 - live HTTP: OK
 
@@ -53,17 +42,7 @@ Cap snapshot: 131-178
 Yahoo source timestamp: 2026-10-05T03:27:30Z
 
 ## Files Changed
-- ai_exchange/IMPLEMENTATION_REPORT.md
-- ai_exchange/REVIEW_PACKET.md
-- data/2026-27/standings/index.json
-- data/2026-27/standings/snapshots/ST-20261125T090200Z-e8ea16ed.json
-- data/2026-27/standings/snapshots/ST-20261126T090200Z-2ef81fc5.json
-- data/2026-27/standings/snapshots/ST-20261127T090200Z-4d13e520.json
-- data/2026-27/standings/snapshots/ST-20261128T090100Z-d3849ff0.json
-- data/yahoo/player_registry.json
-- data/yahoo/player_status.json
-- index.html
-- tests/test_scenario_rendering.py
+(none)
 
 ## Issues
 - New manual workflow `Update Yahoo Rosters` (`.github/workflows/update-yahoo-rosters.yml`), authorised by the owner on 2026-10-20 (this replaces the earlier "no Yahoo credentials in Actions" rule for this one workflow). Setup, run and failure guide: `docs/YAHOO_ROSTER_WORKFLOW.md`.
@@ -76,4 +55,4 @@ Yahoo source timestamp: 2026-10-05T03:27:30Z
 - Set the secret and repo settings (docs/YAHOO_ROSTER_WORKFLOW.md), then run the workflow once from main.
 
 ## Suggested Next Step
-Open/update the PR from `fix/red-runs` if not already done, then request human/ChatGPT review of this packet.
+Open/update the PR from `fix/my-team-highlight-flake` if not already done, then request human/ChatGPT review of this packet.
