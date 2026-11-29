@@ -1,6 +1,6 @@
 # Review Packet
 
-Generated: 2026-11-25T15:38:02Z
+Generated: 2026-11-29T15:33:25Z
 
 ## Task
 Active Task
@@ -9,8 +9,8 @@ Active Task
 READY_FOR_REVIEW
 
 ## Git
-Branch: fix/my-team-highlight-flake
-Commit: ee8239f
+Branch: fix/roster-pickups
+Commit: 4fe9085
 Base: main
 Working tree: dirty
 
@@ -27,12 +27,31 @@ Fingerprint: FRESH
 
 ## Changes
 ```
-
+ .github/workflows/update-yahoo-rosters.yml         |  12 +-
+ CLAUDE.md                                          |   4 +-
+ ai_exchange/IMPLEMENTATION_REPORT.md               |  11 +-
+ ai_exchange/REVIEW_PACKET.md                       |  10 +-
+ data/2026-27/season_transactions.json              |  10 +-
+ data/2026-27/standings/index.json                  |  38 ++-
+ .../snapshots/ST-20261125T090200Z-e8ea16ed.json    | 271 +++++++++++++++++++++
+ .../snapshots/ST-20261126T090200Z-2ef81fc5.json    | 271 +++++++++++++++++++++
+ .../snapshots/ST-20261127T090200Z-4d13e520.json    | 271 +++++++++++++++++++++
+ .../snapshots/ST-20261128T090100Z-d3849ff0.json    | 271 +++++++++++++++++++++
+ data/yahoo/player_registry.json                    | 111 +++++----
+ data/yahoo/player_status.json                      |  76 +++---
+ docs/YAHOO_ROSTER_WORKFLOW.md                      |  18 +-
+ index.html                                         |   4 +-
+ scripts/update_yahoo_rosters.py                    |  61 ++++-
+ scripts/yahoo_transactions.py                      | 179 ++++++++++++++
+ tests/test_scenario_rendering.py                   |   1 +
+ tests/test_update_yahoo_rosters.py                 |  62 ++++-
+ tests/test_yahoo_transactions.py                   | 146 +++++++++++
+ 19 files changed, 1715 insertions(+), 112 deletions(-)
 ```
 
 ## Validation
 - site validation: PASS
-- tests: PASS (named run, 58 ran, 2 skipped, at ee8239f with uncommitted changes)
+- tests: PASS (named run, 188 ran, 0 skipped, at 89d0ba2 with uncommitted changes, NOT this commit)
 - Yahoo refresh: last local snapshot: draft_analysis_2026-10-05T032730Z.json
 - live HTTP: OK
 
@@ -42,7 +61,25 @@ Cap snapshot: 131-178
 Yahoo source timestamp: 2026-10-05T03:27:30Z
 
 ## Files Changed
-(none)
+- .github/workflows/update-yahoo-rosters.yml
+- CLAUDE.md
+- ai_exchange/IMPLEMENTATION_REPORT.md
+- ai_exchange/REVIEW_PACKET.md
+- data/2026-27/season_transactions.json
+- data/2026-27/standings/index.json
+- data/2026-27/standings/snapshots/ST-20261125T090200Z-e8ea16ed.json
+- data/2026-27/standings/snapshots/ST-20261126T090200Z-2ef81fc5.json
+- data/2026-27/standings/snapshots/ST-20261127T090200Z-4d13e520.json
+- data/2026-27/standings/snapshots/ST-20261128T090100Z-d3849ff0.json
+- data/yahoo/player_registry.json
+- data/yahoo/player_status.json
+- docs/YAHOO_ROSTER_WORKFLOW.md
+- index.html
+- scripts/update_yahoo_rosters.py
+- scripts/yahoo_transactions.py
+- tests/test_scenario_rendering.py
+- tests/test_update_yahoo_rosters.py
+- tests/test_yahoo_transactions.py
 
 ## Issues
 - New manual workflow `Update Yahoo Rosters` (`.github/workflows/update-yahoo-rosters.yml`), authorised by the owner on 2026-10-20 (this replaces the earlier "no Yahoo credentials in Actions" rule for this one workflow). Setup, run and failure guide: `docs/YAHOO_ROSTER_WORKFLOW.md`.
@@ -55,4 +92,4 @@ Yahoo source timestamp: 2026-10-05T03:27:30Z
 - Set the secret and repo settings (docs/YAHOO_ROSTER_WORKFLOW.md), then run the workflow once from main.
 
 ## Suggested Next Step
-Open/update the PR from `fix/my-team-highlight-flake` if not already done, then request human/ChatGPT review of this packet.
+Open/update the PR from `fix/roster-pickups` if not already done, then request human/ChatGPT review of this packet.

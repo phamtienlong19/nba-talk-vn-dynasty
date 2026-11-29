@@ -24,6 +24,7 @@ import update_yahoo_rosters as up  # noqa: E402
 import yahoo_rosters as yr  # noqa: E402
 from test_season_ops import TempData  # noqa: E402
 from test_yahoo_rosters import LOGIN_PAGE, REFERENCE  # noqa: E402
+from test_yahoo_transactions import moves as txmoves, page as txpage, trade as txtrade  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOW = os.path.join(ROOT, ".github", "workflows", "update-yahoo-rosters.yml")
@@ -39,11 +40,13 @@ class PageFetcher:
     """Serves each team page rendered from an observation (slot, status, NBA team and positions included)."""
     method = "fake"
 
-    def __init__(self, obs, overrides=None):
-        self.obs, self.overrides, self.urls = obs, overrides or {}, []
+    def __init__(self, obs, overrides=None, log=None):
+        self.obs, self.overrides, self.urls, self.log = obs, overrides or {}, [], log
 
     def get(self, url):
         self.urls.append(url)
+        if "/transactions?" in url:                                   # Yahoo's transaction log: unreadable unless a test supplies it
+            return (503, url, "") if self.log is None else (200, url, self.log if url.endswith("count=0") else txpage("<tr><td>No recent transactions</td></tr>"))
         tid = int(url.rstrip("/").split("/")[-1])
         if tid in self.overrides:
             return self.overrides[tid]
@@ -84,11 +87,11 @@ class RunCase(unittest.TestCase):
 
     clock = 0
 
-    def run_update(self, td, obs, apply=False, overrides=None, out=None):
+    def run_update(self, td, obs, apply=False, overrides=None, out=None, log=None):
         out = out or os.path.join(td.root, "out")
         RunCase.clock += 1                                               # every run is one minute later than the last
         now = f"2026-10-20T14:{RunCase.clock % 60:02d}:00Z" if RunCase.clock < 60 else "2026-10-20T15:00:00Z"
-        return up.run(self.cfg, PageFetcher(obs, overrides), out, data_dir=td.dir, apply=apply, delay=0, now=now), out
+        return up.run(self.cfg, PageFetcher(obs, overrides, log), out, data_dir=td.dir, apply=apply, delay=0, now=now), out
 
     def snapshot_files(self, td):
         return sorted(os.listdir(os.path.join(td.dir, "rosters", "snapshots")))
@@ -187,6 +190,51 @@ class TestOutcomes(RunCase):
             self.assertEqual(up.protected_files(td.dir), before)
             self.assertEqual(len(self.snapshot_files(td)), 1)                                    # no snapshot written
             self.assertEqual(ss._load(os.path.join(td.dir, "rosters", "index.json"))["current"], "snapshots/RS-2026-10-14-DRAFT-NIGHT.json")
+
+    @staticmethod
+    def untraded():
+        """A player on Bsy (Yahoo team 8) at draft night and in the capture whom no recorded trade moves: only the log can explain him leaving."""
+        owned = {r["playerKey"] for r in ss._load(os.path.join(ss.DATA_DIR, "rosters", "snapshots", "RS-2026-10-14-DRAFT-NIGHT.json"))["teams"]["franchise-01"]}
+        traded = {a.get("playerKey") for t in ss._load(ss.TXN_PATH)["transactions"] for a in t["assets"]}
+        traded |= {a.get("playerKey") for t in ss._load(os.path.join(ss.DATA_DIR, "trades.json"))["trades"] for a in t.get("assets", ())}
+        return next(p for p in team(reference(), 8)["players"] if f"478.p.{p['playerId']}" in owned - traded)
+
+    def test_dropped_then_picked_up_is_not_a_conflict_and_merges_itself(self):
+        who = self.untraded()
+        pid, name = who["playerId"], who["name"]
+        # dropped by Bsy (team 8) and claimed by sup fam (16), both after the draft-night rosters the first run starts from
+        log = txpage(txmoves(16, "Oct 19, 6:00 pm", (pid, "Waiver")), txmoves(8, "Oct 17, 6:00 pm", (pid, " To Waivers")))
+        with TempData() as td:
+            res, _ = self.run_update(td, move(reference(), pid, 16), apply=True, log=log)
+            self.assertEqual((res["outcome"], res["exit"]), ("READY", 0), res["report"][:1500])
+            self.assertTrue(res["automerge"])
+            self.assertIn("## Moves explained by Yahoo's transaction log", res["report"])
+            self.assertIn(f"- {name}: dropped by **Bsy** 17 Oct 18:00 PT → added by **sup fam** 19 Oct 18:00 PT", res["report"])
+            self.assertIn("pickups of dropped players: **1**", res["report"])
+            self.assertEqual(ss.season_state(td.si())["playerOwner"][f"478.p.{pid}"], "franchise-12")
+        with TempData() as td:                                                                     # the same log, but older than the rosters we hold
+            self.run_update(td, reference(), apply=True)
+            res, _ = self.run_update(td, move(reference(), pid, 16), apply=True, log=log)
+            self.assertEqual(res["outcome"], "CONFLICT")
+
+    def test_a_trade_in_the_log_or_an_unreadable_log_stays_a_conflict(self):
+        who = self.untraded()
+        pid = who["playerId"]
+        traded = txpage(txtrade("Oct 19, 6:00 pm", [(16, [pid]), (8, ["1"])]))
+        for log, unreadable in ((traded, False), (None, True)):
+            with TempData() as td:
+                before = up.protected_files(td.dir)
+                res, _ = self.run_update(td, move(reference(), pid, 16), apply=True, log=log)
+                self.assertEqual(res["outcome"], "CONFLICT")
+                self.assertIn(f"ownership change not in the ledger: {who['name']}", res["report"])
+                self.assertEqual("could not be used" in res["report"], unreadable)
+                self.assertEqual(up.protected_files(td.dir), before)
+
+    def test_the_log_is_not_read_when_nobody_changed_team(self):
+        with TempData() as td:
+            fetcher = PageFetcher(reference())
+            up.run(self.cfg, fetcher, os.path.join(td.root, "out"), data_dir=td.dir, delay=0, now="2026-10-20T14:00:00Z")
+            self.assertFalse([u for u in fetcher.urls if "transactions" in u])
 
     def test_completed_trade_yahoo_does_not_show_is_a_conflict(self):
         with TempData() as td:
@@ -396,6 +444,7 @@ class TestAutoMergeGuard(unittest.TestCase):
         self.assertFalse(up.automerge_ok("NO_CHANGE", self.D))
         self.assertFalse(up.automerge_ok("READY", dict(self.D, changedTeam=[{"player": "x"}])))
         self.assertFalse(up.automerge_ok("READY", dict(self.D, added=[1] * (up.AUTOMERGE_MAX_CHANGES + 1))))     # looks like a broken page
+        self.assertFalse(up.automerge_ok("READY", dict(self.D, pickups=[1] * up.AUTOMERGE_MAX_CHANGES)))          # pickups count towards the limit
 
 
 class TestFreshnessPill(unittest.TestCase):
@@ -481,6 +530,11 @@ class TestWorkflowFile(unittest.TestCase):
         self.assertIn("python3 -m unittest discover -s tests", nightly)
         self.assertIn("tests-red", nightly)
         self.assertIn("schedule:", nightly)
+
+    def test_a_changed_conflict_list_is_commented_so_github_notifies(self):
+        step = self.yml.split('name: Open or refresh the "needs attention" issue')[1].split('- name: Close the')[0]
+        self.assertIn('gh issue comment "$n"', step)
+        self.assertIn('if [ "$old" != "$new" ]', step)
 
     def test_installs_only_what_the_scraper_needs(self):
         with open(os.path.join(ROOT, "requirements-yahoo-rosters.txt"), encoding="utf-8") as f:

@@ -3,7 +3,7 @@ name: Update Yahoo Rosters
 # Every 3 hours (anonymous http engine, no Yahoo credentials) and on demand. Reads league 85092's 16 Yahoo team pages
 # (GET only), validates them, reconciles them with the official rosters through the existing reviewed-import code, and
 # either opens a pull request or publishes a review report. It never pushes to main. A READY update that is only
-# adds / drops / IL moves / statuses is queued for auto-merge once its checks pass (scripts/update_yahoo_rosters.py
+# adds / drops (pickups of dropped players included, read from Yahoo's transaction log) / IL moves / statuses is queued for auto-merge once its checks pass (scripts/update_yahoo_rosters.py
 # automerge_ok); anything else, and every CONFLICT or FAILED run (which opens an issue), waits for a human.
 # Setup and usage: docs/YAHOO_ROSTER_WORKFLOW.md
 
@@ -148,7 +148,7 @@ jobs:
           {
             echo "> PR from the **Update Yahoo Rosters** workflow: [run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) (opened with $opener)."
             if [ "$AUTOMERGE" = "true" ]; then
-              echo "> Only free-agent adds / drops, IL moves and statuses changed: this PR is queued to merge itself once its checks pass."
+              echo "> Only adds / drops (pickups of dropped players included), IL moves and statuses changed: this PR is queued to merge itself once its checks pass."
             else
               echo "> It is not merged automatically. Review the report, then merge or close. Tests and validation passed in the run."
             fi
@@ -187,7 +187,15 @@ jobs:
           } > artifacts/issue-body.md
           n=$(gh issue list --label roster-refresh --state open --json number --jq '.[0].number')
           if [ -n "$n" ]; then
+            # An edited body notifies nobody: comment when the list of things to decide changes.
+            conflicts() { tr -d '\r' | sed -n '/^## Unresolved discrepancies/,/^## Adds/p' | grep '^- ' || true; }
+            old=$(gh issue view "$n" --json body --jq .body | conflicts)
+            new=$(conflicts < artifacts/issue-body.md)
             gh issue edit "$n" --body-file artifacts/issue-body.md
+            if [ "$old" != "$new" ]; then
+              printf 'What needs a decision changed ([run %s](%s)):\n\n%s\n' "$GITHUB_RUN_ID" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "${new:-see the issue description}" > artifacts/issue-comment.md
+              gh issue comment "$n" --body-file artifacts/issue-comment.md
+            fi
           else
             gh issue create --title "Roster refresh needs attention" --label roster-refresh --body-file artifacts/issue-body.md
           fi

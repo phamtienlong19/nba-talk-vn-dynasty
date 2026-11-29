@@ -1,9 +1,15 @@
-# Fix: "my team" highlight waited for a drawn frame
+# Unblock the roster update (issue #252)
 
-`main`'s macOS check failed on 2026-11-24 and again on 2026-11-25 (after roster PR #248) on
-`test_my_team_is_highlighted_across_cap_draft_and_synthetic_views`; the roster data was not the cause.
+Official rosters stopped at `RS-2026-11-25-4753be37`: any player on a different team than the last snapshot was a CONFLICT, and four such
+changes were drops followed by pickups. One open conflict froze the baseline, so later moves piled up.
 
-- Cause: `scheduleMine` re-applied the highlight on `requestAnimationFrame`, which headless Chrome may not fire before the test reads the page.
-- Fix: it uses a 16 ms timer (`index.html`).
-- Test: now disables animation frames, so it fails every time if the highlight depends on one again (reproduced the CI failure locally before the fix).
-- Run: `test_scenario_rendering` (58 tests, 2 skipped) and `./validate.sh`. Full suite left to CI.
+- `scripts/yahoo_transactions.py` (new): reads Yahoo's public transaction log (adds, drops, waiver claims, processed and vetoed trades).
+- `scripts/update_yahoo_rosters.py`: a team change the log shows as drop-then-pickup is a pickup (reported with times, auto-merge eligible,
+  counted in the 40-change limit). A trade, a gap or an unreadable log stays a CONFLICT.
+- `PROP-2026-006` (Walter / Bassey) is `VOID`: Yahoo shows it vetoed, 27 Nov 23:26 US Pacific.
+- The roster issue now gets a comment when the list of things to decide changes.
+- Owner decision (2026-11-29) recorded in `CLAUDE.md` and `docs/YAHOO_ROSTER_WORKFLOW.md`.
+
+Checked: dry run against live Yahoo (2026-11-29 15:29Z) is READY with four pickups (Brook Lopez, Gordon, Poole, Hauser), 54 changes, so the
+catch-up PR waits for the owner. On that caught-up data: `./validate.sh` and the full suite (1022 run, 2 skipped). Nothing from the dry run
+is committed.
