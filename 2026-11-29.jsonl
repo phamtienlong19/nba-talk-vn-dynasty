@@ -24,3 +24,16 @@
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:16:37Z","p":"6016","n":"Trae Young","team":"franchise-02","slot":"BN","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:16:37Z","p":"5727","n":"Fred VanVleet","team":"franchise-02","slot":"BN","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:16:37Z","p":"6747","n":"Jabari Walker","team":"franchise-02","slot":"BN","st":null,"g":null,"pos":["PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"6548","n":"Josh Giddey","team":"franchise-09","slot":"BN","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"5602","n":"Jaylen Brown","team":"franchise-09","slot":"IL","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"10092","n":"Jaime Jaquez Jr.","team":"franchise-02","slot":"IL","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"6218","n":"Kevin Porter Jr.","team":"franchise-10","slot":"BN","st":"Q","g":"6:00 pm @ DET","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"5840","n":"Kyle Kuzma","team":"franchise-13","slot":"SF","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"10095","n":"Anthony Black","team":"franchise-06","slot":"IL","st":"Q","g":"6:00 pm @ DET","pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"3704","n":"LeBron James","team":"franchise-14","slot":"PF","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"6256","n":"Dean Wade","team":"franchise-14","slot":"IL","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"6175","n":"Tyler Herro","team":"franchise-07","slot":"BN","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"5294","n":"Joel Embiid","team":"franchise-07","slot":"BN","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"10089","n":"Jalen Slawson","team":"franchise-07","slot":"--","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"IL","st":"Q","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T09:31:37Z","p":"10452","n":"Kasparas Jakučionis","team":"franchise-12","slot":"IL","st":"Q","g":null,"pos":["PG","SG"]}
