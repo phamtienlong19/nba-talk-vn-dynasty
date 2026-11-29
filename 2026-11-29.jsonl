@@ -195,3 +195,5 @@
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:57:09Z","p":"10092","n":"Jaime Jaquez Jr.","team":"franchise-02","slot":"BN","st":null,"g":null,"pos":["SG","SF","PF"]}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T22:57:09Z","p":"5840","n":"Kyle Kuzma","team":"franchise-13","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T23:01:10Z","p":"6275","n":"Caleb Martin","team":"franchise-14","slot":"BN","st":"D","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T23:09:10Z","p":"4840","n":"Kyrie Irving","team":"franchise-02","slot":"SG","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-29","capturedAt":"2026-11-29T23:09:10Z","p":"6226","n":"Daniel Gafford","team":"franchise-10","slot":"BN","st":"Q","g":null,"pos":["C"]}
