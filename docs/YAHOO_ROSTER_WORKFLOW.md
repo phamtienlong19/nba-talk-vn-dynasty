@@ -14,13 +14,19 @@ importer (`scripts/import_rosters.py`). It adds no scraper and no ownership mode
 
 | Outcome | Meaning | What you get |
 |---|---|---|
-| `READY` | only adds, drops, IL moves and status changes | a **pull request** with the snapshot and regenerated site, and the report as its description. If only free-agent adds / drops, IL moves and statuses changed (and no more than 40 of them), it is queued to **auto-merge** once its checks pass; otherwise it waits for you |
-| `CONFLICT` | needs a human: a player on a different team than ours (not a recorded completed trade), a completed trade Yahoo does not show, any import-blocking problem | the report only; **canonical data is not modified**; the run shows a warning and a **GitHub issue** (label `roster-refresh`) is opened, then closed by the first run that recovers |
+| `READY` | only adds, drops, pickups of dropped players, IL moves and status changes | a **pull request** with the snapshot and regenerated site, and the report as its description. If only adds / drops (pickups included), IL moves and statuses changed (and no more than 40 of them), it is queued to **auto-merge** once its checks pass; otherwise it waits for you |
+| `CONFLICT` | needs a human: a player on a different team than ours (not a recorded completed trade, and not a drop followed by a pickup in Yahoo's log), a completed trade Yahoo does not show, any import-blocking problem | the report only; **canonical data is not modified**; the run shows a warning and a **GitHub issue** (label `roster-refresh`) is opened, then closed by the first run that recovers |
 | `NO_CHANGE` | Yahoo matches the verified snapshot, or only lineup slots moved (bench ↔ active) | no PR, but the **compliance checks still run**: the report lists any anti-tank, IL and roster findings (a count, plus a run annotation), so a no-change run doubles as a weekly check |
 | `FAILED` | see step 2 | the report says why and how to fix it, plus the same issue |
 
-An unexplained ownership change is always a `CONFLICT`: record the trade in `data/2026-27/season_transactions.json`
-first (a human decision), then run again. The workflow never creates a transaction and never overrides history.
+### A player on a different team
+
+The run then reads Yahoo's public transaction log (`scripts/yahoo_transactions.py`, anonymous GETs, only when somebody changed
+team). If the log shows our team **dropping** the player and Yahoo's team **picking him up** (free agent or waivers), with no trade
+in between and all of it after the verified rosters, it is a **pickup**: listed in the report with both times, imported like any
+add or drop (owner decision, 2026-11-29). Everything else, including an unreadable log, is a `CONFLICT`: record the trade in
+`data/2026-27/season_transactions.json` first (a human decision), then run again. The workflow never creates a transaction and
+never overrides history. While a conflict is open, the issue gets a comment each time the list of things to decide changes.
 
 ## The report
 
@@ -61,10 +67,10 @@ treat GitHub's datacenter addresses differently from yours, which is why the sig
 - `schedule: "17,47 * * * *"` (two slots an hour; GitHub drops many scheduled triggers, measured 2026-11-16: 23 runs in 181 h against a nominal 3 h, so the real cadence was a median 8 h) runs the workflow with `engine=http` and *Open a PR* on. A `NO_CHANGE` run is silent. The site's roster pill
   turns amber after 12 h and red after 48 h without a newer snapshot, so a stalled schedule is visible to everyone.
 - **Auto-merge** is requested with `gh pr merge --auto --squash` only when `automerge_ok` (`scripts/update_yahoo_rosters.py`) says so:
-  outcome `READY`, no ownership change, and at most 40 adds + drops + IL moves in one capture (a bigger swing looks like a broken
+  outcome `READY`, no ownership change other than pickups, and at most 40 adds + drops + pickups + IL moves in one capture (a bigger swing looks like a broken
   Yahoo page). The path guard (only roster data and the generated page changed) and `./validate.sh` + the unit tests have already
   passed in the run. GitHub merges only after the repository's required checks are green.
-- **Never auto-merged** (a human decides): any `CONFLICT`, any ownership change, trades, standings, cap-snapshot promotion, anything
+- **Never auto-merged** (a human decides): any `CONFLICT`, any other ownership change, trades, standings, cap-snapshot promotion, anything
   touching files outside the roster data. A bad merge is reverted with a normal `git revert` PR.
 - **One-time repository settings** (the workflow cannot change these): Settings → General → *Allow auto-merge*; Settings → Branches →
   protect `main` and require the `validate` status check, otherwise auto-merge has nothing to wait for and merges at once.

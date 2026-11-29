@@ -67,7 +67,9 @@ Exception (owner decision, 2026-10-30): the scheduled **Update Yahoo Rosters** w
 only changes roster data / the generated page, has no ownership change and passes validation and tests
 (`docs/YAHOO_ROSTER_WORKFLOW.md`). Extended (owner decision, 2026-11-24) to the scheduled **Update Yahoo Standings** and **Update Player Metadata**
 workflows under the same conditions (`READY`/changed, only their own data files and the generated page, validation and
-tests passed, PR checks green; `docs/BOT_PRS.md`). Anything else (ownership change, CONFLICT, a newly changed Yahoo cap
+tests passed, PR checks green; `docs/BOT_PRS.md`). A player on a different team counts as an add and a drop, not an
+ownership change, when Yahoo's transaction log shows our team dropping him and the other team picking him up with no trade in between (owner
+decision, 2026-11-29; `docs/YAHOO_ROSTER_WORKFLOW.md`). Anything else (ownership change, CONFLICT, a newly changed Yahoo cap
 snapshot promoted to official) still waits for a human. Agents in a session still never merge.
 
 Software/agents may surface evidence and propose changes. Humans

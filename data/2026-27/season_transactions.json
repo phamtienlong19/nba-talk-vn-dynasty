@@ -332,7 +332,7 @@
     {
       "txnId": "PROP-2026-006",
       "type": "TRADE",
-      "status": "AGREED",
+      "status": "VOID",
       "label": "LONG CON ↔ BZ",
       "participants": [
         "franchise-04",
@@ -360,12 +360,18 @@
         "described": "Walter to Bz; Bassey to LC",
         "verified": "Roster snapshot RS-2026-11-25-e9bdd027 (2026-11-25T04:10:51Z) and the roster feed read of 2026-11-25T10:11:24Z: LC (franchise-04) owns Ja'Kobe Walter and Bz (franchise-15) owns Charles Bassey, so the described direction is executable."
       },
-      "note": "Pending trade, shown in the Trade Lab only; nothing is applied until it is processed in Yahoo and recorded COMPLETED. Cap, roster and cooldown results are computed by the Trade Lab, not decided here.",
+      "note": "Vetoed on Yahoo, 27 Nov 2026. Never applied.",
       "source": "League owner in chat, 2026-11-25: 'log this pending trade on trade lab: ja'kobe walter to bz, bassey to lc'.",
       "statusHistory": [
         {
           "status": "AGREED",
           "at": "2026-11-25T00:00:00Z"
+        },
+        {
+          "status": "VOID",
+          "at": "2026-11-27",
+          "by": "Yahoo transaction log",
+          "note": "Vetoed: Yahoo's public transaction log shows 'Vetoed Trade' for both players, 27 Nov 23:26 US Pacific (read 2026-11-29). Nothing was applied."
         }
       ]
     }

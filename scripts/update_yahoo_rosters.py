@@ -13,11 +13,15 @@ Outcomes (written to $GITHUB_OUTPUT as `outcome`):
              Exit 1. Nothing is written except the report.
   NO_CHANGE  nothing material changed: Yahoo matches the verified snapshot, or differs only in lineup-slot moves (bench <->
              active), which do not affect ownership, payroll, IL labels or the checks. Exit 0, no PR.
-  CONFLICT   the capture cannot be imported without a human decision: an ownership change that is not a recorded completed
-             transaction, a completed transaction Yahoo does not reflect, or any import-blocking problem. Exit 0; the report
-             is the deliverable and canonical data is NOT modified.
-  READY      only adds / drops / lineup / IL / status changes remain. With --apply the snapshot is committed and the site
-             regenerated, in the working tree only (the workflow puts it in a PR).
+  CONFLICT   the capture cannot be imported without a human decision: an ownership change that is neither a recorded completed
+             transaction nor a drop followed by a pickup in Yahoo's transaction log, a completed transaction Yahoo does not
+             reflect, or any import-blocking problem. Exit 0; the report is the deliverable and canonical data is NOT modified.
+  READY      only adds / drops / pickups / lineup / IL / status changes remain. With --apply the snapshot is committed, in the
+             working tree only (the workflow puts it in a PR).
+
+A player on a different team than ours is read from Yahoo's public transaction log (yahoo_transactions.py): dropped by our
+team, then picked up by Yahoo's, with no trade in between, counts as a pickup (owner decision 2026-11-29). If the log cannot be
+read, or says anything else, it stays a CONFLICT.
 
 Payroll is the existing top-9 frozen-salary rule over ALL owned players, IL included; IL labels are kept in the output.
 Frozen salaries, the keeper freeze, the ledger and historical snapshots are never written (checked by hash on --apply).
@@ -37,6 +41,7 @@ import import_rosters as ir  # noqa: E402
 import league_state as ls  # noqa: E402
 import season_state as ss  # noqa: E402
 import yahoo_rosters as yr  # noqa: E402
+import yahoo_transactions as yt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTOMERGE_MAX_CHANGES = 40  # adds + drops + IL moves in one capture; a bigger swing looks like a bad page, not a week of pickups
@@ -96,9 +101,36 @@ def _canonical_key(si, aliases, team_row):
 
 def automerge_ok(outcome, d) -> bool:
     """May the workflow merge this PR itself once its checks pass? Only a READY capture whose whole change is free-agent
-    adds / drops, IL moves and statuses (READY already excludes ownership changes, unreflected trades and import-blocking
-    problems) and is small enough to look like real activity rather than a broken page. Everything else waits for a human."""
-    return outcome == "READY" and not d["changedTeam"] and len(d["added"]) + len(d["dropped"]) + len(d["ilMoves"]) <= AUTOMERGE_MAX_CHANGES
+    adds / drops (a pickup of a dropped player included), IL moves and statuses (READY already excludes every other ownership
+    change, unreflected trades and import-blocking problems) and is small enough to look like real activity rather than a
+    broken page. Everything else waits for a human."""
+    changes = len(d["added"]) + len(d["dropped"]) + len(d.get("pickups", ())) + len(d["ilMoves"])
+    return outcome == "READY" and not d["changedTeam"] and changes <= AUTOMERGE_MAX_CHANGES
+
+
+def explain_pickups(cfg, fetcher, si, d, since, until, delay=None) -> str:
+    """Move the team changes that Yahoo's log shows as drop-then-pickup from d["changedTeam"] to d["pickups"].
+    -> why the log could not be used ("" = it was read, or nothing needed it)."""
+    d.setdefault("pickups", [])
+    if not d["changedTeam"]:
+        return ""
+    try:
+        events = yt.fetch_events(cfg, fetcher, since, delay)
+    except yt.TransactionsError as e:
+        return str(e)
+    team_map, _ = ir.load_maps(si["dataDir"])
+    yahoo_team = {si["shorts"][yr.franchise_for(cfg, team_map, t)]: t for t in cfg["teamIds"] if yr.franchise_for(cfg, team_map, t)}
+    left = []
+    for x in d["changedTeam"]:
+        key = x["key"] if ".p." in x["key"] else (si["extraPlayers"].get(x["key"]) or {}).get("yahooPlayerKey") or ""
+        chain = key and yt.explain_move(events, key.split(".p.")[-1], yahoo_team.get(x["from"]), yahoo_team.get(x["to"]), since, until)
+        if chain:
+            x["steps"] = chain
+            d["pickups"].append(x)
+        else:
+            left.append(x)
+    d["changedTeam"] = left
+    return ""
 
 
 def double_checks(si_new, aliases, obs, snap, baseline_checks, new_state) -> dict:
@@ -210,7 +242,8 @@ def build_report(outcome, obs, check, rec, dc, si, baseline, new_state, conflict
     d = rec["diff"]
     L += ["", "## Summary", "",
           f"- ownership adds (on Yahoo only): **{len(d['added'])}** · drops (ours only): **{len(d['dropped'])}** · "
-          f"team changes: **{len(d['changedTeam'])}** · IL moves: {len(d['ilMoves'])} · lineup-only: {len(d['lineupOnly'])} · unchanged: {d['unchanged']}",
+          f"pickups of dropped players: **{len(d.get('pickups', ()))}** · team changes: **{len(d['changedTeam'])}** · IL moves: {len(d['ilMoves'])} · "
+          f"lineup-only: {len(d['lineupOnly'])} · unchanged: {d['unchanged']}",
           "- salaries: frozen (`salary_freeze.json` is never written); payroll = top 9 of ALL owned players, **IL included**; "
           f"unlisted players are $0 by league rule ({len(rec['report'].get('unlisted', []))} new)"]
     if conflicts:
@@ -235,6 +268,13 @@ def build_report(outcome, obs, check, rec, dc, si, baseline, new_state, conflict
                     L.append(f"- {x['player']} → {x['team']}{tag(x['key'])}")
                 else:
                     L.append(f"- {x['player']} ({x['team']}) — {x['note']}")
+    if d.get("pickups"):
+        L += ["", "## Moves explained by Yahoo's transaction log (dropped, then picked up)", ""]
+        for x in d["pickups"]:
+            drop, add = x["steps"][0], x["steps"][-1]
+            L.append(f"- {x['player']}: dropped by **{x['from']}** {yt.pacific(drop['at'])} → added by **{x['to']}** {yt.pacific(add['at'])}")
+    if d.get("logProblem"):
+        L += ["", f"Yahoo's transaction log could not be used to explain team changes: {d['logProblem']}"]
     if d["ilMoves"]:
         L += ["", "## IL moves (payroll unchanged: IL players count like anyone else)", ""]
         L += [f"- {x['player']} ({x['team']}): {x['from']} → {x['to']}" for x in d["ilMoves"]]
@@ -308,6 +348,7 @@ def run(cfg, fetcher, out_dir, data_dir=ss.DATA_DIR, apply=False, regenerate=Fal
     if snap["digest"] == si["rosterSnapshot"]["digest"]:
         return finish("NO_CHANGE", no_change_report(obs, si2, dc, f"Yahoo matches the current verified snapshot "
                                                     f"`{si['rosterSnapshot']['snapshotId']}`. Nothing to do.", run_info), 0)
+    d["logProblem"] = explain_pickups(cfg, fetcher, si, d, si["rosterSnapshot"]["verifiedAt"], snap["verifiedAt"], delay)
     conflicts = []
     for b in rec["report"]["blocking"]:
         conflicts.append(f"import-blocking {b['code']}: {b.get('team', '')} {b.get('detail')}".replace("  ", " "))
@@ -319,7 +360,7 @@ def run(cfg, fetcher, out_dir, data_dir=ss.DATA_DIR, apply=False, regenerate=Fal
         conflicts.append("Yahoo matches an OLDER verified snapshot exactly (a reverted state): needs a human look")
     new_status = {r["playerKey"]: r["status"] for rows in snap["teams"].values() for r in rows if r.get("status")}
     status_changed = new_status != {k: v for k, v in baseline["status"].items() if k in new_state["playerOwner"]}
-    material = bool(d["added"] or d["dropped"] or d["changedTeam"] or d["ilMoves"] or status_changed or rec["report"].get("unlisted"))
+    material = bool(d["added"] or d["dropped"] or d["pickups"] or d["changedTeam"] or d["ilMoves"] or status_changed or rec["report"].get("unlisted"))
     if not conflicts and not material:  # lineup-slot churn only: not worth a snapshot or a PR
         return finish("NO_CHANGE", no_change_report(
             obs, si2, dc, f"Ownership, IL labels and statuses match the current verified snapshot `{si['rosterSnapshot']['snapshotId']}`; "
