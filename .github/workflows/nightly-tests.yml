@@ -24,7 +24,7 @@ jobs:
       - name: Validate and run every test
         run: |
           ./validate.sh
-          python3 -m unittest discover -s tests 2>&1 | tee test-output.txt
+          python3 scripts/run_tests.py -j 4 --chrome 2 2>&1 | tee test-output.txt
           exit "${PIPESTATUS[0]}"
       - name: Open or refresh the "tests red" issue
         if: failure()
@@ -36,7 +36,7 @@ jobs:
             echo "The nightly full test run on main failed ([run $GITHUB_RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))."
             echo
             echo '```'
-            grep -E "^(FAIL|ERROR):|^Ran |^FAILED" test-output.txt | head -40 || true
+            grep -E "^(FAIL|ERROR):|^Ran |^FAILED|^failing" test-output.txt | head -40 || true
             echo '```'
           } > issue-body.md
           n=$(gh issue list --label tests-red --state open --json number --jq '.[0].number')

@@ -89,15 +89,16 @@ def fill(doc, full, ids) -> int:
 
 
 def agreement(doc, date, rows) -> tuple:
-    """(lines compared, lines equal) between the team-page lines `doc` holds for a day and the one-day list's rows for it. Minutes are left out
-    (the two pages round them differently)."""
+    """(lines compared, lines equal) between the team-page lines `doc` holds for a day and the one-day list's rows for it. Is it the same day? A line
+    counts as equal when the opponent and the shooting (FG, FT) agree. Minutes are left out (the two pages round them differently), and so are the
+    counting stats: Yahoo corrects rebounds and assists after the team page was read (22 October 2026: 5 of 34 lines, which refused the day forever)."""
     mine = {str(r["playerId"]): row_for(date, 0, r) for r in rows if r.get("playerId") is not None and played(r)}
     total = same = 0
     for pid, have in doc["p"].items():
         for x in have:
             if x[0] == date and x[1] is not None and pid in mine:
                 total += 1
-                same += x[4:15] == mine[pid][4:15]
+                same += x[2] == mine[pid][2] and x[4:8] == mine[pid][4:8]
     return total, same
 
 

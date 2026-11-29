@@ -53,7 +53,7 @@ jobs:
           python3 -m pip install -r requirements.txt
           python3 scripts/refresh_card_positions.py
           ./validate.sh
-          python3 -m unittest discover -s tests
+          python3 scripts/run_tests.py -j 4 --chrome 2   # every test; a browser-test class that fails is run once more, alone, before it counts
 
       - name: Only the metadata files and the generated page may have changed
         if: steps.refresh.outputs.changed == 'true' && env.APPLY == 'true'

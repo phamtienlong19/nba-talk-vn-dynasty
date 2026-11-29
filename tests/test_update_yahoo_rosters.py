@@ -478,7 +478,7 @@ class TestWorkflowFile(unittest.TestCase):
         step = self.yml.split('name: Open or refresh the "needs attention" issue')[1].split("env:")[0]
         self.assertIn("failure()", step)
         nightly = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "nightly-tests.yml"), encoding="utf-8").read()
-        self.assertIn("python3 -m unittest discover -s tests", nightly)
+        self.assertIn("python3 scripts/run_tests.py", nightly)                                    # every test, a flaky browser class retried once
         self.assertIn("tests-red", nightly)
         self.assertIn("schedule:", nightly)
 

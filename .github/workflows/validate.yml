@@ -35,7 +35,7 @@ jobs:
       # merges, so the browser UI suite (many minutes) would be most of the time a roster change takes to reach the site. main (after the merge) and the nightly
       # run still run everything.
       # scripts/run_tests.py: the same tests as `unittest discover`, several processes at once, only failures printed. At most 2 Chrome classes at once:
-      # the runners have 3-4 vCPUs. The nightly run stays on plain discover.
+      # the runners have 3-4 vCPUs. The nightly run and the data bots' gates use it too.
       - name: Run tests
         if: ${{ !startsWith(github.head_ref, 'automation/yahoo-rosters-') }}
         run: python3 scripts/run_tests.py -j 4 --chrome 2
