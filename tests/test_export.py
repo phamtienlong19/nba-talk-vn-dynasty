@@ -17,12 +17,24 @@ import test_scenario_rendering as tsr  # noqa: E402
 from _drive import drive_page  # noqa: E402
 
 INDEX = _site.INDEX
+# Exports do real asynchronous work (fonts, image decoding, canvas to PNG) while Chrome's clock here is virtual: under load the page's clock runs far ahead
+# of that work, so the limits are in virtual milliseconds and generous. An idle virtual minute costs next to nothing.
+PATIENT = 600000
+# A snapshot embeds the web fonts, which it downloads from Google at that moment: a real network wait that these tests do not need (they check what is
+# drawn, not the typeface) and that made them fail on a busy machine. Without the stylesheet link the page draws with its fallback fonts at once.
+WEB_FONTS = re.compile(r'<link href="https://fonts\.googleapis\.com/css2[^>]*>')
+
+
+def without_web_fonts(page):
+    out, n = WEB_FONTS.subn("", page)
+    assert n == 1, "the page no longer links its web fonts the way this test removes them"
+    return out
 
 
 @unittest.skipUnless(tsr._chrome(), "no Chrome")
 class TestExportHub(unittest.TestCase):
     def drive(self, body_js, qs="", wait=2500):
-        return drive_page(body_js, qs=qs, wait=wait, start=400, size="1000,1400", budget=60000)
+        return drive_page(body_js.replace("PATIENT_MS", str(PATIENT)), qs=qs, wait=wait, start=400, size="1000,1400", budget=2 * PATIENT, timeout=240, mutate=without_web_fonts)
 
     def test_the_hub_lists_exports_and_each_has_an_image_a_link_and_text(self):
         r = self.drive("""
@@ -40,7 +52,7 @@ class TestExportHub(unittest.TestCase):
           document.querySelector('#ex-hub .ex-item[data-ex=rosters]').click();
           waitFor(function(){var o=document.getElementById('chk-imgov'),i=o&&o.querySelector('img.imgov-img');return i&&i.naturalWidth;},function(){var ov=document.getElementById('chk-imgov');R.ov=!!ov;if(ov){
             R.tabs=ov.querySelectorAll('.imgov-t').length;var im=ov.querySelector('img.imgov-img');R.w=im.naturalWidth;R.h=im.naturalHeight;
-            R.btns=Array.prototype.map.call(ov.querySelectorAll('.imgov-b'),function(b){return b.textContent;});}R.__done=1;},30000);""", wait=35000)
+            R.btns=Array.prototype.map.call(ov.querySelectorAll('.imgov-b'),function(b){return b.textContent;});}R.__done=1;},PATIENT_MS);""", wait=PATIENT + 5000)
         self.assertTrue(r["ov"])
         self.assertEqual(r["tabs"], 4)                                                     # four teams an image, readable on a phone
         self.assertGreaterEqual(r["w"], 1080)
@@ -54,7 +66,7 @@ class TestExportHub(unittest.TestCase):
           cat.forEach(function(it){try{var pg=it.pages();if(!pg.length)R.bad.push(it.id+': empty');pg.forEach(function(p){if(!p.doc&&!p.cv)R.bad.push(it.id+': no doc');if(p.doc){var t=NBA_EXPORT.text(p.doc);if(!t||t.indexOf('undefined')>=0||t.indexOf('NaN')>=0)R.bad.push(it.id+': bad text');R.texts[it.id]=t;}});}catch(e){R.bad.push(it.id+': '+e);}});
           document.getElementById('tb-export').click();R.chips=document.querySelectorAll('#ex-hub .ex-teams .tp-btn').length;
           document.querySelector('#ex-hub .ex-teams .tp-btn').click();
-          waitFor(function(){return document.getElementById('chk-imgov');},function(){R.ov=!!document.getElementById('chk-imgov');R.__done=1;},30000);""", wait=35000)
+          waitFor(function(){return document.getElementById('chk-imgov');},function(){R.ov=!!document.getElementById('chk-imgov');R.__done=1;},PATIENT_MS);""", wait=PATIENT + 5000)
         for want in ("rosters", "cap", "trades", "il", "salaries", "picks"):
             self.assertIn(want, r["ids"])
         self.assertEqual(r["bad"], [])
@@ -66,8 +78,8 @@ class TestExportHub(unittest.TestCase):
         r = self.drive("""
           var it=NBA_EXPORT.catalog().filter(function(i){return i.id==='trade';})[0];R.has=!!it;
           if(it){document.getElementById('tb-export').click();document.querySelector('#ex-hub .ex-item[data-ex=trade]').click();
-            waitFor(function(){return document.getElementById('chk-imgov');},function(){var ov=document.getElementById('chk-imgov');R.tabs=ov?ov.querySelectorAll('.imgov-t').length:0;R.__done=1;},30000);}else R.__done=1;""",
-                       qs="?check=478.p.5432~franchise-01", wait=35000)
+            waitFor(function(){return document.getElementById('chk-imgov');},function(){var ov=document.getElementById('chk-imgov');R.tabs=ov?ov.querySelectorAll('.imgov-t').length:0;R.__done=1;},PATIENT_MS);}else R.__done=1;""",
+                       qs="?check=478.p.5432~franchise-01", wait=PATIENT + 5000)
         self.assertTrue(r["has"])
         self.assertEqual(r["tabs"], 4)                                                     # as on the page, proposal, teams after, both
 
@@ -138,8 +150,8 @@ class TestExportHub(unittest.TestCase):
           document.getElementById('tb-export').click();document.querySelector('#ex-hub .ex-item[data-ex=cap]').click();
           waitFor(function(){return document.getElementById('chk-imgov');},function(){var ov=document.getElementById('chk-imgov');R.name=ov.querySelector('a[download]').getAttribute('download');
             R.btns=Array.prototype.map.call(ov.querySelectorAll('.imgov-b'),function(b){return b.textContent;});R.full=!!ov.querySelector('.imgov-full');
-            R.alt=ov.querySelector('img').getAttribute('alt');R.__done=1;},30000);   /* a snapshot export takes a moment (fonts, layout) */
-          R.link=NBA_EXPORT.catalog().filter(function(i){return i.id==='cap';})[0].link();""", qs="?mode=scenario", wait=35000)
+            R.alt=ov.querySelector('img').getAttribute('alt');R.__done=1;},PATIENT_MS);   /* a snapshot export takes a moment (fonts, layout) */
+          R.link=NBA_EXPORT.catalog().filter(function(i){return i.id==='cap';})[0].link();""", qs="?mode=scenario", wait=PATIENT + 5000)
         self.assertRegex(r["name"], r"^cap-table-\d{4}-\d{2}-\d{2}\.png$")
         self.assertIn("Copy as list", r["btns"])
         self.assertTrue(r["full"])
@@ -168,7 +180,7 @@ class TestExportHub(unittest.TestCase):
           R.lineups=NBA_EXPORT.text(cat.filter(function(i){return i.id==='live-lineups';})[0].pages()[0].doc);
           R.hasSnap=['rosters','cap'].map(function(id){var it=cat.filter(function(i){return i.id===id;})[0];return !!(it&&it.pages()[0].snap);});
           var out={};var keys=Object.keys(specs).filter(function(k){return specs[k];});
-          Promise.all(keys.map(function(k){return NBA_EXPORT.snap(specs[k]).then(function(cv){out[k]=cv?[cv.width,cv.height]:null;});})).then(function(){R.out=out;R.__done=1;});""", wait=60000)
+          Promise.all(keys.map(function(k){return NBA_EXPORT.snap(specs[k]).then(function(cv){out[k]=cv?[cv.width,cv.height]:null;});})).then(function(){R.out=out;R.__done=1;});""", wait=PATIENT)
         self.assertEqual(r["hasSnap"], [True, True])
         self.assertIn("Current lineups", r["lineups"])
         for k, size in r["out"].items():
@@ -181,7 +193,7 @@ class TestExportHub(unittest.TestCase):
             r = self.drive("""
               var T0=NBA_NAV.D.teams[2];var el=[].filter.call(document.querySelectorAll('section.team-card'),function(c){var t=c.querySelector('.identity-tag');return t&&t.textContent.trim()===T0.short;})[0];
               R.found=!!el;NBA_EXPORT.snap(NBA_EXPORT.snapEl(el,430,'x')).then(function(cv){R.size=cv?[cv.width,cv.height]:null;
-                if(cv){var c=cv.getContext('2d'),d=c.getImageData(0,0,cv.width,Math.min(cv.height,600)).data,seen={};for(var i=0;i<d.length;i+=40){seen[d[i]+','+d[i+1]+','+d[i+2]]=1;}R.colours=Object.keys(seen).length;}R.__done=1;});""", qs=qs, wait=60000)
+                if(cv){var c=cv.getContext('2d'),d=c.getImageData(0,0,cv.width,Math.min(cv.height,600)).data,seen={};for(var i=0;i<d.length;i+=40){seen[d[i]+','+d[i+1]+','+d[i+2]]=1;}R.colours=Object.keys(seen).length;}R.__done=1;});""", qs=qs, wait=PATIENT)
             self.assertTrue(r["found"], qs)
             self.assertIsNotNone(r["size"], qs)
             self.assertGreater(r["size"][1], 800, qs)                                 # a roster card is tall; a blank frame was ~150px
@@ -196,6 +208,6 @@ class TestExportHub(unittest.TestCase):
             var c=cv.getContext('2d'),S=cv.width/300,y=Math.round((14+15)*S),row=c.getImageData(0,y,cv.width,1).data,red=0,blue=0;
             for(var i=0;i<row.length;i+=4){if(row[i]>200&&row[i+1]<60&&row[i+2]<60)red++;}
             var yb=Math.round((14+30+12+8)*S),rb=c.getImageData(0,yb,cv.width,1).data;for(var j=0;j<rb.length;j+=4){if(rb[j]<60&&rb[j+1]<60&&rb[j+2]>200)blue++;}
-            R.S=S;R.red=red/S;R.blue=blue/S;R.h=cv.height/S;R.__done=1;});""", wait=60000)
+            R.S=S;R.red=red/S;R.blue=blue/S;R.h=cv.height/S;R.__done=1;});""", wait=PATIENT)
         self.assertAlmostEqual(r["red"], 100, delta=3)                                    # border-box held: 100, not 120
         self.assertAlmostEqual(r["blue"], 22, delta=3)                                    # a 22px chip, not 28

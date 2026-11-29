@@ -15,12 +15,12 @@ import yahoo_player_days as ypd  # noqa: E402
 HEAD = ["", "Players", "Opp", "Roster Status", "GP*", "Pre-Season", "Current", "% Ros", "MIN*", "FGM/A*", "FG%", "FTM/A*", "FT%", "3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO", ""]
 
 
-def row(pid, pts=None, minutes="30", gp="1"):
+def row(pid, pts=None, minutes="30", gp="1", opp="vs TOR"):
     """One player row of the list; pts None = no game that day."""
     stats = ["-", "-/-", "-", "-/-", "-", "-", "-", "-", "-", "-", "-", "-"] if pts is None else \
             ["0", "0/0", "-", "0/0", "-", "0", "0", "0", "0", "0", "0", "0"] if minutes == "0" else \
             [minutes, "5/9", ".556", "1/2", ".500", "1", str(pts), "4", "3", "2", "1", "0"]
-    name = '<div><a class="name" data-ys-playerid="%s" title="P%s">P%s</a> <span>BOS - PG</span> <span>%s</span></div>' % (pid, pid, pid, "" if pts is None else "L, 99-101 vs TOR")
+    name = '<div><a class="name" data-ys-playerid="%s" title="P%s">P%s</a> <span>BOS - PG</span> <span>%s</span></div>' % (pid, pid, pid, "" if pts is None else "L, 99-101 " + opp)
     cells = ["", name, "MIA", "FA", "-" if pts is None else gp, "5", "-", "1%"] + stats + [""]
     return "<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in cells)
 
@@ -55,8 +55,8 @@ class TestParser(unittest.TestCase):
 
 class Fake:
     """`players` ids spread over pages; player 1 scores `pts[date]`."""
-    def __init__(self, pts, players=510, broken=()):
-        self.pts, self.players, self.broken, self.urls = pts, players, set(broken), []
+    def __init__(self, pts, players=510, broken=(), opp=None):
+        self.pts, self.players, self.broken, self.urls, self.opp = pts, players, set(broken), [], opp or {}
 
     def get(self, url):
         self.urls.append(url)
@@ -64,7 +64,7 @@ class Fake:
         if date in self.broken:
             return 503, url, ""
         ids = range(1, self.players + 1)[offset:offset + 25]
-        return 200, url, page([row(str(i), pts=self.pts[date] if i <= 12 else None) for i in ids])
+        return 200, url, page([row(str(i), pts=self.pts[date] if i <= 12 else None, opp=self.opp.get(date, "vs TOR")) for i in ids])
 
 
 def team_log(dates, pts):
@@ -110,10 +110,24 @@ class TestRun(unittest.TestCase):
     def test_a_day_that_disagrees_with_the_team_pages_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             self.setup_dir(d)
-            rc, out = self.run_in(d, Fake(dict(self.PTS, **{self.DATES[1]: 99})))
+            rc, out = self.run_in(d, Fake(self.PTS, opp={self.DATES[1]: "@ NYK"}))             # another day's games
             self.assertEqual(rc, 1)
             self.assertEqual(self.read(d, "days.json")["days"], [self.DATES[0], self.DATES[2]])
             self.assertTrue(any("refused" in x for x in out), out)
+
+    def test_later_stat_corrections_do_not_refuse_a_day(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.setup_dir(d)
+            rc, out = self.run_in(d, Fake(dict(self.PTS, **{self.DATES[1]: 99})))             # every line's counting stats were revised
+            self.assertEqual(rc, 0, out)
+            self.assertEqual(self.read(d, "days.json")["days"], self.DATES)
+
+    def test_agreement_is_judged_on_opponent_and_shooting(self):
+        log = team_log(self.DATES, self.PTS)
+        base = ypd.parse_page(page([row("2", pts=10)]))
+        self.assertEqual(pl.agreement(log, self.DATES[0], base), (1, 1))
+        for change in ({"fg": [6, 9]}, {"ft": [2, 2]}, {"game": "L, 99-101 @ NYK"}):
+            self.assertEqual(pl.agreement(log, self.DATES[0], [dict(base[0], **change)]), (1, 0), change)
 
     def test_a_short_list_or_a_failed_day_is_retried_next_time_never_invented(self):
         with tempfile.TemporaryDirectory() as d:
