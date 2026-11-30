@@ -113,3 +113,8 @@
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"C","st":null,"g":"7:00 pm @ CHA","pos":["PF","C"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5318","n":"Julius Randle","team":"franchise-12","slot":"FC","st":null,"g":"7:30 pm vs OKC","pos":["PF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10452","n":"Kasparas Jakučionis","team":"franchise-12","slot":"IL","st":null,"g":"8:00 pm vs SAS","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:47:19Z","p":"6216","n":"Jordan Poole","team":"franchise-10","slot":"PG","st":null,"g":"10:00 pm @ SAC","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:47:19Z","p":"5473","n":"Devin Booker","team":"franchise-10","slot":"SG","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:47:19Z","p":"6164","n":"Ja Morant","team":"franchise-10","slot":"G","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:47:19Z","p":"6218","n":"Kevin Porter Jr.","team":"franchise-10","slot":"BN","st":"O","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:47:19Z","p":"6073","n":"Duncan Robinson","team":"franchise-10","slot":"BN","st":"O","g":"7:00 pm vs DEN","pos":["SG","SF"]}
