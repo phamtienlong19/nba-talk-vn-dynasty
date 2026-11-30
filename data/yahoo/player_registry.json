@@ -313,11 +313,13 @@
    "playerKey": "478.p.10108",
    "name": "Amen Thompson",
    "nbaTeam": "HOU",
-   "displayPosition": "PG,SG",
+   "displayPosition": "PG,SG,SF",
    "eligiblePositions": [
     "PG",
     "SG",
     "G",
+    "SF",
+    "F",
     "Util"
    ],
    "projectedAuctionValue": 35.0,
@@ -2312,11 +2314,13 @@
    "playerKey": "478.p.10304",
    "name": "Ajay Mitchell",
    "nbaTeam": "OKC",
-   "displayPosition": "PG,SG",
+   "displayPosition": "PG,SG,SF",
    "eligiblePositions": [
     "PG",
     "SG",
     "G",
+    "SF",
+    "F",
     "Util"
    ],
    "projectedAuctionValue": 0.0,
@@ -6488,7 +6492,7 @@
    "playerId": "6569",
    "playerKey": "478.p.6569",
    "name": "Cam Thomas",
-   "nbaTeam": "MIL",
+   "nbaTeam": "UTA",
    "displayPosition": "PG,SG",
    "eligiblePositions": [
     "PG",
@@ -9550,5 +9554,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-11-29T23:13:11Z"
+ "metadataRefreshedAt": "2026-11-30T09:59:18Z"
 }
