@@ -181,3 +181,5 @@
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T21:19:55Z","p":"4892","n":"Klay Thompson","team":"franchise-01","slot":"Util","st":null,"g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T21:19:55Z","p":"10467","n":"Dylan Harper","team":"franchise-01","slot":"IL","st":"O","g":"8:00 pm @ MIL","pos":["PG","SG","SF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T21:35:21Z","p":"10570","n":"Allen Graves","team":"franchise-12","slot":"Util","st":"Q","g":null,"pos":["PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T21:50:21Z","p":"4892","n":"Klay Thompson","team":"franchise-01","slot":"SG","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T21:50:21Z","p":"5475","n":"Kelly Oubre Jr.","team":"franchise-01","slot":"Util","st":null,"g":null,"pos":["SF","PF"]}
