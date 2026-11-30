@@ -12,3 +12,104 @@
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T08:16:57Z","p":"10465","n":"Cedric Coward","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T08:16:57Z","p":"5475","n":"Kelly Oubre Jr.","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T08:16:57Z","p":"10622","n":"Ryan Conwell","team":"franchise-16","slot":null,"st":null,"g":null,"pos":["SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10588","n":"Mikel Brown Jr.","team":"franchise-04","slot":"PG","st":null,"g":"7:30 pm vs OKC","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6619","n":"Sam Hauser","team":"franchise-04","slot":"PF","st":null,"g":"8:00 pm @ DAL","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10599","n":"AJ Dybantsa","team":"franchise-04","slot":"FC","st":null,"g":"7:00 pm @ CHA","pos":["SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10582","n":"Darius Acuff Jr.","team":"franchise-04","slot":"Util","st":null,"g":"10:00 pm vs NOP","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6692","n":"Chet Holmgren","team":"franchise-04","slot":"IL","st":"O","g":"7:30 pm @ BKN","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6567","n":"Quentin Grimes","team":"franchise-16","slot":"SG","st":null,"g":"7:30 pm @ HOU","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5856","n":"Isaiah Hartenstein","team":"franchise-16","slot":"C","st":null,"g":"7:30 pm @ BKN","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10294","n":"Alex Sarr","team":"franchise-16","slot":"FC","st":null,"g":"7:00 pm @ CHA","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6701","n":"Ousmane Dieng","team":"franchise-16","slot":"Util","st":null,"g":"8:00 pm vs SAS","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5660","n":"Dejounte Murray","team":"franchise-16","slot":"IL","st":"O","g":"10:00 pm @ SAC","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10316","n":"Daniss Jenkins","team":"franchise-11","slot":"PG","st":null,"g":"7:00 pm vs DEN","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6606","n":"Austin Reaves","team":"franchise-11","slot":"SF","st":null,"g":"7:30 pm @ HOU","pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10094","n":"Victor Wembanyama","team":"franchise-11","slot":"FC","st":null,"g":"8:00 pm @ MIL","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10576","n":"Brayden Burries","team":"franchise-11","slot":"BN","st":null,"g":"8:00 pm vs SAS","pos":["SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10107","n":"Cason Wallace","team":"franchise-11","slot":"IL","st":"O","g":"7:30 pm @ BKN","pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6016","n":"Trae Young","team":"franchise-02","slot":"PG","st":null,"g":"7:00 pm @ CHA","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"4840","n":"Kyrie Irving","team":"franchise-02","slot":"SG","st":null,"g":"8:00 pm vs BOS","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5727","n":"Fred VanVleet","team":"franchise-02","slot":"G","st":null,"g":"7:30 pm vs LAL","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6403","n":"Devin Vassell","team":"franchise-02","slot":"SF","st":null,"g":"8:00 pm @ MIL","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10510","n":"Dylan Cardwell","team":"franchise-02","slot":"PF","st":null,"g":"10:00 pm vs NOP","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10092","n":"Jaime Jaquez Jr.","team":"franchise-02","slot":"F","st":null,"g":"8:00 pm vs SAS","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5324","n":"Zach LaVine","team":"franchise-02","slot":"IL","st":"O","g":"10:00 pm vs NOP","pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6163","n":"Zion Williamson","team":"franchise-02","slot":"IL","st":"O","g":"10:00 pm @ SAC","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5842","n":"Derrick White","team":"franchise-15","slot":"PG","st":null,"g":"8:00 pm @ DAL","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10288","n":"Reed Sheppard","team":"franchise-15","slot":"SG","st":null,"g":"7:30 pm vs LAL","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6441","n":"Isaiah Joe","team":"franchise-15","slot":"G","st":null,"g":"7:00 pm vs DEN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6269","n":"Javonte Green","team":"franchise-15","slot":"SF","st":null,"g":"7:00 pm vs DEN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6711","n":"Christian Braun","team":"franchise-15","slot":"PF","st":null,"g":"7:00 pm @ DET","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6712","n":"Walker Kessler","team":"franchise-15","slot":"FC","st":null,"g":"7:30 pm @ HOU","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10575","n":"Christian Anderson Jr.","team":"franchise-15","slot":"Util","st":null,"g":"7:00 pm vs WAS","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6702","n":"Jalen Williams","team":"franchise-15","slot":"IL","st":"O","g":"7:30 pm @ BKN","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6022","n":"Shai Gilgeous-Alexander","team":"franchise-13","slot":"PG","st":null,"g":"7:30 pm @ BKN","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6411","n":"Saddiq Bey","team":"franchise-13","slot":"F","st":null,"g":"10:00 pm @ SAC","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5840","n":"Kyle Kuzma","team":"franchise-13","slot":"BN","st":null,"g":"8:00 pm vs SAS","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10104","n":"Brandon Miller","team":"franchise-13","slot":"BN","st":null,"g":"7:00 pm vs WAS","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6512","n":"Cade Cunningham","team":"franchise-08","slot":"PG","st":"O","g":"7:00 pm vs DEN","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10099","n":"Bilal Coulibaly","team":"franchise-08","slot":"SG","st":null,"g":"7:00 pm @ CHA","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6173","n":"Cameron Johnson","team":"franchise-08","slot":"PF","st":null,"g":"7:00 pm @ DET","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6559","n":"Trey Murphy III","team":"franchise-08","slot":"F","st":null,"g":"10:00 pm @ SAC","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6693","n":"Jabari Smith Jr.","team":"franchise-08","slot":"BN","st":null,"g":"7:30 pm vs LAL","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6169","n":"Coby White","team":"franchise-14","slot":"PG","st":null,"g":"7:00 pm vs WAS","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6734","n":"Ryan Rollins","team":"franchise-14","slot":"G","st":null,"g":"8:00 pm vs SAS","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5754","n":"Alex Caruso","team":"franchise-14","slot":"SF","st":null,"g":"7:30 pm @ BKN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6275","n":"Caleb Martin","team":"franchise-14","slot":"PF","st":"D","g":"8:00 pm vs BOS","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6174","n":"P.J. Washington","team":"franchise-14","slot":"C","st":null,"g":"8:00 pm vs BOS","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"4244","n":"Kevin Durant","team":"franchise-14","slot":"FC","st":null,"g":"7:30 pm vs LAL","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6418","n":"Payton Pritchard","team":"franchise-14","slot":"Util","st":null,"g":"8:00 pm @ DAL","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6073","n":"Duncan Robinson","team":"franchise-10","slot":"SG","st":"O","g":"7:00 pm vs DEN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6216","n":"Jordan Poole","team":"franchise-10","slot":"G","st":null,"g":"10:00 pm @ SAC","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"SF","st":null,"g":"8:00 pm @ DAL","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6226","n":"Daniel Gafford","team":"franchise-10","slot":"C","st":"Q","g":"8:00 pm vs BOS","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10289","n":"Yves Missi","team":"franchise-10","slot":"FC","st":null,"g":"10:00 pm @ SAC","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10496","n":"Maxime Raynaud","team":"franchise-10","slot":"IL","st":"O","g":"10:00 pm vs NOP","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10450","n":"Kon Knueppel","team":"franchise-10","slot":"IL","st":"O","g":"7:00 pm vs WAS","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10440","n":"Jeremiah Fears","team":"franchise-05","slot":"SG","st":null,"g":"10:00 pm @ SAC","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10444","n":"Derik Queen","team":"franchise-05","slot":"C","st":null,"g":"10:00 pm @ SAC","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10579","n":"Aday Mara","team":"franchise-05","slot":"FC","st":"O","g":"7:30 pm @ BKN","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10572","n":"Morez Johnson Jr.","team":"franchise-05","slot":"BN","st":null,"g":"8:00 pm vs BOS","pos":["PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6571","n":"Day'Ron Sharpe","team":"franchise-05","slot":"BN","st":null,"g":"7:30 pm vs OKC","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6030","n":"Kevin Huerter","team":"franchise-06","slot":"G","st":null,"g":"7:00 pm vs DEN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6253","n":"Naz Reid","team":"franchise-06","slot":"C","st":null,"g":"7:00 pm vs WAS","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10276","n":"Jared McCain","team":"franchise-06","slot":"Util","st":null,"g":"7:30 pm @ BKN","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6707","n":"Tari Eason","team":"franchise-06","slot":"BN","st":null,"g":"7:30 pm vs LAL","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6025","n":"Michael Porter Jr.","team":"franchise-06","slot":"BN","st":null,"g":"7:30 pm vs OKC","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6703","n":"Jalen Duren","team":"franchise-06","slot":"IL","st":"O","g":"7:00 pm vs DEN","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5638","n":"Jamal Murray","team":"franchise-01","slot":"PG","st":null,"g":"7:00 pm @ DET","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10467","n":"Dylan Harper","team":"franchise-01","slot":"SG","st":null,"g":"8:00 pm @ MIL","pos":["PG","SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6208","n":"Matisse Thybulle","team":"franchise-01","slot":"G","st":null,"g":"7:30 pm @ HOU","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6032","n":"Grayson Allen","team":"franchise-01","slot":"SF","st":null,"g":"7:00 pm vs WAS","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6450","n":"Paul Reed","team":"franchise-01","slot":"PF","st":null,"g":"7:00 pm vs DEN","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5765","n":"Jayson Tatum","team":"franchise-01","slot":"F","st":null,"g":"8:00 pm @ DAL","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5352","n":"Nikola Jokić","team":"franchise-01","slot":"C","st":null,"g":"7:00 pm @ DET","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6733","n":"Moussa Diabaté","team":"franchise-01","slot":"Util","st":null,"g":"7:00 pm vs WAS","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10097","n":"Dereck Lively II","team":"franchise-01","slot":"IL","st":"O","g":"8:00 pm vs BOS","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5767","n":"De'Aaron Fox","team":"franchise-09","slot":"PG","st":null,"g":"8:00 pm @ MIL","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6014","n":"Luka Dončić","team":"franchise-09","slot":"SG","st":null,"g":"7:30 pm @ HOU","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"4614","n":"DeMar DeRozan","team":"franchise-09","slot":"SF","st":null,"g":"7:00 pm @ DET","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6754","n":"Julian Champagnie","team":"franchise-09","slot":"PF","st":null,"g":"8:00 pm @ MIL","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6412","n":"Precious Achiuwa","team":"franchise-09","slot":"C","st":null,"g":"10:00 pm vs NOP","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5832","n":"John Collins","team":"franchise-09","slot":"Util","st":null,"g":"7:00 pm vs DEN","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6175","n":"Tyler Herro","team":"franchise-07","slot":"PG","st":null,"g":"8:00 pm vs SAS","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6019","n":"Collin Sexton","team":"franchise-07","slot":"SG","st":null,"g":"7:30 pm @ HOU","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6166","n":"De'Andre Hunter","team":"franchise-07","slot":"SF","st":null,"g":"10:00 pm vs NOP","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5295","n":"Aaron Gordon","team":"franchise-07","slot":"C","st":null,"g":"7:00 pm @ DET","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10274","n":"Kel'el Ware","team":"franchise-07","slot":"FC","st":null,"g":"8:00 pm vs SAS","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10455","n":"Nolan Traore","team":"franchise-07","slot":"IL","st":"O","g":"7:30 pm vs OKC","pos":["PG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10096","n":"Ausar Thompson","team":"franchise-03","slot":"SG","st":null,"g":"7:00 pm vs DEN","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10296","n":"Zaccharie Risacher","team":"franchise-03","slot":"SF","st":null,"g":"8:00 pm vs BOS","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6694","n":"Keegan Murray","team":"franchise-03","slot":"PF","st":null,"g":"10:00 pm vs NOP","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6558","n":"Alperen Şengün","team":"franchise-03","slot":"F","st":null,"g":"7:30 pm vs LAL","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"C","st":null,"g":"10:00 pm vs NOP","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"6581","n":"Neemias Queta","team":"franchise-03","slot":"FC","st":null,"g":"8:00 pm @ DAL","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5471","n":"Myles Turner","team":"franchise-03","slot":"IL","st":"O","g":"8:00 pm vs SAS","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10304","n":"Ajay Mitchell","team":"franchise-12","slot":"PG","st":null,"g":"7:30 pm @ BKN","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10290","n":"Stephon Castle","team":"franchise-12","slot":"SG","st":null,"g":"8:00 pm @ MIL","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10108","n":"Amen Thompson","team":"franchise-12","slot":"G","st":null,"g":"7:30 pm vs LAL","pos":["PG","SG"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10272","n":"Kyshawn George","team":"franchise-12","slot":"SF","st":null,"g":"7:00 pm @ CHA","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10468","n":"Cooper Flagg","team":"franchise-12","slot":"PF","st":null,"g":"8:00 pm vs BOS","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"C","st":null,"g":"7:00 pm @ CHA","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"5318","n":"Julius Randle","team":"franchise-12","slot":"FC","st":null,"g":"7:30 pm vs OKC","pos":["PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T09:17:19Z","p":"10452","n":"Kasparas Jakučionis","team":"franchise-12","slot":"IL","st":null,"g":"8:00 pm vs SAS","pos":["PG","SG"]}
