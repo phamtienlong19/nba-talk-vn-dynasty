@@ -205,3 +205,6 @@
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:13:21Z","p":"6275","n":"Caleb Martin","team":"franchise-14","slot":"PF","st":"O","g":"8:00 pm vs BOS","pos":["SF","PF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:49:48Z","p":"6073","n":"Duncan Robinson","team":"franchise-10","slot":"SF","st":"O","g":"7:00 pm vs DEN","pos":["SG","SF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:49:48Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"BN","st":"O","g":"8:00 pm @ DAL","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:53:48Z","p":"6073","n":"Duncan Robinson","team":"franchise-10","slot":"SF","st":null,"g":"7:00 pm vs DEN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:53:48Z","p":"6030","n":"Kevin Huerter","team":"franchise-06","slot":"G","st":"O","g":"7:00 pm vs DEN","pos":["SG","SF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:53:48Z","p":"6450","n":"Paul Reed","team":"franchise-01","slot":"PF","st":"O","g":"7:00 pm vs DEN","pos":["PF","C"]}
