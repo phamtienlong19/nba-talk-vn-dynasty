@@ -208,3 +208,8 @@
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:53:48Z","p":"6073","n":"Duncan Robinson","team":"franchise-10","slot":"SF","st":null,"g":"7:00 pm vs DEN","pos":["SG","SF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:53:48Z","p":"6030","n":"Kevin Huerter","team":"franchise-06","slot":"G","st":"O","g":"7:00 pm vs DEN","pos":["SG","SF"]}
 {"kind":"state","date":"2026-11-30","capturedAt":"2026-11-30T23:53:48Z","p":"6450","n":"Paul Reed","team":"franchise-01","slot":"PF","st":"O","g":"7:00 pm vs DEN","pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-12-01T00:01:48Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"PF","st":"O","g":"8:00 pm @ DAL","pos":["SF","PF"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-12-01T00:01:48Z","p":"10496","n":"Maxime Raynaud","team":"franchise-10","slot":"FC","st":"O","g":"10:00 pm vs NOP","pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-12-01T00:01:48Z","p":"5658","n":"Pascal Siakam","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-12-01T00:01:48Z","p":"6219","n":"Nic Claxton","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-11-30","capturedAt":"2026-12-01T00:01:48Z","p":"10289","n":"Yves Missi","team":"franchise-10","slot":"IL","st":"O","g":"10:00 pm @ SAC","pos":["C"]}
