@@ -97,3 +97,8 @@
 {"kind":"state","date":"2026-12-01","capturedAt":"2026-12-01T23:30:22Z","p":"6408","n":"Isaiah Stewart","team":"franchise-04","slot":"F","st":null,"g":"7:00 pm @ PHI","pos":["PF","C"]}
 {"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:06:22Z","p":"5843","n":"Josh Hart","team":"franchise-06","slot":"G","st":"O","g":"8:00 pm @ CHI","pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:06:22Z","p":"6030","n":"Kevin Huerter","team":"franchise-06","slot":"BN","st":"Q","g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:10:23Z","p":"6791","n":"Dominick Barlow","team":"franchise-15","slot":"BN","st":null,"g":"7:00 pm vs MEM","pos":["PF","C"]}
+{"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:10:23Z","p":"6269","n":"Javonte Green","team":"franchise-15","slot":"--","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:10:23Z","p":"10570","n":"Allen Graves","team":"franchise-12","slot":"Util","st":"P","g":"8:30 pm @ HOU","pos":["PF"]}
+{"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:10:23Z","p":"10290","n":"Stephon Castle","team":"franchise-12","slot":"IL","st":"O","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-01","capturedAt":"2026-12-02T00:10:23Z","p":"10452","n":"Kasparas Jakučionis","team":"franchise-12","slot":"IL","st":"O","g":null,"pos":["PG","SG"]}
