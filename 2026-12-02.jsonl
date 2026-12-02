@@ -53,3 +53,7 @@
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:20:54Z","p":"5294","n":"Joel Embiid","team":"franchise-07","slot":"FC","st":"O","g":"7:00 pm vs DEN","pos":["C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:20:54Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"F","st":"O","g":"8:00 pm @ SAS","pos":["PF","C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:35:55Z","p":"5582","n":"T.J. McConnell","team":"franchise-08","slot":"PG","st":"O","g":"8:00 pm @ ATL","pos":["PG"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:51:39Z","p":"10476","n":"Ryan Kalkbrenner","team":"franchise-11","slot":"Util","st":null,"g":"7:30 pm @ BOS","pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:51:39Z","p":"6038","n":"Robert Williams III","team":"franchise-11","slot":"BN","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:51:39Z","p":"6404","n":"Tyrese Haliburton","team":"franchise-11","slot":"IL","st":"O","g":"8:00 pm @ ATL","pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:51:39Z","p":"6577","n":"Herbert Jones","team":"franchise-11","slot":"--","st":"Q","g":"8:00 pm vs LAL","pos":["SG","SF"]}
