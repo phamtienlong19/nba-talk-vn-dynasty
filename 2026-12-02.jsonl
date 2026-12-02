@@ -73,3 +73,7 @@
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:11:36Z","p":"6711","n":"Christian Braun","team":"franchise-15","slot":"SF","st":null,"g":"7:00 pm @ PHI","pos":["SG","SF","PF"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:15:36Z","p":"3704","n":"LeBron James","team":"franchise-14","slot":"BN","st":"O","g":"7:00 pm vs DEN","pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:15:36Z","p":"6418","n":"Payton Pritchard","team":"franchise-14","slot":"BN","st":null,"g":"7:30 pm vs CHA","pos":["PG"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:19:36Z","p":"6174","n":"P.J. Washington","team":"franchise-14","slot":"PF","st":null,"g":"8:00 pm vs ORL","pos":["PF","C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:19:36Z","p":"6206","n":"Goga Bitadze","team":"franchise-14","slot":"C","st":null,"g":"8:00 pm @ DAL","pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:19:36Z","p":"6418","n":"Payton Pritchard","team":"franchise-14","slot":"Util","st":null,"g":"7:30 pm vs CHA","pos":["PG"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T23:19:36Z","p":"6776","n":"Quenton Jackson","team":"franchise-14","slot":"--","st":null,"g":"8:00 pm @ ATL","pos":["PG","SG"]}
