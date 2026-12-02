@@ -25,3 +25,8 @@
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T14:34:53Z","p":"6606","n":"Austin Reaves","team":"franchise-11","slot":"F","st":null,"g":"8:00 pm @ NOP","pos":["PG","SG","SF"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T14:34:53Z","p":"6499","n":"Naji Marshall","team":"franchise-11","slot":"FC","st":null,"g":"8:00 pm vs ORL","pos":["SG","SF","PF"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T14:34:53Z","p":"6577","n":"Herbert Jones","team":"franchise-11","slot":"Util","st":"Q","g":"8:00 pm vs LAL","pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T15:04:53Z","p":"4563","n":"James Harden","team":"franchise-16","slot":"IL","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T15:04:53Z","p":"6038","n":"Robert Williams III","team":"franchise-11","slot":"IL","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T15:04:53Z","p":"5727","n":"Fred VanVleet","team":"franchise-02","slot":"IL","st":"P","g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T15:04:53Z","p":"10287","n":"Zach Edey","team":"franchise-10","slot":"IL","st":"Q","g":"7:00 pm @ DET","pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T15:04:53Z","p":"5843","n":"Josh Hart","team":"franchise-06","slot":"G","st":"Q","g":"8:00 pm @ MIL","pos":["SG","SF"]}
