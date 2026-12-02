@@ -64,3 +64,6 @@
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T19:36:39Z","p":"6076","n":"Kenrich Williams","team":"franchise-15","slot":"PF","st":null,"g":"8:00 pm vs BKN","pos":["PF","C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T18:20:54Z","p":"6791","n":"Dominick Barlow","team":"franchise-15","slot":null,"st":"O","g":"7:00 pm vs DEN","pos":["PF","C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T20:37:09Z","p":"6513","n":"Jalen Green","team":"franchise-03","slot":"G","st":"Q","g":"9:00 pm vs SAC","pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T21:22:09Z","p":"6171","n":"Rui Hachimura","team":"franchise-16","slot":"SF","st":"Q","g":"10:30 pm vs MIN","pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T21:22:09Z","p":"5197","n":"Rudy Gobert","team":"franchise-15","slot":"FC","st":"Q","g":"10:30 pm @ LAC","pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T21:22:09Z","p":"5601","n":"Brandon Ingram","team":"franchise-10","slot":"SG","st":"O","g":"10:30 pm vs MIN","pos":["SG","SF","PF"]}
