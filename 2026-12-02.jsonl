@@ -130,3 +130,7 @@
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:24:05Z","p":"6047","n":"Mitchell Robinson","team":"franchise-04","slot":"FC","st":null,"g":"7:30 pm vs CHA","pos":["C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:24:05Z","p":"5835","n":"Jarrett Allen","team":"franchise-04","slot":"BN","st":null,"g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:24:05Z","p":"5432","n":"Karl-Anthony Towns","team":"franchise-04","slot":"IL","st":"O","g":"8:00 pm @ MIL","pos":["PF","C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:28:05Z","p":"5318","n":"Julius Randle","team":"franchise-12","slot":"F","st":null,"g":"8:00 pm @ OKC","pos":["PF"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:28:05Z","p":"6356","n":"James Wiseman","team":"franchise-12","slot":"FC","st":null,"g":"8:00 pm @ MIL","pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:28:05Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"IL","st":"O","g":"8:00 pm @ SAS","pos":["PF","C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-02T19:21:39Z","p":"10452","n":"Kasparas Jakučionis","team":"franchise-12","slot":null,"st":"O","g":"8:00 pm vs NYK","pos":["PG","SG"]}
