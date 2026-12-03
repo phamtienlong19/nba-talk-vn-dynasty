@@ -127,3 +127,6 @@
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:16:05Z","p":"6559","n":"Trey Murphy III","team":"franchise-08","slot":"F","st":null,"g":"8:00 pm vs LAL","pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:16:05Z","p":"10289","n":"Yves Missi","team":"franchise-10","slot":"IL","st":null,"g":"8:00 pm vs LAL","pos":["C"]}
 {"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:20:05Z","p":"10092","n":"Jaime Jaquez Jr.","team":"franchise-02","slot":"G","st":null,"g":"8:00 pm vs NYK","pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:24:05Z","p":"6047","n":"Mitchell Robinson","team":"franchise-04","slot":"FC","st":null,"g":"7:30 pm vs CHA","pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:24:05Z","p":"5835","n":"Jarrett Allen","team":"franchise-04","slot":"BN","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-02","capturedAt":"2026-12-03T00:24:05Z","p":"5432","n":"Karl-Anthony Towns","team":"franchise-04","slot":"IL","st":"O","g":"8:00 pm @ MIL","pos":["PF","C"]}
