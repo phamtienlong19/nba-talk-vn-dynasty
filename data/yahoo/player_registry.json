@@ -646,8 +646,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 25.0,
    "oRank": 40,
@@ -857,8 +856,7 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 19.0,
    "oRank": 53,
@@ -883,7 +881,7 @@
    "playerId": "5660",
    "playerKey": "478.p.5660",
    "name": "Dejounte Murray",
-   "nbaTeam": "NOP",
+   "nbaTeam": "PHX",
    "displayPosition": "PG,SG",
    "eligiblePositions": [
     "PG",
@@ -1065,8 +1063,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 16.0,
    "oRank": 66,
@@ -1219,8 +1216,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 13.0,
    "oRank": 76,
@@ -1383,8 +1379,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 9.0,
    "oRank": 86,
@@ -1779,8 +1774,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 3.0,
    "oRank": 111,
@@ -2077,7 +2071,7 @@
    "playerId": "6513",
    "playerKey": "478.p.6513",
    "name": "Jalen Green",
-   "nbaTeam": "PHX",
+   "nbaTeam": "NOP",
    "displayPosition": "SG,SF",
    "eligiblePositions": [
     "SG",
@@ -2149,8 +2143,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 134,
@@ -2505,8 +2498,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 156,
@@ -3233,7 +3225,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 202,
@@ -3708,8 +3701,7 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 231,
@@ -3948,8 +3940,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 246,
@@ -4424,8 +4415,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 275,
@@ -4533,8 +4523,7 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 282,
@@ -5164,7 +5153,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 321,
@@ -5360,7 +5350,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 333,
@@ -6361,8 +6352,7 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 395,
@@ -8156,8 +8146,7 @@
    "eligiblePositions": [
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 509,
@@ -8714,7 +8703,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 545,
@@ -9556,5 +9546,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-02T22:51:18Z"
+ "metadataRefreshedAt": "2026-12-04T02:05:04Z"
 }
