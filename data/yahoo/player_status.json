@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-04T02:05:04Z",
+ "capturedAt": "2026-12-04T14:02:06Z",
  "source": "Yahoo public draft-analysis endpoint (config/yahoo_source.json registryUrl)",
  "note": "Yahoo player status as observed for the 600-player registry (O, Q, P, D, DTD, INJ, OFS, NA ...); healthy players have no entry. Display / evidence only. Rostered players' status on the cards comes from the verified roster snapshot.",
  "statuses": {
@@ -149,7 +149,7 @@
   "478.p.6399": "NA",
   "478.p.6404": "O",
   "478.p.6407": "NA",
-  "478.p.6410": "O",
+  "478.p.6410": "Q",
   "478.p.6417": "Q",
   "478.p.6427": "NA",
   "478.p.6429": "O",
