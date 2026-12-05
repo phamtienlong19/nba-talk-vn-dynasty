@@ -2,6 +2,14 @@
   "season": "2026-27",
   "players": [
     {
+      "playerKey": "478.p.10442",
+      "name": "Noa Essengue",
+      "nbaTeam": "CHI",
+      "displayPosition": "PF",
+      "cap": 0.0,
+      "firstSeen": "RS-2026-12-04-a7f7afe8"
+    },
+    {
       "playerKey": "478.p.10575",
       "name": "Christian Anderson",
       "nbaTeam": "CHA",
