@@ -105,3 +105,4 @@
 {"kind":"lock","date":"2026-12-06","capturedAt":"2026-12-06T22:13:09Z","team":"franchise-07","teamName":"Maxfixe","k":"478.p.10274","n":"Kel'el Ware","slot":"C","st":null,"il":null,"game":"Q1 10:50, 3-2 @ UTA","gs":"live","pos":["C"],"flags":[],"pre":{"st":null,"at":"2026-12-06T22:09:08Z"},"ie":0}
 {"kind":"lock","date":"2026-12-06","capturedAt":"2026-12-06T22:13:09Z","team":"franchise-03","teamName":"MeloBB","k":"478.p.5471","n":"Myles Turner","slot":"IL","st":"O","il":"injured","game":"Q1 10:50, 3-2 @ UTA","gs":"live","pos":["C"],"flags":[],"pre":{"st":"O","at":"2026-12-06T22:09:08Z"},"ie":1}
 {"kind":"state","date":"2026-12-06","capturedAt":"2026-12-06T22:17:08Z","p":"10617","n":"Meleek Thomas","team":"franchise-07","slot":"SG","st":"O","g":"6:00 pm vs ORL","pos":["SG"]}
+{"kind":"state","date":"2026-12-06","capturedAt":"2026-12-06T22:21:08Z","p":"6169","n":"Coby White","team":"franchise-14","slot":"G","st":"Q","g":null,"pos":["PG","SG"]}
