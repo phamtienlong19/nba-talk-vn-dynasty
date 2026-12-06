@@ -61,3 +61,4 @@
 {"kind":"lock","date":"2026-12-05","capturedAt":"2026-12-06T00:44:40Z","team":"franchise-03","teamName":"MeloBB","k":"478.p.6581","n":"Neemias Queta","slot":"FC","st":null,"il":null,"game":"Q1 10:41, 2-0 @ DET","gs":"live","pos":["C"],"flags":[],"pre":{"st":null,"at":"2026-12-06T00:40:40Z"},"ie":0}
 {"kind":"state","date":"2026-12-05","capturedAt":"2026-12-06T01:45:37Z","p":"6167","n":"Darius Garland","team":"franchise-04","slot":"PG","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-05","capturedAt":"2026-12-06T01:45:37Z","p":"5601","n":"Brandon Ingram","team":"franchise-10","slot":"IL","st":null,"g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-05","capturedAt":"2026-12-06T01:53:37Z","p":"6171","n":"Rui Hachimura","team":"franchise-16","slot":"IL","st":null,"g":null,"pos":["SF","PF"]}
