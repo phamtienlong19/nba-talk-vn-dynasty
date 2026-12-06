@@ -154,8 +154,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 49.0,
    "oRank": 10,
@@ -1155,7 +1154,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 14.0,
    "oRank": 72,
@@ -1442,7 +1442,8 @@
    "eligiblePositions": [
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 6.0,
    "oRank": 90,
@@ -2175,8 +2176,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 136,
@@ -2703,7 +2703,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 169,
@@ -2733,8 +2734,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 171,
@@ -4136,8 +4136,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 258,
@@ -5500,8 +5499,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 342,
@@ -6355,8 +6353,7 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 395,
@@ -6574,7 +6571,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 409,
@@ -6846,7 +6844,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 426,
@@ -9549,5 +9548,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-06T14:32:22Z"
+ "metadataRefreshedAt": "2026-12-06T23:28:07Z"
 }
