@@ -68,3 +68,6 @@
 {"kind":"state","date":"2026-12-07","capturedAt":"2026-12-07T23:41:47Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"IL","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-07","capturedAt":"2026-12-07T23:49:47Z","p":"4622","n":"Jrue Holiday","team":"franchise-03","slot":"BN","st":"Q","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-07","capturedAt":"2026-12-07T23:49:47Z","p":"5185","n":"Giannis Antetokounmpo","team":"franchise-03","slot":"IL","st":"O","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-07","capturedAt":"2026-12-08T00:05:48Z","p":"10098","n":"Jordan Hawkins","team":"franchise-03","slot":"SF","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-07","capturedAt":"2026-12-08T00:05:48Z","p":"6720","n":"Peyton Watson","team":"franchise-03","slot":"PF","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-07","capturedAt":"2026-12-07T15:48:55Z","p":"6452","n":"Sam Merrill","team":"franchise-03","slot":null,"st":null,"g":null,"pos":["SG","SF"]}
