@@ -15,3 +15,6 @@
 {"kind":"state","date":"2026-12-08","capturedAt":"2026-12-08T09:34:38Z","p":"5185","n":"Giannis Antetokounmpo","team":"franchise-03","slot":"IL","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-08","capturedAt":"2026-12-08T09:34:38Z","p":"10289","n":"Yves Missi","team":"franchise-10","slot":null,"st":null,"g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-08","capturedAt":"2026-12-08T09:34:38Z","p":"10098","n":"Jordan Hawkins","team":"franchise-03","slot":null,"st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-08","capturedAt":"2026-12-08T09:49:38Z","p":"5473","n":"Devin Booker","team":"franchise-10","slot":"Util","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-08","capturedAt":"2026-12-08T09:49:38Z","p":"5601","n":"Brandon Ingram","team":"franchise-10","slot":"F","st":null,"g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-08","capturedAt":"2026-12-08T09:49:38Z","p":"6073","n":"Duncan Robinson","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
