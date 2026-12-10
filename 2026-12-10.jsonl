@@ -39,3 +39,7 @@
 {"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T17:18:04Z","p":"6548","n":"Josh Giddey","team":"franchise-09","slot":"PG","st":null,"g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T17:33:04Z","p":"10094","n":"Victor Wembanyama","team":"franchise-11","slot":"BN","st":"Q","g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T17:48:04Z","p":"10599","n":"AJ Dybantsa","team":"franchise-04","slot":"F","st":"Q","g":null,"pos":["SF"]}
+{"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T18:03:40Z","p":"10599","n":"AJ Dybantsa","team":"franchise-04","slot":"BN","st":"Q","g":null,"pos":["SF"]}
+{"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T18:03:40Z","p":"5432","n":"Karl-Anthony Towns","team":"franchise-04","slot":"F","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T18:03:40Z","p":"10588","n":"Mikel Brown Jr.","team":"franchise-04","slot":"Util","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-10","capturedAt":"2026-12-10T18:03:40Z","p":"6595","n":"Charles Bassey","team":"franchise-04","slot":"C","st":null,"g":null,"pos":["C"]}
