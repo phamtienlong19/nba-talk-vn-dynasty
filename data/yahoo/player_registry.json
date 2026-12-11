@@ -433,8 +433,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 30.0,
    "oRank": 27,
@@ -476,7 +475,7 @@
    "playerId": "6559",
    "playerKey": "478.p.6559",
    "name": "Trey Murphy III",
-   "nbaTeam": "NOP",
+   "nbaTeam": "BKN",
    "displayPosition": "SG,SF",
    "eligiblePositions": [
     "SG",
@@ -515,8 +514,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 28.0,
    "oRank": 32,
@@ -958,7 +956,7 @@
    "playerId": "6025",
    "playerKey": "478.p.6025",
    "name": "Michael Porter Jr.",
-   "nbaTeam": "BKN",
+   "nbaTeam": "NOP",
    "displayPosition": "SF,PF",
    "eligiblePositions": [
     "SF",
@@ -1153,7 +1151,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 14.0,
    "oRank": 72,
@@ -1819,7 +1818,8 @@
     "PG",
     "SG",
     "G",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 2.0,
    "oRank": 114,
@@ -1975,8 +1975,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 124,
@@ -2191,7 +2190,8 @@
     "PF",
     "F",
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 137,
@@ -2500,7 +2500,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 156,
@@ -2907,7 +2908,8 @@
     "PF",
     "F",
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 182,
@@ -2963,7 +2965,7 @@
    "playerId": "6216",
    "playerKey": "478.p.6216",
    "name": "Jordan Poole",
-   "nbaTeam": "NOP",
+   "nbaTeam": "BKN",
    "displayPosition": "PG,SG",
    "eligiblePositions": [
     "PG",
@@ -3291,7 +3293,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 206,
@@ -3924,7 +3927,8 @@
     "PG",
     "SG",
     "G",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 245,
@@ -4053,7 +4057,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 253,
@@ -4156,7 +4161,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 259,
@@ -4559,7 +4565,8 @@
     "PF",
     "F",
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 284,
@@ -4694,7 +4701,7 @@
    "playerId": "6236",
    "playerKey": "478.p.6236",
    "name": "Terance Mann",
-   "nbaTeam": "BKN",
+   "nbaTeam": "NOP",
    "displayPosition": "SG,SF",
    "eligiblePositions": [
     "SG",
@@ -4993,7 +5000,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 311,
@@ -8708,8 +8716,7 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 545,
@@ -9551,5 +9558,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-10T09:48:32Z"
+ "metadataRefreshedAt": "2026-12-11T06:40:57Z"
 }
