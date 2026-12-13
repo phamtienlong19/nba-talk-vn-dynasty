@@ -54,3 +54,5 @@
 {"kind":"state","date":"2026-12-13","capturedAt":"2026-12-13T19:07:06Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"IL","st":"O","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-13","capturedAt":"2026-12-13T19:15:06Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"PF","st":"O","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-13","capturedAt":"2026-12-13T19:27:06Z","p":"5856","n":"Isaiah Hartenstein","team":"franchise-16","slot":"FC","st":"O","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-13","capturedAt":"2026-12-13T19:55:06Z","p":"6030","n":"Kevin Huerter","team":"franchise-15","slot":"Util","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-13","capturedAt":"2026-12-13T19:55:06Z","p":"6557","n":"Corey Kispert","team":"franchise-15","slot":null,"st":null,"g":null,"pos":["SG","SF"]}
