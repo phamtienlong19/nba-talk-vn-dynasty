@@ -128,3 +128,6 @@
 {"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T23:30:19Z","p":"6047","n":"Mitchell Robinson","team":"franchise-04","slot":"BN","st":"O","g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T23:34:19Z","p":"6044","n":"Jalen Brunson","team":"franchise-06","slot":"G","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T23:38:19Z","p":"5294","n":"Joel Embiid","team":"franchise-07","slot":"FC","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T23:50:19Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"SF","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T23:50:19Z","p":"5601","n":"Brandon Ingram","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T23:50:19Z","p":"4901","n":"Tobias Harris","team":"franchise-10","slot":null,"st":null,"g":null,"pos":["PF"]}
