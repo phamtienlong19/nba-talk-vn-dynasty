@@ -62,3 +62,11 @@
 {"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T11:02:55Z","p":"3704","n":"LeBron James","team":"franchise-14","slot":"SF","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T11:02:55Z","p":"6418","n":"Payton Pritchard","team":"franchise-14","slot":"IL","st":"O","g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T12:33:23Z","p":"4896","n":"Kawhi Leonard","team":"franchise-08","slot":"IL","st":"O","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"6404","n":"Tyrese Haliburton","team":"franchise-11","slot":"IL","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"5506","n":"Norman Powell","team":"franchise-08","slot":"SG","st":"Q","g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"5856","n":"Isaiah Hartenstein","team":"franchise-16","slot":"IL","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"IL","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"6418","n":"Payton Pritchard","team":"franchise-14","slot":"IL","st":"Q","g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"6450","n":"Paul Reed","team":"franchise-01","slot":"IL","st":"Q","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"PF","st":"Q","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-14","capturedAt":"2026-12-14T15:19:17Z","p":"6581","n":"Neemias Queta","team":"franchise-03","slot":"Util","st":"P","g":null,"pos":["C"]}
