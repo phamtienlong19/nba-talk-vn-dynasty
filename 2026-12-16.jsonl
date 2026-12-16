@@ -72,3 +72,6 @@
 {"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T23:23:17Z","p":"10573","n":"Bennett Stirtz","team":"franchise-12","slot":"Util","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T23:23:17Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"IL","st":"O","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T23:39:17Z","p":"6057","n":"De'Anthony Melton","team":"franchise-11","slot":"BN","st":"O","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T23:43:17Z","p":"6057","n":"De'Anthony Melton","team":"franchise-11","slot":"IL","st":"O","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T23:43:17Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"SF","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T23:43:17Z","p":"5069","n":"Draymond Green","team":"franchise-09","slot":"F","st":null,"g":null,"pos":["PF","C"]}
