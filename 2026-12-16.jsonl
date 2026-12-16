@@ -61,3 +61,5 @@
 {"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T21:36:44Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"Util","st":"O","g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T22:22:44Z","p":"6256","n":"Dean Wade","team":"franchise-14","slot":"IL","st":"O","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T22:26:44Z","p":"6404","n":"Tyrese Haliburton","team":"franchise-11","slot":"BN","st":"P","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T22:42:44Z","p":"6404","n":"Tyrese Haliburton","team":"franchise-11","slot":"Util","st":"P","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-16","capturedAt":"2026-12-16T22:42:44Z","p":"10576","n":"Brayden Burries","team":"franchise-11","slot":"BN","st":null,"g":null,"pos":["PG","SG"]}
