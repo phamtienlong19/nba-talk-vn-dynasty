@@ -42,3 +42,7 @@
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:03:35Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"IL","st":"Q","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:03:35Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"Util","st":"Q","g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:03:35Z","p":"6751","n":"Collin Gillespie","team":"franchise-09","slot":"G","st":"D","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:18:35Z","p":"6404","n":"Tyrese Haliburton","team":"franchise-11","slot":"Util","st":"D","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:18:35Z","p":"6568","n":"Bones Hyland","team":"franchise-15","slot":"PG","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:18:35Z","p":"4840","n":"Kyrie Irving","team":"franchise-02","slot":"PG","st":"D","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T15:18:35Z","p":"10092","n":"Jaime Jaquez Jr.","team":"franchise-02","slot":"IL","st":"Q","g":null,"pos":["SG","SF","PF"]}
