@@ -111,3 +111,6 @@
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T23:17:55Z","p":"6014","n":"Luka Dončić","team":"franchise-09","slot":"BN","st":"Q","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T23:25:55Z","p":"6751","n":"Collin Gillespie","team":"franchise-09","slot":"G","st":"O","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T23:33:55Z","p":"5602","n":"Jaylen Brown","team":"franchise-09","slot":"IL","st":null,"g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T23:49:55Z","p":"10624","n":"Braden Smith","team":"franchise-03","slot":"G","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T23:49:55Z","p":"6567","n":"Quentin Grimes","team":"franchise-03","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T23:49:55Z","p":"5317","n":"Marcus Smart","team":"franchise-03","slot":null,"st":null,"g":null,"pos":["PG","SG"]}
