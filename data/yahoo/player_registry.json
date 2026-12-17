@@ -1930,7 +1930,7 @@
    "playerId": "6171",
    "playerKey": "478.p.6171",
    "name": "Rui Hachimura",
-   "nbaTeam": "LAC",
+   "nbaTeam": "DEN",
    "displayPosition": "SF,PF",
    "eligiblePositions": [
     "SF",
@@ -2026,7 +2026,7 @@
    "playerId": "5295",
    "playerKey": "478.p.5295",
    "name": "Aaron Gordon",
-   "nbaTeam": "DEN",
+   "nbaTeam": "LAC",
    "displayPosition": "PF,C",
    "eligiblePositions": [
     "PF",
@@ -3056,7 +3056,7 @@
    "playerId": "5636",
    "playerKey": "478.p.5636",
    "name": "Kris Dunn",
-   "nbaTeam": "LAC",
+   "nbaTeam": "DEN",
    "displayPosition": "PG,SG",
    "eligiblePositions": [
     "PG",
@@ -3611,7 +3611,7 @@
    "playerId": "5747",
    "playerKey": "478.p.5747",
    "name": "Derrick Jones Jr.",
-   "nbaTeam": "LAC",
+   "nbaTeam": "DEN",
    "displayPosition": "SF,PF",
    "eligiblePositions": [
     "SF",
@@ -3777,7 +3777,8 @@
     "PG",
     "SG",
     "G",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 235,
@@ -5998,7 +5999,7 @@
    "playerId": "6414",
    "playerKey": "478.p.6414",
    "name": "Zeke Nnaji",
-   "nbaTeam": "DEN",
+   "nbaTeam": "LAC",
    "displayPosition": "PF,C",
    "eligiblePositions": [
     "PF",
@@ -9570,5 +9571,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-17T01:49:42Z"
+ "metadataRefreshedAt": "2026-12-17T11:47:36Z"
 }
