@@ -76,3 +76,5 @@
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T19:19:53Z","p":"6171","n":"Rui Hachimura","team":"franchise-16","slot":"FC","st":"O","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T19:34:53Z","p":"5747","n":"Derrick Jones Jr.","team":"franchise-09","slot":"PF","st":"O","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T21:20:26Z","p":"6515","n":"Scottie Barnes","team":"franchise-15","slot":"BN","st":"O","g":null,"pos":["SF","PF","C"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T21:35:26Z","p":"5842","n":"Derrick White","team":"franchise-15","slot":"BN","st":"P","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-17","capturedAt":"2026-12-17T21:35:26Z","p":"6515","n":"Scottie Barnes","team":"franchise-15","slot":"IL","st":"O","g":null,"pos":["SF","PF","C"]}
