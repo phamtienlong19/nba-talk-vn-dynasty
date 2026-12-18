@@ -160,6 +160,22 @@ def explain_move(events, player_id, from_team, to_team, since, until=None):
     return mine[start:] if owner == to_team else None
 
 
+def trades(events, since, until=None) -> list:
+    """Processed trades in the log between `since` and `until`: [{"at", "moves": [{"playerId", "to"}], "complete": bool}], oldest first.
+    Yahoo writes one row per receiving team, all with the trade's time. complete = every asset is a player (a draft pick or a row this reader
+    cannot name makes the trade a human's to record) and no veto was posted for that time."""
+    floor = (_utc(since) - SLACK).strftime(FMT)
+    by_time = {}
+    for e in events:
+        if e["kind"] in ("TRADE", "VETO") and e["at"] >= floor and (until is None or e["at"] <= until):
+            by_time.setdefault(e["at"], []).append(e)
+    out = []
+    for at, rows in sorted(by_time.items()):
+        out.append({"at": at, "moves": [{"playerId": e["playerId"], "to": e["teamId"]} for e in rows if e["kind"] == "TRADE" and e["playerId"]],
+                    "complete": all(e["kind"] == "TRADE" and e["playerId"] for e in rows)})
+    return out
+
+
 def pacific(at) -> str:
     """'27 Nov 04:21 PT' for reports."""
     t = _utc(at).replace(tzinfo=datetime.timezone.utc).astimezone(PACIFIC)

@@ -1,6 +1,6 @@
 # Review Packet
 
-Generated: 2026-12-18T06:54:12Z
+Generated: 2026-12-18T07:10:52Z
 
 ## Task
 Active Task
@@ -9,8 +9,8 @@ Active Task
 READY_FOR_REVIEW
 
 ## Git
-Branch: data/trade-hyland-bassey
-Commit: c45c4ed
+Branch: fix/auto-record-processed-trades
+Commit: fa9383c
 Base: main
 Working tree: dirty
 
@@ -27,14 +27,22 @@ Fingerprint: FRESH
 
 ## Changes
 ```
- data/2026-27/season_transactions.json | 43 +++++++++++++++++++++++++++++++++++
+ ai_exchange/IMPLEMENTATION_REPORT.md  | 23 ++++++++--------
+ ai_exchange/REVIEW_PACKET.md          | 52 ++++++-----------------------------
+ data/2026-27/season_transactions.json | 43 +++++++++++++++++++++++++++++
+ data/yahoo/player_registry.json       |  5 ++--
+ data/yahoo/player_status.json         |  3 +-
  scripts/yahoo_rosters.py              |  2 +-
- 2 files changed, 44 insertions(+), 1 deletion(-)
+ tests/test_league_state_data.py       |  6 ++--
+ tests/test_scenario_rendering.py      | 12 ++++++--
+ tests/test_season_ops.py              |  2 +-
+ tests/test_yahoo_rosters.py           | 15 ++++++++++
+ 10 files changed, 97 insertions(+), 66 deletions(-)
 ```
 
 ## Validation
 - site validation: PASS
-- tests: PASS (full run, 1025 ran, 2 skipped, at c45c4ed with uncommitted changes)
+- tests: PASS (full run, 1028 ran, 2 skipped, at fa9383c with uncommitted changes)
 - Yahoo refresh: last local snapshot: draft_analysis_2026-10-05T032730Z.json
 - live HTTP: OK
 
@@ -44,8 +52,16 @@ Cap snapshot: 131-178
 Yahoo source timestamp: 2026-10-05T03:27:30Z
 
 ## Files Changed
+- ai_exchange/IMPLEMENTATION_REPORT.md
+- ai_exchange/REVIEW_PACKET.md
 - data/2026-27/season_transactions.json
+- data/yahoo/player_registry.json
+- data/yahoo/player_status.json
 - scripts/yahoo_rosters.py
+- tests/test_league_state_data.py
+- tests/test_scenario_rendering.py
+- tests/test_season_ops.py
+- tests/test_yahoo_rosters.py
 
 ## Issues
 - New manual workflow `Update Yahoo Rosters` (`.github/workflows/update-yahoo-rosters.yml`), authorised by the owner on 2026-10-20 (this replaces the earlier "no Yahoo credentials in Actions" rule for this one workflow). Setup, run and failure guide: `docs/YAHOO_ROSTER_WORKFLOW.md`.
@@ -58,4 +74,4 @@ Yahoo source timestamp: 2026-10-05T03:27:30Z
 - Set the secret and repo settings (docs/YAHOO_ROSTER_WORKFLOW.md), then run the workflow once from main.
 
 ## Suggested Next Step
-Open/update the PR from `data/trade-hyland-bassey` if not already done, then request human/ChatGPT review of this packet.
+Open/update the PR from `fix/auto-record-processed-trades` if not already done, then request human/ChatGPT review of this packet.

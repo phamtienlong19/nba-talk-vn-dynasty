@@ -144,3 +144,12 @@ the frozen draft-night baseline with `TempData` / `draft_night()` and impose the
 `python3 scripts/stress_roster_tests.py [SEED ...]` checks this: each seed applies a random roster change (drops, pickups, IL
 moves, status changes) as a new verified snapshot **in a temporary copy of the repository**, regenerates the site and runs the
 whole suite. Run it after adding tests that read the live data; every failure is a test that pins today's roster.
+
+## Processed trades (2026-12-18)
+
+A trade Yahoo has processed that nobody logged used to freeze every roster import (4–18 Dec 2026, Hyland / Bassey). Now, when Yahoo's
+transaction log shows a two-team, player-for-player trade ("Traded to" rows, one time, no pick, no veto) that accounts for every team change
+of its players, the roster update records it in `season_transactions.json` as `COMPLETED` (completing a logged `PROPOSED` / `AGREED` entry for
+the same players if there is one) in the same PR as the roster snapshot. Such a PR merges itself like any other READY roster PR (owner
+decision, 2026-12-18, replacing the 2026-11-29 "owner merges trade outcomes"; the auto-merge size limit is 40 changes per day since the last snapshot). Trades with draft picks, three teams, a veto, or a player that moved again
+stay a CONFLICT for a human.

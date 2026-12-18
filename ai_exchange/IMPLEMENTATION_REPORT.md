@@ -1,14 +1,12 @@
-# Record the 4 Dec Hyland / Bassey trade (rosters stuck since 4 Dec, issue #284)
+# A processed trade no longer freezes rosters
 
-Yahoo processed Bones Hyland (LC to Bz) and Charles Bassey (Bz to LC) on 4 Dec 04:21 US Pacific. It was never logged here, so every
-roster import since saw Hyland on a different team with no recorded explanation: a CONFLICT that froze rosters at `RS-2026-12-04-a7f7afe8`.
+An unlogged trade Yahoo had processed froze every roster import for 14 days (issue #284). The engine now reads the trade from Yahoo's log.
 
-- `data/2026-27/season_transactions.json`: `PROP-2026-007`, `COMPLETED`, evidence = Yahoo's public trade log (read-only, 2026-12-18),
-  direction checked against the pre-trade snapshot. Applied on top of the snapshot until a Yahoo snapshot reflects it.
-- `scripts/yahoo_rosters.reconcile`: a `VOID` trade is no longer reported as "recorded but not completed" (it is over, not pending).
-- Tests: data-driven counts updated for the extra completed trade; the cooldown-pill test now opens the team that acquired the newest
-  player (the default two teams no longer include him); new test for the VOID note.
+- `scripts/yahoo_transactions.py`: `trades()` groups processed "Traded to" rows by time (complete = players only, no veto).
+- `scripts/update_yahoo_rosters.py`: `find_trades` accepts a two-team player-for-player swap that explains every team change of its players;
+  `record_trades` writes it to `season_transactions.json` as COMPLETED (or completes a matching PROPOSED/AGREED entry) in the same PR.
+  Picks, three teams, a veto, a player who moved again, or a one-sided row stay CONFLICT.
+- Auto-merge: such PRs merge like other READY roster PRs, and the size limit is 40 changes per day since the last snapshot (owner decision,
+  2026-12-18, in CLAUDE.md and docs/YAHOO_ROSTER_WORKFLOW.md). The workflow may now also write `season_transactions.json`.
 
-Checked: dry run against live Yahoo in a scratch worktree is READY (16 adds, 20 drops, 14 pickups explained by the transaction log,
-0 team changes), `./validate.sh` OK there. After merge, dispatch the roster workflow: the catch-up exceeds 40 changes, so its PR waits for
-the owner. Nothing from the dry run is committed. Not built here: the pending-trade form and automatic outcome detection (Plan G PR 3).
+Checked: full `scripts/run_tests.py` (1028, 2 skipped) and `./validate.sh`. Not checked against live Yahoo: no processed trade is pending now.

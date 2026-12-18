@@ -230,6 +230,65 @@ class TestOutcomes(RunCase):
                 self.assertEqual("could not be used" in res["report"], unreadable)
                 self.assertEqual(up.protected_files(td.dir), before)
 
+    def swap_pair(self):
+        """One untraded player on Bsy (Yahoo team 8) and one on sup fam (team 16), both on their teams at draft night."""
+        snap = ss._load(os.path.join(ss.DATA_DIR, "rosters", "snapshots", "RS-2026-10-14-DRAFT-NIGHT.json"))["teams"]
+        traded = {a.get("playerKey") for t in ss._load(ss.TXN_PATH)["transactions"] for a in t["assets"]}
+        traded |= {a.get("playerKey") for t in ss._load(os.path.join(ss.DATA_DIR, "trades.json"))["trades"] for a in t.get("assets", ())}
+        def pick(tid, fid):
+            own = {r["playerKey"] for r in snap[fid]} - traded
+            return next(p for p in team(reference(), tid)["players"] if f"478.p.{p['playerId']}" in own)
+        return pick(8, "franchise-01"), pick(16, "franchise-12")
+
+    def test_a_processed_player_for_player_trade_is_recorded_in_the_ledger_and_left_for_the_owner(self):
+        a, b = self.swap_pair()
+        log = txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]]), (8, [b["playerId"]])]))
+        obs = move(move(reference(), a["playerId"], 16), b["playerId"], 8)
+        with TempData() as td:
+            res, _ = self.run_update(td, obs, apply=True, log=log)
+            self.assertEqual((res["outcome"], res["exit"]), ("READY", 0), res["report"][:1500])
+            self.assertTrue(res["automerge"])                                     # a trade the log explains in full merges like the rest (owner, 2026-12-18)
+            self.assertIn("## Trades Yahoo processed", res["report"])
+            led = ss._load(os.path.join(td.dir, "season_transactions.json"))["transactions"][-1]
+            self.assertEqual((led["status"], led["type"], led["effectiveAt"]), ("COMPLETED", "TRADE", "2026-10-20T01:00:00Z"))
+            self.assertEqual({(x["playerKey"], x["to"]) for x in led["assets"]},
+                             {(f"478.p.{a['playerId']}", "franchise-12"), (f"478.p.{b['playerId']}", "franchise-01")})
+            self.assertEqual(led["statusHistory"][-1]["by"], "Yahoo transaction log")
+            self.assertEqual(ss.season_state(td.si())["playerOwner"][f"478.p.{a['playerId']}"], "franchise-12")
+            again, _ = self.run_update(td, obs, apply=True, log=log)              # the next run sees nothing new
+            self.assertEqual(again["outcome"], "NO_CHANGE")
+
+    def test_a_trade_with_a_pick_a_veto_or_a_third_move_stays_a_conflict(self):
+        a, b = self.swap_pair()
+        obs = move(move(reference(), a["playerId"], 16), b["playerId"], 8)
+        pick_row = '<tr><td>Traded to</td><td><a href="/nba/85092/16">x</a></td><td>Oct 19, 6:00 pm</td><td><p>2027 Round 1 Pick</p></td></tr>'
+        for log in (txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]]), (8, [b["playerId"]])]), pick_row),
+                    txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]])]))):          # a one-sided row: not a swap
+            with TempData() as td:
+                before = up.protected_files(td.dir)
+                res, _ = self.run_update(td, obs, apply=True, log=log)
+                self.assertEqual(res["outcome"], "CONFLICT", res["report"][:800])
+                self.assertEqual(up.protected_files(td.dir), before)
+
+    def test_a_logged_agreed_trade_is_completed_not_duplicated(self):
+        a, b = self.swap_pair()
+        log = txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]]), (8, [b["playerId"]])]))
+        obs = move(move(reference(), a["playerId"], 16), b["playerId"], 8)
+        with TempData() as td:
+            path = os.path.join(td.dir, "season_transactions.json")
+            doc = ss._load(path)
+            doc["transactions"].append({"txnId": "PROP-TEST", "type": "TRADE", "status": "AGREED", "label": "T", "participants": ["franchise-01", "franchise-12"],
+                                        "recordedAt": "2026-10-19", "statusHistory": [{"status": "AGREED", "at": "2026-10-19"}],
+                                        "assets": [{"type": "player", "playerKey": f"478.p.{a['playerId']}", "name": a["name"], "from": "franchise-01", "to": "franchise-12"},
+                                                   {"type": "player", "playerKey": f"478.p.{b['playerId']}", "name": b["name"], "from": "franchise-12", "to": "franchise-01"}]})
+            ss._write(path, doc)
+            n = len(doc["transactions"])
+            res, _ = self.run_update(td, obs, apply=True, log=log)
+            self.assertEqual(res["outcome"], "READY", res["report"][:1000])
+            after = ss._load(path)["transactions"]
+            self.assertEqual(len(after), n)
+            self.assertEqual(next(t for t in after if t["txnId"] == "PROP-TEST")["status"], "COMPLETED")
+
     def test_the_log_is_not_read_when_nobody_changed_team(self):
         with TempData() as td:
             fetcher = PageFetcher(reference())
@@ -445,6 +504,8 @@ class TestAutoMergeGuard(unittest.TestCase):
         self.assertFalse(up.automerge_ok("READY", dict(self.D, changedTeam=[{"player": "x"}])))
         self.assertFalse(up.automerge_ok("READY", dict(self.D, added=[1] * (up.AUTOMERGE_MAX_CHANGES + 1))))     # looks like a broken page
         self.assertFalse(up.automerge_ok("READY", dict(self.D, pickups=[1] * up.AUTOMERGE_MAX_CHANGES)))          # pickups count towards the limit
+        self.assertTrue(up.automerge_ok("READY", dict(self.D, added=[1] * (up.AUTOMERGE_MAX_CHANGES * 14 - 9)), days=14))  # a two-week catch-up is not a broken page
+        self.assertFalse(up.automerge_ok("READY", dict(self.D, added=[1] * (up.AUTOMERGE_MAX_CHANGES * 14 - 8)), days=14))
 
 
 class TestFreshnessPill(unittest.TestCase):
@@ -522,6 +583,7 @@ class TestWorkflowFile(unittest.TestCase):
         self.assertNotIn("unittest discover", self.yml)   # the full suite is not the gate for refreshing data (validate.yml / nightly run it)
         self.assertLess(guard, self.yml.index("Open a pull request"))
         self.assertIn("data/2026-27/rosters/", self.yml)
+        self.assertIn("data/2026-27/season_transactions\\.json$", self.yml)   # a processed trade the engine recorded is the one other file it may write
 
     def test_a_failure_in_any_step_raises_the_needs_attention_issue_and_a_nightly_run_watches_the_full_suite(self):
         step = self.yml.split('name: Open or refresh the "needs attention" issue')[1].split("env:")[0]
