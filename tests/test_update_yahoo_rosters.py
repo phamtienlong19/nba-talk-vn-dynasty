@@ -258,17 +258,49 @@ class TestOutcomes(RunCase):
             again, _ = self.run_update(td, obs, apply=True, log=log)              # the next run sees nothing new
             self.assertEqual(again["outcome"], "NO_CHANGE")
 
-    def test_a_trade_with_a_pick_a_veto_or_a_third_move_stays_a_conflict(self):
+    def test_a_one_sided_trade_row_stays_a_conflict(self):
         a, b = self.swap_pair()
         obs = move(move(reference(), a["playerId"], 16), b["playerId"], 8)
-        pick_row = '<tr><td>Traded to</td><td><a href="/nba/85092/16">x</a></td><td>Oct 19, 6:00 pm</td><td><p>2027 Round 1 Pick</p></td></tr>'
-        for log in (txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]]), (8, [b["playerId"]])]), pick_row),
-                    txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]])]))):          # a one-sided row: not a swap
-            with TempData() as td:
-                before = up.protected_files(td.dir)
-                res, _ = self.run_update(td, obs, apply=True, log=log)
-                self.assertEqual(res["outcome"], "CONFLICT", res["report"][:800])
-                self.assertEqual(up.protected_files(td.dir), before)
+        with TempData() as td:
+            before = up.protected_files(td.dir)
+            res, _ = self.run_update(td, obs, apply=True, log=txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"]])])))
+            self.assertEqual(res["outcome"], "CONFLICT", res["report"][:800])
+            self.assertEqual(up.protected_files(td.dir), before)
+
+    def test_a_swap_with_a_pick_records_the_players_and_flags_the_pick_for_the_commissioner(self):
+        a, b = self.swap_pair()
+        obs = move(move(reference(), a["playerId"], 16), b["playerId"], 8)
+        log = txpage(txtrade("Oct 19, 6:00 pm", [(16, [a["playerId"], "2027 Round 1 Pick (Bsy)"]), (8, [b["playerId"]])]))
+        with TempData() as td:
+            res, _ = self.run_update(td, obs, apply=True, log=log)
+            self.assertEqual(res["outcome"], "READY", res["report"][:1000])
+            self.assertIn("picks for the commissioner to reconcile: 2027 Round 1 Pick (Bsy)", res["report"])
+            led = ss._load(os.path.join(td.dir, "season_transactions.json"))["transactions"][-1]
+            self.assertEqual(led["status"], "COMPLETED")
+            self.assertTrue(all(x["type"] == "player" for x in led["assets"]))      # picks are not invented as assets
+            self.assertIn("2027 Round 1 Pick (Bsy)", led["note"])
+
+    def test_a_logged_trade_yahoo_vetoed_is_voided_and_moves_nobody(self):
+        who = self.untraded()
+        other = next(p for p in team(reference(), 16)["players"])
+        log = txpage(txtrade("Oct 19, 6:00 pm", [(16, [who["playerId"]]), (8, [other["playerId"]])], word="Vetoed Trade to"))
+        with TempData() as td:
+            path = os.path.join(td.dir, "season_transactions.json")
+            doc = ss._load(path)
+            doc["transactions"].append({"txnId": "PROP-TEST", "type": "TRADE", "status": "AGREED", "label": "T", "participants": ["franchise-01", "franchise-12"],
+                                        "recordedAt": "2026-10-18T00:00:00Z", "statusHistory": [{"status": "AGREED", "at": "2026-10-18"}],
+                                        "assets": [{"type": "player", "playerKey": f"478.p.{who['playerId']}", "name": who["name"], "from": "franchise-01", "to": "franchise-12"},
+                                                   {"type": "player", "playerKey": f"478.p.{other['playerId']}", "name": other["name"], "from": "franchise-12", "to": "franchise-01"}]})
+            ss._write(path, doc)
+            obs = reference()                                                         # a real change elsewhere (a drop), so a snapshot is due
+            spare = next(p for p in team(obs, 16)["players"] if p["playerId"] != other["playerId"])
+            team(obs, 16)["players"].remove(spare)
+            res, _ = self.run_update(td, obs, apply=True, log=log)
+            after = ss._load(path)["transactions"]
+            t = next(t for t in after if t["txnId"] == "PROP-TEST")
+            self.assertEqual(t["status"], "VOID", res["report"][:1200])
+            self.assertEqual(t["statusHistory"][-1]["by"], "Yahoo transaction log")
+            self.assertIn("## Logged trades Yahoo vetoed", res["report"])
 
     def test_a_logged_agreed_trade_is_completed_not_duplicated(self):
         a, b = self.swap_pair()
@@ -289,8 +321,14 @@ class TestOutcomes(RunCase):
             self.assertEqual(len(after), n)
             self.assertEqual(next(t for t in after if t["txnId"] == "PROP-TEST")["status"], "COMPLETED")
 
-    def test_the_log_is_not_read_when_nobody_changed_team(self):
+    def test_the_log_is_not_read_when_nobody_changed_team_and_no_trade_is_open(self):
         with TempData() as td:
+            path = os.path.join(td.dir, "season_transactions.json")
+            doc = ss._load(path)
+            for t in doc["transactions"]:
+                if t["status"] in ("PROPOSED", "AGREED"):
+                    t["status"] = "VOID"
+            ss._write(path, doc)
             fetcher = PageFetcher(reference())
             up.run(self.cfg, fetcher, os.path.join(td.root, "out"), data_dir=td.dir, delay=0, now="2026-10-20T14:00:00Z")
             self.assertFalse([u for u in fetcher.urls if "transactions" in u])

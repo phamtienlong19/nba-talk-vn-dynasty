@@ -116,10 +116,14 @@ def explain_pickups(cfg, fetcher, si, d, since, until, delay=None) -> str:
     """Move the team changes that Yahoo's log shows as drop-then-pickup from d["changedTeam"] to d["pickups"].
     -> why the log could not be used ("" = it was read, or nothing needed it)."""
     d.setdefault("pickups", [])
-    if not d["changedTeam"]:
+    d.setdefault("trades", [])
+    d.setdefault("vetoes", [])
+    open_txns = [t for t in si["seasonTxns"] if t["status"] in ("PROPOSED", "AGREED") and t["type"] == "TRADE"]
+    if not d["changedTeam"] and not open_txns:
         return ""
+    fetch_since = min([since] + [t["recordedAt"][:10] + "T00:00:00Z" for t in open_txns])   # a veto can predate the last snapshot
     try:
-        events = yt.fetch_events(cfg, fetcher, since, delay)
+        events = yt.fetch_events(cfg, fetcher, fetch_since, delay)
     except yt.TransactionsError as e:
         return str(e)
     team_map, _ = ir.load_maps(si["dataDir"])
@@ -135,7 +139,21 @@ def explain_pickups(cfg, fetcher, si, d, since, until, delay=None) -> str:
             left.append(x)
     d["changedTeam"] = left
     d["trades"] = find_trades(events, si, yahoo_team, d, since, until)
+    d["vetoes"] = find_vetoes(events, open_txns, fetch_since)
     return ""
+
+
+def find_vetoes(events, open_txns, since) -> list:
+    """Logged (PROPOSED / AGREED) trades that Yahoo's log shows as vetoed for exactly their players: [{"txnId", "at"}]. A veto moves nobody."""
+    found = []
+    for tr in yt.trades(events, since):
+        if tr["status"] != "VETOED":
+            continue
+        for t in open_txns:
+            players = {a["playerKey"].split(".p.")[-1] for a in t["assets"] if a["type"] == "player"}
+            if players and players == set(tr["players"]) and tr["at"] >= t["recordedAt"][:10] and not any(v["txnId"] == t["txnId"] for v in found):
+                found.append({"txnId": t["txnId"], "at": tr["at"]})
+    return found
 
 
 def find_trades(events, si, yahoo_team, d, since, until) -> list:
@@ -150,7 +168,7 @@ def find_trades(events, si, yahoo_team, d, since, until) -> list:
             by_pid[key.split(".p.")[-1]] = x
     found, taken = [], set()
     for tr in yt.trades(events, since, until):
-        if not tr["complete"] or len(tr["moves"]) < 2:
+        if tr["status"] != "PROCESSED" or len(tr["moves"]) < 2:
             continue
         xs = [by_pid.get(m["playerId"]) for m in tr["moves"]]
         if any(x is None for x in xs) or any(id(x) in taken for x in xs):
@@ -161,10 +179,23 @@ def find_trades(events, si, yahoo_team, d, since, until) -> list:
         if any(len([e for e in events if e["playerId"] == m["playerId"] and e["kind"] != "OTHER" and e["at"] >= tr["at"]]) != 1 for m in tr["moves"]):
             continue  # he was traded, then dropped / moved again: the final owner is not the trade's doing
         taken.update(id(x) for x in xs)
-        found.append({"at": tr["at"], "assets": [{"type": "player", "playerKey": x["key"], "name": x["player"], "from": rev[x["from"]], "to": rev[x["to"]]}
+        found.append({"at": tr["at"], "picks": tr["picks"], "assets": [{"type": "player", "playerKey": x["key"], "name": x["player"], "from": rev[x["from"]], "to": rev[x["to"]]}
                                                  for x in xs]})
     d["changedTeam"] = [x for x in d["changedTeam"] if id(x) not in taken]
     return found
+
+
+def record_vetoes(data_dir, vetoes, now) -> list:
+    """Set each logged trade Yahoo vetoed to VOID with the veto time as evidence. Nothing moved, so no roster changes. -> the txnIds."""
+    path = os.path.join(data_dir, "season_transactions.json")
+    doc = ss._load(path)
+    for v in vetoes:
+        t = next(t for t in doc["transactions"] if t["txnId"] == v["txnId"])
+        t["status"] = "VOID"
+        t["statusHistory"].append({"status": "VOID", "at": v["at"], "by": "Yahoo transaction log",
+                                   "note": f"Vetoed: Yahoo's public transaction log shows 'Vetoed Trade' for its players, {yt.pacific(v['at'])} (read {now[:10]}). Nothing was applied."})
+    ss._write(path, doc)
+    return [v["txnId"] for v in vetoes]
 
 
 def record_trades(data_dir, si, trades, snapshot_id, verified_at, now) -> list:
@@ -179,7 +210,9 @@ def record_trades(data_dir, si, trades, snapshot_id, verified_at, now) -> list:
         evidence = {"status": "COMPLETED", "at": tr["at"], "by": "Yahoo transaction log",
                     "note": f"Processed on Yahoo {yt.pacific(tr['at'])}: Yahoo's public transaction log shows 'Traded to' for every player (read {now[:10]}). Recorded by the roster update."}
         hit = next((t for t in doc["transactions"] if t["status"] in ("PROPOSED", "AGREED")
-                    and {(a["playerKey"], a["to"]) for a in t["assets"] if a["type"] == "player"} == want and len(t["assets"]) == len(want)), None)
+                    and {(a["playerKey"], a["to"]) for a in t["assets"] if a["type"] == "player"} == want), None)
+        if tr.get("picks"):   # the log names picks only as text: ownership of them is the commissioner's to reconcile
+            evidence["note"] += f" Also in the trade (not mapped to pick ownership here): {'; '.join(tr['picks'])}."
         if hit:
             hit["status"] = "COMPLETED"
             hit["effectiveAt"] = tr["at"]
@@ -195,7 +228,8 @@ def record_trades(data_dir, si, trades, snapshot_id, verified_at, now) -> list:
             "participants": sorted({a["from"] for a in tr["assets"]}), "assets": tr["assets"], "recordedAt": now,
             "directionCheck": {"status": "VERIFIED", "described": described,
                                "verified": f"Yahoo's public transaction log shows each player traded to the team named, and the previous verified roster snapshot had them on the other team, so the direction was executable. Snapshot {snapshot_id} (verified {verified_at}) reflects it."},
-            "note": "Processed on Yahoo and recorded automatically by the roster update. Applied once on top of the latest verified snapshot until a Yahoo snapshot reflects it. Cap, roster and cooldown results are computed by the Trade Lab, not decided here.",
+            "note": "Processed on Yahoo and recorded automatically by the roster update. Applied once on top of the latest verified snapshot until a Yahoo snapshot reflects it. Cap, roster and cooldown results are computed by the Trade Lab, not decided here."
+                    + (f" Picks in the trade, not recorded as assets: {'; '.join(tr['picks'])}." if tr.get("picks") else ""),
             "source": f"Yahoo public transaction log (read-only, read {now[:10]}): trade processed {yt.pacific(tr['at'])}.",
             "statusHistory": [evidence], "effectiveAt": tr["at"]})
         ids.append(txn)
@@ -346,7 +380,11 @@ def build_report(outcome, obs, check, rec, dc, si, baseline, new_state, conflict
     if d.get("trades"):
         L += ["", "## Trades Yahoo processed, recorded in the ledger as COMPLETED (the owner merges this PR)", ""]
         for t in d["trades"]:
-            L.append(f"- {yt.pacific(t['at'])}: " + "; ".join(f"{a['name']} {si['shorts'][a['from']]} → {si['shorts'][a['to']]}" for a in t["assets"]))
+            L.append(f"- {yt.pacific(t['at'])}: " + "; ".join(f"{a['name']} {si['shorts'][a['from']]} → {si['shorts'][a['to']]}" for a in t["assets"])
+                     + (f" — also in the trade, picks for the commissioner to reconcile: {'; '.join(t['picks'])}" if t.get("picks") else ""))
+    if d.get("vetoes"):
+        L += ["", "## Logged trades Yahoo vetoed, set to VOID in the ledger", ""]
+        L += [f"- {v['txnId']}: vetoed {yt.pacific(v['at'])}" for v in d["vetoes"]]
     if d.get("logProblem"):
         L += ["", f"Yahoo's transaction log could not be used to explain team changes: {d['logProblem']}"]
     if d["ilMoves"]:
@@ -434,7 +472,7 @@ def run(cfg, fetcher, out_dir, data_dir=ss.DATA_DIR, apply=False, regenerate=Fal
         conflicts.append("Yahoo matches an OLDER verified snapshot exactly (a reverted state): needs a human look")
     new_status = {r["playerKey"]: r["status"] for rows in snap["teams"].values() for r in rows if r.get("status")}
     status_changed = new_status != {k: v for k, v in baseline["status"].items() if k in new_state["playerOwner"]}
-    material = bool(d["added"] or d["dropped"] or d["pickups"] or d.get("trades") or d["changedTeam"] or d["ilMoves"] or status_changed or rec["report"].get("unlisted"))
+    material = bool(d["added"] or d["dropped"] or d["pickups"] or d.get("trades") or d.get("vetoes") or d["changedTeam"] or d["ilMoves"] or status_changed or rec["report"].get("unlisted"))
     if not conflicts and not material:  # lineup-slot churn only: not worth a snapshot or a PR
         return finish("NO_CHANGE", no_change_report(
             obs, si2, dc, f"Ownership, IL labels and statuses match the current verified snapshot `{si['rosterSnapshot']['snapshotId']}`; "
@@ -453,6 +491,8 @@ def run(cfg, fetcher, out_dir, data_dir=ss.DATA_DIR, apply=False, regenerate=Fal
             raise CheckFailed(f"protected canonical data changed: {changed}")
         if d.get("trades"):
             record_trades(data_dir, si, d["trades"], snap["snapshotId"], snap["verifiedAt"], yr.now_utc())
+        if d.get("vetoes"):
+            record_vetoes(data_dir, d["vetoes"], yr.now_utc())
         report += f"\nApplied: `data/2026-27/rosters/{rel}` ({snap['snapshotId']}); the page is rebuilt from the data at deploy (scripts/build_site.py).\n"
         result["snapshot"] = snap["snapshotId"]
     return finish(outcome, report, 0)
