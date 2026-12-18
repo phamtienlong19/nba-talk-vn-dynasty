@@ -26,6 +26,14 @@
       "firstSeen": "RS-2026-10-19-878cd6e3"
     },
     {
+      "playerKey": "478.p.10596",
+      "name": "Zuby Ejiofor",
+      "nbaTeam": "ATL",
+      "displayPosition": "PF",
+      "cap": 0.0,
+      "firstSeen": "RS-2026-12-18-f42d4776"
+    },
+    {
       "playerKey": "478.p.10607",
       "name": "Trevon Brazile",
       "nbaTeam": "DEN",
@@ -48,6 +56,14 @@
       "displayPosition": "SG",
       "cap": 0.0,
       "firstSeen": "RS-2026-11-22-329a8b3f"
+    },
+    {
+      "playerKey": "478.p.10624",
+      "name": "Braden Smith",
+      "nbaTeam": "IND",
+      "displayPosition": "PG",
+      "cap": 0.0,
+      "firstSeen": "RS-2026-12-18-f42d4776"
     },
     {
       "playerKey": "478.p.5465",
