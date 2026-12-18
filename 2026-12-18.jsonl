@@ -72,3 +72,7 @@
 {"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:33:29Z","p":"10277","n":"Baylor Scheierman","team":"franchise-13","slot":"SG","st":"O","g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:37:29Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"Util","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:41:29Z","p":"6418","n":"Payton Pritchard","team":"franchise-14","slot":"IL","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:45:29Z","p":"6164","n":"Ja Morant","team":"franchise-10","slot":"PG","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:45:29Z","p":"5658","n":"Pascal Siakam","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:45:29Z","p":"4725","n":"Paul George","team":"franchise-10","slot":"F","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-18","capturedAt":"2026-12-18T23:45:29Z","p":"6551","n":"Davion Mitchell","team":"franchise-10","slot":"IL","st":"O","g":null,"pos":["PG"]}
