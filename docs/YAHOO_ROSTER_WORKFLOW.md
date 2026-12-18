@@ -153,3 +153,8 @@ of its players, the roster update records it in `season_transactions.json` as `C
 the same players if there is one) in the same PR as the roster snapshot. Such a PR merges itself like any other READY roster PR (owner
 decision, 2026-12-18, replacing the 2026-11-29 "owner merges trade outcomes"; the auto-merge size limit is 40 changes per day since the last snapshot). Trades with draft picks, three teams, a veto, or a player that moved again
 stay a CONFLICT for a human.
+
+**Vetoes and picks (2026-12-18).** When the roster update runs and a logged `PROPOSED` / `AGREED` trade is open, it also reads the log: a
+"Vetoed Trade" for exactly that trade's players sets the entry to `VOID` (veto time as evidence; nothing moved). A veto is recorded with the
+next roster PR, not on its own. A swap that also names a draft pick is recorded for its players; the pick text goes into the ledger note and
+the report for the commissioner to reconcile (the log names picks only as text, so no pick ownership is invented).

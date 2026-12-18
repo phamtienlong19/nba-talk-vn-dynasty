@@ -142,5 +142,19 @@ class TestExplain(unittest.TestCase):
         self.assertIsNotNone(yt.explain_move(self.events(POOLE_ADD, veto, POOLE_DROP), "6216", 11, 6, SINCE))
 
 
+class TestTrades(unittest.TestCase):
+    def test_processed_vetoed_and_pick_trades_are_told_apart(self):
+        html = page(trade("Dec 4, 4:21 am", [(15, ["6568"]), (1, ["6595", "2027 Round 1 Pick"])]),
+                    trade("Nov 27, 11:26 pm", [(15, ["10278"]), (1, ["6595"])], "Vetoed Trade to"))
+        ev = yt.parse_page(html)
+        got = yt.trades(ev, "2026-11-20T00:00:00Z")
+        self.assertEqual([t["status"] for t in got], ["VETOED", "PROCESSED"])                       # oldest first
+        self.assertEqual(sorted(got[0]["players"]), ["10278", "6595"])
+        self.assertEqual(got[1]["picks"], ["2027 Round 1 Pick"])
+        self.assertFalse(got[1]["complete"])                                                         # a pick makes it a human's to reconcile
+        self.assertEqual(sorted(m["playerId"] for m in got[1]["moves"]), ["6568", "6595"])
+        self.assertEqual(yt.trades(ev, "2026-12-01T00:00:00Z")[0]["status"], "PROCESSED")           # the veto is older than the window
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -161,7 +161,8 @@ def explain_move(events, player_id, from_team, to_team, since, until=None):
 
 
 def trades(events, since, until=None) -> list:
-    """Processed trades in the log between `since` and `until`: [{"at", "moves": [{"playerId", "to"}], "complete": bool}], oldest first.
+    """Trades and vetoes in the log between `since` and `until`: [{"at", "status": PROCESSED|VETOED|MIXED, "players", "picks" (text of any
+    non-player asset), "moves": [{"playerId", "to"}], "complete": bool}], oldest first.
     Yahoo writes one row per receiving team, all with the trade's time. complete = every asset is a player (a draft pick or a row this reader
     cannot name makes the trade a human's to record) and no veto was posted for that time."""
     floor = (_utc(since) - SLACK).strftime(FMT)
@@ -171,7 +172,11 @@ def trades(events, since, until=None) -> list:
             by_time.setdefault(e["at"], []).append(e)
     out = []
     for at, rows in sorted(by_time.items()):
-        out.append({"at": at, "moves": [{"playerId": e["playerId"], "to": e["teamId"]} for e in rows if e["kind"] == "TRADE" and e["playerId"]],
+        kinds = {e["kind"] for e in rows}
+        picks = [e["text"] for e in rows if not e["playerId"] and e.get("text")]
+        out.append({"at": at, "status": "VETOED" if kinds == {"VETO"} else "PROCESSED" if kinds == {"TRADE"} else "MIXED", "picks": picks,
+                    "players": [e["playerId"] for e in rows if e["playerId"]],
+                    "moves": [{"playerId": e["playerId"], "to": e["teamId"]} for e in rows if e["kind"] == "TRADE" and e["playerId"]],
                     "complete": all(e["kind"] == "TRADE" and e["playerId"] for e in rows)})
     return out
 
