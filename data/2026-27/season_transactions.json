@@ -374,6 +374,49 @@
           "note": "Vetoed: Yahoo's public transaction log shows 'Vetoed Trade' for both players, 27 Nov 23:26 US Pacific (read 2026-11-29). Nothing was applied."
         }
       ]
+    },
+    {
+      "txnId": "PROP-2026-007",
+      "type": "TRADE",
+      "status": "COMPLETED",
+      "label": "LONG CON ↔ BZ",
+      "participants": [
+        "franchise-04",
+        "franchise-15"
+      ],
+      "assets": [
+        {
+          "type": "player",
+          "playerKey": "478.p.6568",
+          "name": "Bones Hyland",
+          "from": "franchise-04",
+          "to": "franchise-15"
+        },
+        {
+          "type": "player",
+          "playerKey": "478.p.6595",
+          "name": "Charles Bassey",
+          "from": "franchise-15",
+          "to": "franchise-04"
+        }
+      ],
+      "recordedAt": "2026-12-18T00:00:00Z",
+      "directionCheck": {
+        "status": "VERIFIED",
+        "described": "Hyland to Bz; Bassey to LC",
+        "verified": "Roster snapshot RS-2026-12-04-a7f7afe8 (Yahoo team pages, read-only, 2026-12-04T01:59:06Z, before the trade): LC (franchise-04) owns Bones Hyland and Bz (franchise-15) owns Charles Bassey, so the direction was executable."
+      },
+      "note": "Processed on Yahoo, not logged beforehand. Applied once on top of the latest verified snapshot until a Yahoo snapshot reflects it. Cap, roster and cooldown results are computed by the Trade Lab, not decided here.",
+      "source": "Yahoo public transaction log (read-only, read 2026-12-18): trade processed 4 Dec 2026 4:21 am US Pacific, Bones Hyland to Bz, Charles Bassey to LC.",
+      "statusHistory": [
+        {
+          "status": "COMPLETED",
+          "at": "2026-12-04T12:21:00Z",
+          "by": "Yahoo transaction log",
+          "note": "Processed on Yahoo; recorded directly as COMPLETED."
+        }
+      ],
+      "effectiveAt": "2026-12-04T12:21:00Z"
     }
   ]
 }
