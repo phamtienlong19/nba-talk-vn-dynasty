@@ -70,7 +70,7 @@ workflows under the same conditions (`READY`/changed, only their own data files 
 tests passed, PR checks green; `docs/BOT_PRS.md`). A player on a different team counts as an add and a drop, not an
 ownership change, when Yahoo's transaction log shows our team dropping him and the other team picking him up with no trade in between (owner
 decision, 2026-11-29; `docs/YAHOO_ROSTER_WORKFLOW.md`). Anything else (ownership change, CONFLICT, a newly changed Yahoo cap
-snapshot promoted to official) still waits for a human. Agents in a session still never merge.
+snapshot promoted to official) still waits for a human. A processed two-team player-for-player trade that Yahoo's log explains in full is recorded in the ledger and auto-merged with the roster PR, and the size limit scales with the days since the last snapshot (owner decision, 2026-12-18). Agents in a session still never merge.
 
 Software/agents may surface evidence and propose changes. Humans
 approve governance/state changes.

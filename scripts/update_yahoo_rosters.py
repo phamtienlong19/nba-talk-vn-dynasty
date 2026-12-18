@@ -30,6 +30,8 @@ Standard library only (plus the existing Playwright dependency when --engine bro
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import math
 import hashlib
 import json
 import os
@@ -44,7 +46,7 @@ import yahoo_rosters as yr  # noqa: E402
 import yahoo_transactions as yt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AUTOMERGE_MAX_CHANGES = 40  # adds + drops + IL moves in one capture; a bigger swing looks like a bad page, not a week of pickups
+AUTOMERGE_MAX_CHANGES = 40  # adds + drops + IL moves per day since the last snapshot; a bigger swing looks like a bad page, not a week of pickups
 LONG_TERM = ("O", "OUT", "INJ", "OFS")  # Yahoo statuses that mean out (config/roster_rules.json longTermInjured.outStatuses)
 FAILURE_HELP = {
     "AUTH_REQUIRED": "Yahoo returned a sign-in page or the stored session is unusable. Re-run `yahoo_rosters.py login` and "
@@ -99,13 +101,15 @@ def _canonical_key(si, aliases, team_row):
     return k
 
 
-def automerge_ok(outcome, d) -> bool:
+def automerge_ok(outcome, d, days=1) -> bool:
     """May the workflow merge this PR itself once its checks pass? Only a READY capture whose whole change is free-agent
     adds / drops (a pickup of a dropped player included), IL moves and statuses (READY already excludes every other ownership
     change, unreflected trades and import-blocking problems) and is small enough to look like real activity rather than a
     broken page. Everything else waits for a human."""
     changes = len(d["added"]) + len(d["dropped"]) + len(d.get("pickups", ())) + len(d["ilMoves"])
-    return outcome == "READY" and not d["changedTeam"] and changes <= AUTOMERGE_MAX_CHANGES
+    # the limit is per day since the last verified snapshot: a catch-up after an outage is naturally bigger. A processed trade that Yahoo's log
+    # explains in full (find_trades) is recorded in the same PR and merges like the rest (owner decision, 2026-12-18).
+    return outcome == "READY" and not d["changedTeam"] and changes <= AUTOMERGE_MAX_CHANGES * max(1, math.ceil(days))
 
 
 def explain_pickups(cfg, fetcher, si, d, since, until, delay=None) -> str:
@@ -130,7 +134,73 @@ def explain_pickups(cfg, fetcher, si, d, since, until, delay=None) -> str:
         else:
             left.append(x)
     d["changedTeam"] = left
+    d["trades"] = find_trades(events, si, yahoo_team, d, since, until)
     return ""
+
+
+def find_trades(events, si, yahoo_team, d, since, until) -> list:
+    """Processed two-team player-for-player trades that Yahoo's log shows and that explain EVERY team change of their players: removed from
+    d["changedTeam"] and returned as ledger entries to record (COMPLETED). Anything else (picks, three teams, a veto, a player that did not
+    move as the log says) stays a CONFLICT for a human."""
+    rev = {v: k for k, v in si["shorts"].items()}
+    by_pid = {}
+    for x in d["changedTeam"]:
+        key = x["key"] if ".p." in x["key"] else (si["extraPlayers"].get(x["key"]) or {}).get("yahooPlayerKey") or ""
+        if key:
+            by_pid[key.split(".p.")[-1]] = x
+    found, taken = [], set()
+    for tr in yt.trades(events, since, until):
+        if not tr["complete"] or len(tr["moves"]) < 2:
+            continue
+        xs = [by_pid.get(m["playerId"]) for m in tr["moves"]]
+        if any(x is None for x in xs) or any(id(x) in taken for x in xs):
+            continue
+        if any(yahoo_team.get(x["to"]) != m["to"] for x, m in zip(xs, tr["moves"])) or {x["from"] for x in xs} != {x["to"] for x in xs} or len(
+                {x["to"] for x in xs}) != 2:
+            continue
+        if any(len([e for e in events if e["playerId"] == m["playerId"] and e["kind"] != "OTHER" and e["at"] >= tr["at"]]) != 1 for m in tr["moves"]):
+            continue  # he was traded, then dropped / moved again: the final owner is not the trade's doing
+        taken.update(id(x) for x in xs)
+        found.append({"at": tr["at"], "assets": [{"type": "player", "playerKey": x["key"], "name": x["player"], "from": rev[x["from"]], "to": rev[x["to"]]}
+                                                 for x in xs]})
+    d["changedTeam"] = [x for x in d["changedTeam"] if id(x) not in taken]
+    return found
+
+
+def record_trades(data_dir, si, trades, snapshot_id, verified_at, now) -> list:
+    """Write each processed trade into the ledger as COMPLETED (completing a logged PROPOSED / AGREED entry for the same players when there is
+    one, otherwise a new PROP entry). -> the txnIds touched."""
+    path = os.path.join(data_dir, "season_transactions.json")
+    doc = ss._load(path)
+    ids = []
+    for tr in trades:
+        want = {(a["playerKey"], a["to"]) for a in tr["assets"]}
+        label = " ↔ ".join(si["shorts"][f].upper() for f in sorted({a["from"] for a in tr["assets"]}))
+        evidence = {"status": "COMPLETED", "at": tr["at"], "by": "Yahoo transaction log",
+                    "note": f"Processed on Yahoo {yt.pacific(tr['at'])}: Yahoo's public transaction log shows 'Traded to' for every player (read {now[:10]}). Recorded by the roster update."}
+        hit = next((t for t in doc["transactions"] if t["status"] in ("PROPOSED", "AGREED")
+                    and {(a["playerKey"], a["to"]) for a in t["assets"] if a["type"] == "player"} == want and len(t["assets"]) == len(want)), None)
+        if hit:
+            hit["status"] = "COMPLETED"
+            hit["effectiveAt"] = tr["at"]
+            hit["statusHistory"].append(evidence)
+            ids.append(hit["txnId"])
+            continue
+        year = doc.get("season", "2026-27")[:4]
+        n = 1 + max([int(t["txnId"].rsplit("-", 1)[1]) for t in doc["transactions"] if t["txnId"].startswith(f"PROP-{year}-")] or [0])
+        txn = f"PROP-{year}-{n:03d}"
+        described = "; ".join(f"{a['name']} to {si['shorts'][a['to']]}" for a in tr["assets"])
+        doc["transactions"].append({
+            "txnId": txn, "type": "TRADE", "status": "COMPLETED", "label": label,
+            "participants": sorted({a["from"] for a in tr["assets"]}), "assets": tr["assets"], "recordedAt": now,
+            "directionCheck": {"status": "VERIFIED", "described": described,
+                               "verified": f"Yahoo's public transaction log shows each player traded to the team named, and the previous verified roster snapshot had them on the other team, so the direction was executable. Snapshot {snapshot_id} (verified {verified_at}) reflects it."},
+            "note": "Processed on Yahoo and recorded automatically by the roster update. Applied once on top of the latest verified snapshot until a Yahoo snapshot reflects it. Cap, roster and cooldown results are computed by the Trade Lab, not decided here.",
+            "source": f"Yahoo public transaction log (read-only, read {now[:10]}): trade processed {yt.pacific(tr['at'])}.",
+            "statusHistory": [evidence], "effectiveAt": tr["at"]})
+        ids.append(txn)
+    ss._write(path, doc)
+    return ids
 
 
 def double_checks(si_new, aliases, obs, snap, baseline_checks, new_state) -> dict:
@@ -273,6 +343,10 @@ def build_report(outcome, obs, check, rec, dc, si, baseline, new_state, conflict
         for x in d["pickups"]:
             drop, add = x["steps"][0], x["steps"][-1]
             L.append(f"- {x['player']}: dropped by **{x['from']}** {yt.pacific(drop['at'])} → added by **{x['to']}** {yt.pacific(add['at'])}")
+    if d.get("trades"):
+        L += ["", "## Trades Yahoo processed, recorded in the ledger as COMPLETED (the owner merges this PR)", ""]
+        for t in d["trades"]:
+            L.append(f"- {yt.pacific(t['at'])}: " + "; ".join(f"{a['name']} {si['shorts'][a['from']]} → {si['shorts'][a['to']]}" for a in t["assets"]))
     if d.get("logProblem"):
         L += ["", f"Yahoo's transaction log could not be used to explain team changes: {d['logProblem']}"]
     if d["ilMoves"]:
@@ -360,14 +434,15 @@ def run(cfg, fetcher, out_dir, data_dir=ss.DATA_DIR, apply=False, regenerate=Fal
         conflicts.append("Yahoo matches an OLDER verified snapshot exactly (a reverted state): needs a human look")
     new_status = {r["playerKey"]: r["status"] for rows in snap["teams"].values() for r in rows if r.get("status")}
     status_changed = new_status != {k: v for k, v in baseline["status"].items() if k in new_state["playerOwner"]}
-    material = bool(d["added"] or d["dropped"] or d["pickups"] or d["changedTeam"] or d["ilMoves"] or status_changed or rec["report"].get("unlisted"))
+    material = bool(d["added"] or d["dropped"] or d["pickups"] or d.get("trades") or d["changedTeam"] or d["ilMoves"] or status_changed or rec["report"].get("unlisted"))
     if not conflicts and not material:  # lineup-slot churn only: not worth a snapshot or a PR
         return finish("NO_CHANGE", no_change_report(
             obs, si2, dc, f"Ownership, IL labels and statuses match the current verified snapshot `{si['rosterSnapshot']['snapshotId']}`; "
                           f"{len(d['lineupOnly'])} players only moved between bench and lineup slots, which does not affect ownership, "
                           "payroll or the checks. Nothing to do.", run_info), 0)
     outcome = "CONFLICT" if conflicts else "READY"
-    result["automerge"] = automerge_ok(outcome, d)
+    age = (dt.datetime.strptime(snap["verifiedAt"], "%Y-%m-%dT%H:%M:%SZ") - dt.datetime.strptime(si["rosterSnapshot"]["verifiedAt"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() / 86400
+    result["automerge"] = automerge_ok(outcome, d, age)
     report = build_report(outcome, obs, check, rec, dc, si2, baseline, new_state, conflicts, run_info)
     if outcome == "READY" and apply:
         before = protected_files(data_dir)
@@ -376,6 +451,8 @@ def run(cfg, fetcher, out_dir, data_dir=ss.DATA_DIR, apply=False, regenerate=Fal
         changed = [k for k in before if before[k] != after.get(k)]
         if changed or set(after) - set(before) != {os.path.join("rosters", rel)}:
             raise CheckFailed(f"protected canonical data changed: {changed}")
+        if d.get("trades"):
+            record_trades(data_dir, si, d["trades"], snap["snapshotId"], snap["verifiedAt"], yr.now_utc())
         report += f"\nApplied: `data/2026-27/rosters/{rel}` ({snap['snapshotId']}); the page is rebuilt from the data at deploy (scripts/build_site.py).\n"
         result["snapshot"] = snap["snapshotId"]
     return finish(outcome, report, 0)
