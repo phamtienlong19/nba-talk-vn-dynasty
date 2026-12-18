@@ -278,7 +278,7 @@ class TestRenderedCards(unittest.TestCase):
         self.assertNotIn("DIRECTION CHECK", lab)                       # internal notes are never published
         self.assertNotIn("AMENDMENT", lab)                             # withdrawn: not actionable
         done = re.search(r'id="lab-done">(.*?)</details>', self.official, re.S).group(1)
-        self.assertEqual(done.count('class="tcard done'), 6)
+        self.assertEqual(done.count('class="tcard done'), 7)
         self.assertIn("Jaxson Hayes", done)                           # the Long con / CrazyCat trade (completed 2026-11-14)
         self.assertIn("OG Anunoby", done)                             # the Long con / Thịnh trade, once official
         self.assertIn("Morez Johnson Jr.", done)
@@ -864,8 +864,14 @@ class TestRenderedCards(unittest.TestCase):
     def test_held_players_show_when_the_hold_lifts_not_the_date(self):
         # Pills only exist while somebody is inside a cooldown, which depends on today's date: this test failed on main once the last trade's
         # 14 days had passed. Freeze the page's clock one day after the newest acquisition in the data so it holds on any calendar day.
-        acq = json.loads(re.search(r'id="league-data">(.*?)</script>', open(INDEX, encoding="utf-8").read(), re.S).group(1).replace("<\\/", "</"))["trade"]["acq"]
+        league = json.loads(re.search(r'id="league-data">(.*?)</script>', open(INDEX, encoding="utf-8").read(), re.S).group(1).replace("<\\/", "</"))
+        acq = league["trade"]["acq"]
         newest = max(acq.values())[:10]
+        # open the checker on the team that acquired the newest player (by default it shows two teams that need not have traded lately),
+        # moving one of that team's other players so the acquired player stays put and keeps his hold pill
+        newest_key, newest_team = max(acq, key=acq.get).split("|")
+        other_team = next(f for f in ("franchise-01", "franchise-02") if f != newest_team)
+        moved_key = next(p["k"] for p in league["scenarios"][""]["teams"][newest_team]["roster"] if p["k"] != newest_key)
         frozen = (datetime.date.fromisoformat(newest) + datetime.timedelta(days=1)).isoformat() + "T12:00:00Z"
         r = self._drive("""
           var q=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
@@ -874,7 +880,7 @@ class TestRenderedCards(unittest.TestCase):
           D2.teams.forEach(function(t){base[t.id].roster.forEach(function(p){if(!held&&NBA_NAV.D.trade.acq[p.k+'|'+t.id]){held={k:p.k,f:t.id};}});});
           var other=D2.teams.filter(function(t){return t.id!==held.f;})[0].id;
           var res=NBA_NAV.check([{key:held.k,from:held.f,to:other},{key:base[other].roster[base[other].roster.length-1].k,from:other,to:held.f}],'2026-10-21T00:00:00Z');
-          R.reason=(res.rules.filter(function(x){return x.rule==='cooldown'&&x.level==='blocked';})[0]||{}).reason||'';""", now=frozen)
+          R.reason=(res.rules.filter(function(x){return x.rule==='cooldown'&&x.level==='blocked';})[0]||{}).reason||'';""", now=frozen, hash_="?check=%s~%s" % (moved_key, other_team))
         self.assertTrue(r["pills"])
         for p in r["pills"]:
             self.assertRegex(p, r"^TRADABLE IN \d+ DAYS?$")                       # days left, not a date to count back from
