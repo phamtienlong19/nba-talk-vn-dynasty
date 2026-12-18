@@ -368,7 +368,7 @@ def reconcile(si, obs, data_dir=ss.DATA_DIR) -> dict:
     # differences that line up with a recorded but not-completed transaction are labelled, never applied
     open_moves = {}
     for t in si["seasonTxns"]:
-        if t["status"] != "COMPLETED":
+        if t["status"] not in ("COMPLETED", "VOID"):
             for a in t["assets"]:
                 if a["type"] == "player":
                     open_moves[(a["playerKey"], a["to"])] = (t["txnId"], t["status"])

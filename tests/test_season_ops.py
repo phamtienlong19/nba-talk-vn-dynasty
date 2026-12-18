@@ -356,7 +356,7 @@ class TestVerifiedYahooImport(unittest.TestCase):
         snap = self.si["rosterSnapshot"]
         self.assertEqual(snap["kind"], "VERIFIED_IMPORT")
         self.assertIn("Yahoo Fantasy league 85092", snap["source"])
-        self.assertIn([t["txnId"] for t in ss.pending_completed(self.si)], ([], ["PROP-2026-004"], ["PROP-2026-005"], ["PROP-2026-004", "PROP-2026-005"]))   # until Yahoo shows the Long con / CrazyCat (2026-11-14) and Bsy / Bz (2026-11-20) trades
+        self.assertIn([t["txnId"] for t in ss.pending_completed(self.si)], ([], ["PROP-2026-004"], ["PROP-2026-005"], ["PROP-2026-004", "PROP-2026-005"], ["PROP-2026-007"], ["PROP-2026-004", "PROP-2026-005", "PROP-2026-007"]))   # until Yahoo shows the Long con / CrazyCat (2026-11-14), Bsy / Bz (2026-11-20) and Long con / Bz (2026-12-04) trades
         self.assertEqual([t["txnId"] for t in ss.reflected_completed(self.si)][:3], ["TXN-2026-001", "PROP-2026-001", "PROP-2026-002"])
 
     def test_reflected_trades_are_history_not_reapplied(self):

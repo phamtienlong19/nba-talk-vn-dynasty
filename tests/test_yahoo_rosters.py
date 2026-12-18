@@ -326,6 +326,21 @@ class TestReconciliation(unittest.TestCase):
             self.assertEqual(x[0]["note"], "matches PROP-TEST (PROPOSED), which is not recorded as completed")
             self.assertEqual(ss.season_state(td.si())["playerOwner"][JOKIC], BSY)
 
+    def test_team_change_matching_a_void_proposal_is_not_labelled_as_waiting(self):
+        with TempData() as td:
+            doc = ss._load(os.path.join(td.dir, "season_transactions.json"))
+            doc["transactions"].append({"txnId": "PROP-TEST", "type": "TRADE", "status": "VOID", "label": "TEST",
+                                        "participants": [BSY, SUP], "recordedAt": "2026-10-19",
+                                        "assets": [{"type": "player", "playerKey": JOKIC, "from": BSY, "to": SUP}]})
+            ss._write(os.path.join(td.dir, "season_transactions.json"), doc)
+            obs = reference()
+            b8 = next(t for t in obs["teams"] if t["teamId"] == 8)
+            j = next(p for p in b8["players"] if p["playerId"] == "5352")
+            b8["players"].remove(j)
+            next(t for t in obs["teams"] if t["teamId"] == 16)["players"].append(j)
+            rec = yr.reconcile(td.si(), obs, td.dir)
+            self.assertEqual(rec["diff"]["changedTeam"][0]["note"], "not explained by any recorded transaction")  # a vetoed trade is over, not pending
+
     def test_observation_vs_previous_observation(self):
         old = reference()
         new = copy.deepcopy(old)
