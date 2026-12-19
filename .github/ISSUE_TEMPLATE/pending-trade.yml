@@ -1,0 +1,15 @@
+name: Pending trade
+description: Log a trade that is pending on Yahoo so the Trade Lab shows it. The roster update completes or voids it when Yahoo decides.
+title: "Pending trade"
+labels: ["pending-trade"]
+body:
+  - type: textarea
+    id: lines
+    attributes:
+      label: Trade lines
+      description: One line per player, "player -> team that receives him". A short name works if it is unique. Picks are not handled here.
+      placeholder: |
+        Walter -> Bz
+        Bassey -> LC
+    validations:
+      required: true

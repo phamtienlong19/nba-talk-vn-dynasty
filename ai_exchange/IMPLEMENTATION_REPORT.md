@@ -1,9 +1,13 @@
-# Plan H, PR B: vetoes and pick trades in the roster update
+# Plan H, PR C: pending trades entered through a short form
 
-- `scripts/yahoo_transactions.py`: `trades()` now reports `status` (PROCESSED / VETOED / MIXED), `players` and `picks` (text of any non-player asset).
-- `scripts/update_yahoo_rosters.py`: while a logged PROPOSED / AGREED trade is open the log is read (back to its `recordedAt`); a veto for exactly
-  its players sets it `VOID` (`find_vetoes`, `record_vetoes`), recorded with the next roster PR (a veto alone moves no roster).
-  A swap that also names a pick is recorded for its players; the pick text goes into the ledger note and the report, no pick ownership invented.
-- Tests: veto voids an AGREED entry; swap with a pick; one-sided row still CONFLICT; `trades()` statuses; "log not read" test now needs no open trade.
+- `.github/ISSUE_TEMPLATE/pending-trade.yml`: one textarea, lines like `Walter -> Bz`.
+- `.github/workflows/log-pending-trade.yml`: runs only for the repository owner's labelled issue; the text reaches the script through an
+  env var only. Writes the entry, validates, checks only the ledger changed, opens a PR and merges it through `scripts/bot_pr.sh`, comments the
+  rule check on the issue and closes it.
+- `scripts/log_trade.py`: parse lines, resolve players (current rosters, accents/case ignored, unique substring) and teams, refuse ambiguity,
+  duplicates and wrong direction (nothing written, comment says why), run `trade_checker.check_proposal`, write an `AGREED` entry. A blocked
+  trade is still logged: the commissioner decides. Comment is facts only, no "$", no advice.
+- The roster update (#328/#329) later completes (COMPLETED) or voids (VOID) the same entry.
+- Docs: `docs/YAHOO_ROSTER_WORKFLOW.md`. Tests: `tests/test_log_trade.py`.
 
-Checked: full `scripts/run_tests.py` and `./validate.sh`. Not run against live Yahoo (nothing open or pending now).
+Checked: full `scripts/run_tests.py` (1039, 2 skipped), `./validate.sh`. NOT run for real: the workflow itself (needs a live issue and `ROSTER_PR_TOKEN`).
