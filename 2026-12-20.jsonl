@@ -68,3 +68,7 @@
 {"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:30:10Z","p":"10104","n":"Brandon Miller","team":"franchise-13","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:30:10Z","p":"6552","n":"Ziaire Williams","team":"franchise-13","slot":null,"st":null,"g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:30:10Z","p":"10112","n":"Julian Strawther","team":"franchise-13","slot":null,"st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:42:44Z","p":"5769","n":"Lauri Markkanen","team":"franchise-06","slot":"PF","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:42:44Z","p":"6253","n":"Naz Reid","team":"franchise-06","slot":"C","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:42:44Z","p":"6569","n":"Cam Thomas","team":"franchise-06","slot":"Util","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T18:42:44Z","p":"6703","n":"Jalen Duren","team":"franchise-06","slot":"IL","st":"O","g":null,"pos":["C"]}
