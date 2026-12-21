@@ -102,3 +102,6 @@
 {"kind":"state","date":"2026-12-20","capturedAt":"2026-12-20T23:31:43Z","p":"6175","n":"Tyler Herro","team":"franchise-07","slot":"G","st":"Q","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-20","capturedAt":"2026-12-21T00:11:44Z","p":"6450","n":"Paul Reed","team":"franchise-01","slot":"IL","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-20","capturedAt":"2026-12-21T00:11:44Z","p":"6175","n":"Tyler Herro","team":"franchise-07","slot":"G","st":"O","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-21T00:24:13Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"Util","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-21T00:24:13Z","p":"6450","n":"Paul Reed","team":"franchise-01","slot":"F","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-20","capturedAt":"2026-12-21T00:24:13Z","p":"5295","n":"Aaron Gordon","team":"franchise-01","slot":"IL","st":"O","g":null,"pos":["PF","C"]}
