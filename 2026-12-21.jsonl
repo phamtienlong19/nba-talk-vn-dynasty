@@ -105,3 +105,6 @@
 {"kind":"state","date":"2026-12-21","capturedAt":"2026-12-21T23:38:29Z","p":"10096","n":"Ausar Thompson","team":"franchise-03","slot":"SF","st":null,"g":null,"pos":["SG","SF","PF"]}
 {"kind":"state","date":"2026-12-21","capturedAt":"2026-12-21T23:38:29Z","p":"10314","n":"Tyler Kolek","team":"franchise-03","slot":"PG","st":null,"g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-21","capturedAt":"2026-12-21T23:38:29Z","p":"6720","n":"Peyton Watson","team":"franchise-03","slot":"IL","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-21","capturedAt":"2026-12-22T00:03:14Z","p":"6701","n":"Ousmane Dieng","team":"franchise-02","slot":"FC","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-21","capturedAt":"2026-12-22T00:03:14Z","p":"6076","n":"Kenrich Williams","team":"franchise-02","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-21","capturedAt":"2026-12-22T00:03:14Z","p":"4840","n":"Kyrie Irving","team":"franchise-02","slot":"IL","st":"O","g":null,"pos":["PG","SG"]}
