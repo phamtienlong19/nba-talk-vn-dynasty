@@ -417,6 +417,63 @@
         }
       ],
       "effectiveAt": "2026-12-04T12:21:00Z"
+    },
+    {
+      "txnId": "PROP-2026-008",
+      "type": "TRADE",
+      "status": "COMPLETED",
+      "label": "MAXFIXE ↔ DONTRICK",
+      "participants": [
+        "franchise-07",
+        "franchise-10"
+      ],
+      "assets": [
+        {
+          "type": "player",
+          "playerKey": "478.p.10496",
+          "name": "Maxime Raynaud",
+          "from": "franchise-10",
+          "to": "franchise-07"
+        },
+        {
+          "type": "player",
+          "playerKey": "478.p.5601",
+          "name": "Brandon Ingram",
+          "from": "franchise-10",
+          "to": "franchise-07"
+        },
+        {
+          "type": "player",
+          "playerKey": "478.p.6218",
+          "name": "Kevin Porter Jr.",
+          "from": "franchise-07",
+          "to": "franchise-10"
+        },
+        {
+          "type": "player",
+          "playerKey": "478.p.5663",
+          "name": "Ivica Zubac",
+          "from": "franchise-07",
+          "to": "franchise-10"
+        }
+      ],
+      "recordedAt": "2026-12-22T03:19:53Z",
+      "directionCheck": {
+        "status": "VERIFIED",
+        "described": "Maxime Raynaud to Maxfixe; Brandon Ingram to Maxfixe; Kevin Porter Jr. to DonTrick; Ivica Zubac to DonTrick",
+        "verified": "Yahoo's public transaction log shows each player traded to the team named, and the previous verified roster snapshot had them on the other team, so the direction was executable. Snapshot RS-2026-12-22-2dfc270b (verified 2026-12-22T03:19:24Z) reflects it."
+      },
+      "note": "Processed on Yahoo and recorded automatically by the roster update. Applied once on top of the latest verified snapshot until a Yahoo snapshot reflects it. Cap, roster and cooldown results are computed by the Trade Lab, not decided here.",
+      "source": "Yahoo public transaction log (read-only, read 2026-12-22): trade processed 20 Dec 03:58 PT.",
+      "statusHistory": [
+        {
+          "status": "COMPLETED",
+          "at": "2026-12-20T11:58:00Z",
+          "by": "Yahoo transaction log",
+          "note": "Processed on Yahoo 20 Dec 03:58 PT: Yahoo's public transaction log shows 'Traded to' for every player (read 2026-12-22). Recorded by the roster update."
+        }
+      ],
+      "effectiveAt": "2026-12-20T11:58:00Z"
     }
   ]
 }
