@@ -1,13 +1,10 @@
-# Plan H, PR C: pending trades entered through a short form
+# Roster refresh failed READY->red: tests pinned to the ledger (2026-12-22)
 
-- `.github/ISSUE_TEMPLATE/pending-trade.yml`: one textarea, lines like `Walter -> Bz`.
-- `.github/workflows/log-pending-trade.yml`: runs only for the repository owner's labelled issue; the text reaches the script through an
-  env var only. Writes the entry, validates, checks only the ledger changed, opens a PR and merges it through `scripts/bot_pr.sh`, comments the
-  rule check on the issue and closes it.
-- `scripts/log_trade.py`: parse lines, resolve players (current rosters, accents/case ignored, unique substring) and teams, refuse ambiguity,
-  duplicates and wrong direction (nothing written, comment says why), run `trade_checker.check_proposal`, write an `AGREED` entry. A blocked
-  trade is still logged: the commissioner decides. Comment is facts only, no "$", no advice.
-- The roster update (#328/#329) later completes (COMPLETED) or voids (VOID) the same entry.
-- Docs: `docs/YAHOO_ROSTER_WORKFLOW.md`. Tests: `tests/test_log_trade.py`.
+The roster update recorded a processed Maxfixe / DonTrick trade (20 Dec) as designed, but the run's own gate failed on tests that hard-coded
+the list of completed trades (`test_league_state_data`, `test_season_ops`, `test_scenario_rendering`), so no PR opened for 1.5 days (issue #362).
 
-Checked: full `scripts/run_tests.py` (1039, 2 skipped), `./validate.sh`. NOT run for real: the workflow itself (needs a live issue and `ROSTER_PR_TOKEN`).
+- Those three assertions now read the completed trades from `season_transactions.json`.
+- Report heading no longer says the owner merges the PR (it merges itself).
+
+Checked: dry run on live Yahoo in a scratch worktree is READY (the trade recorded, 11 IL moves); `./validate.sh` and the full suite on that caught-up
+data pass after this fix (1 failing group before it, now 0). Targeted tests + validate on this branch.

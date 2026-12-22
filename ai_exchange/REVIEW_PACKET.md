@@ -1,6 +1,6 @@
 # Review Packet
 
-Generated: 2026-12-18T07:50:41Z
+Generated: 2026-12-22T01:51:51Z
 
 ## Task
 Active Task
@@ -9,8 +9,8 @@ Active Task
 READY_FOR_REVIEW
 
 ## Git
-Branch: feat/pending-trade-form
-Commit: ea1f523
+Branch: fix/ledger-pinned-tests
+Commit: d1b3148
 Base: main
 Working tree: dirty
 
@@ -27,12 +27,14 @@ Fingerprint: FRESH
 
 ## Changes
 ```
-
+ tests/test_league_state_data.py | 13 ++++++++-----
+ tests/test_season_ops.py        |  3 ++-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 ```
 
 ## Validation
 - site validation: PASS
-- tests: PASS (full run, 1039 ran, 2 skipped, at ea1f523 with uncommitted changes)
+- tests: PASS (named run, 195 ran, 2 skipped, at d1b3148 with uncommitted changes)
 - Yahoo refresh: last local snapshot: draft_analysis_2026-10-05T032730Z.json
 - live HTTP: OK
 
@@ -42,7 +44,8 @@ Cap snapshot: 131-178
 Yahoo source timestamp: 2026-10-05T03:27:30Z
 
 ## Files Changed
-(none)
+- tests/test_league_state_data.py
+- tests/test_season_ops.py
 
 ## Issues
 - New manual workflow `Update Yahoo Rosters` (`.github/workflows/update-yahoo-rosters.yml`), authorised by the owner on 2026-10-20 (this replaces the earlier "no Yahoo credentials in Actions" rule for this one workflow). Setup, run and failure guide: `docs/YAHOO_ROSTER_WORKFLOW.md`.
@@ -55,4 +58,4 @@ Yahoo source timestamp: 2026-10-05T03:27:30Z
 - Set the secret and repo settings (docs/YAHOO_ROSTER_WORKFLOW.md), then run the workflow once from main.
 
 ## Suggested Next Step
-Open/update the PR from `feat/pending-trade-form` if not already done, then request human/ChatGPT review of this packet.
+Open/update the PR from `fix/ledger-pinned-tests` if not already done, then request human/ChatGPT review of this packet.

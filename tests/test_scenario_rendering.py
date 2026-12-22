@@ -278,7 +278,8 @@ class TestRenderedCards(unittest.TestCase):
         self.assertNotIn("DIRECTION CHECK", lab)                       # internal notes are never published
         self.assertNotIn("AMENDMENT", lab)                             # withdrawn: not actionable
         done = re.search(r'id="lab-done">(.*?)</details>', self.official, re.S).group(1)
-        self.assertEqual(done.count('class="tcard done'), 7)
+        completed = [t for t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "2026-27", "season_transactions.json"), encoding="utf-8"))["transactions"] if t["status"] == "COMPLETED"]
+        self.assertEqual(done.count('class="tcard done'), len(completed))   # one card per completed trade, however many Yahoo has processed
         self.assertIn("Jaxson Hayes", done)                           # the Long con / CrazyCat trade (completed 2026-11-14)
         self.assertIn("OG Anunoby", done)                             # the Long con / Thịnh trade, once official
         self.assertIn("Morez Johnson Jr.", done)
