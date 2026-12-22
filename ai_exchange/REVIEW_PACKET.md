@@ -1,6 +1,6 @@
 # Review Packet
 
-Generated: 2026-12-18T07:24:57Z
+Generated: 2026-12-18T07:50:41Z
 
 ## Task
 Active Task
@@ -9,8 +9,8 @@ Active Task
 READY_FOR_REVIEW
 
 ## Git
-Branch: fix/trade-vetoes-and-picks
-Commit: 30b3a96
+Branch: feat/pending-trade-form
+Commit: ea1f523
 Base: main
 Working tree: dirty
 
@@ -32,7 +32,7 @@ Fingerprint: FRESH
 
 ## Validation
 - site validation: PASS
-- tests: PASS (full run, 1031 ran, 2 skipped, at 30b3a96 with uncommitted changes)
+- tests: PASS (full run, 1039 ran, 2 skipped, at ea1f523 with uncommitted changes)
 - Yahoo refresh: last local snapshot: draft_analysis_2026-10-05T032730Z.json
 - live HTTP: OK
 
@@ -55,4 +55,4 @@ Yahoo source timestamp: 2026-10-05T03:27:30Z
 - Set the secret and repo settings (docs/YAHOO_ROSTER_WORKFLOW.md), then run the workflow once from main.
 
 ## Suggested Next Step
-Open/update the PR from `fix/trade-vetoes-and-picks` if not already done, then request human/ChatGPT review of this packet.
+Open/update the PR from `feat/pending-trade-form` if not already done, then request human/ChatGPT review of this packet.
