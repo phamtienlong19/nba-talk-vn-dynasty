@@ -378,7 +378,7 @@ def build_report(outcome, obs, check, rec, dc, si, baseline, new_state, conflict
             drop, add = x["steps"][0], x["steps"][-1]
             L.append(f"- {x['player']}: dropped by **{x['from']}** {yt.pacific(drop['at'])} → added by **{x['to']}** {yt.pacific(add['at'])}")
     if d.get("trades"):
-        L += ["", "## Trades Yahoo processed, recorded in the ledger as COMPLETED (the owner merges this PR)", ""]
+        L += ["", "## Trades Yahoo processed, recorded in the ledger as COMPLETED", ""]
         for t in d["trades"]:
             L.append(f"- {yt.pacific(t['at'])}: " + "; ".join(f"{a['name']} {si['shorts'][a['from']]} → {si['shorts'][a['to']]}" for a in t["assets"])
                      + (f" — also in the trade, picks for the commissioner to reconcile: {'; '.join(t['picks'])}" if t.get("picks") else ""))
