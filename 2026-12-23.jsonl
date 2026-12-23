@@ -80,3 +80,6 @@
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:21:45Z","p":"6720","n":"Peyton Watson","team":"franchise-03","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:29:45Z","p":"6581","n":"Neemias Queta","team":"franchise-03","slot":"C","st":null,"g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:41:45Z","p":"5640","n":"Jakob Poeltl","team":"franchise-16","slot":"IL","st":"O","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:53:45Z","p":"6513","n":"Jalen Green","team":"franchise-03","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:53:45Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"Util","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:53:45Z","p":"4622","n":"Jrue Holiday","team":"franchise-03","slot":"SG","st":null,"g":null,"pos":["PG","SG"]}
