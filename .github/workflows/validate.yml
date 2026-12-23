@@ -8,9 +8,11 @@ on:
   pull_request:
   workflow_dispatch:                 # lets the Heal Generated Conflicts workflow start the checks on a branch it pushed (built-in-token pushes start none)
 
+# A pull request's older run is superseded by its newer push. On main every push keeps its own run: the bots merge several PRs minutes apart, and a
+# superseded run ended "cancelled" (a red X on main although nothing failed).
 concurrency:
-  group: validate-${{ github.ref }}
-  cancel-in-progress: true
+  group: validate-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
