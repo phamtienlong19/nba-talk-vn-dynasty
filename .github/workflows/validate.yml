@@ -1,7 +1,8 @@
 name: validate
 
-# Pull requests are checked on Linux only; main (after a merge) is also checked on macOS. A push to a PR branch is covered by the
-# pull_request trigger, so `push` is limited to main. A newer push cancels the run it supersedes.
+# Everything is checked on Linux only. A macOS leg on main was dropped 2026-12-24: GitHub often had no macOS runner, so the job waited 15 minutes and
+# ended "cancelled" (a red X on main with Linux green) after most bot merges. A push to a PR branch is covered by the
+# pull_request trigger, so `push` is limited to main.
 on:
   push:
     branches: [main]
@@ -18,7 +19,7 @@ jobs:
   validate:
     strategy:
       matrix:
-        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest","macos-latest"]') }}
+        os: ["ubuntu-latest"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
