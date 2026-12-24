@@ -119,3 +119,26 @@
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T03:10:53Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"BN","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T03:10:53Z","p":"5069","n":"Draymond Green","team":"franchise-09","slot":"C","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T05:15:27Z","p":"6014","n":"Luka Dončić","team":"franchise-09","slot":"SG","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6218","n":"Kevin Porter Jr.","team":"franchise-10","slot":"G","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"10287","n":"Zach Edey","team":"franchise-10","slot":"Util","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5473","n":"Devin Booker","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6226","n":"Daniel Gafford","team":"franchise-10","slot":"C","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6219","n":"Nic Claxton","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"10296","n":"Zaccharie Risacher","team":"franchise-02","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6163","n":"Zion Williamson","team":"franchise-02","slot":"PF","st":"O","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"10466","n":"Carter Bryant","team":"franchise-16","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6015","n":"Jaren Jackson Jr.","team":"franchise-16","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6398","n":"Onyeka Okongwu","team":"franchise-16","slot":"BN","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"10294","n":"Alex Sarr","team":"franchise-16","slot":"FC","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5826","n":"Donovan Mitchell","team":"franchise-16","slot":"Util","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5660","n":"Dejounte Murray","team":"franchise-16","slot":"G","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6572","n":"Santi Aldama","team":"franchise-16","slot":"PF","st":null,"g":null,"pos":["PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"4614","n":"DeMar DeRozan","team":"franchise-09","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5747","n":"Derrick Jones Jr.","team":"franchise-09","slot":"FC","st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6513","n":"Jalen Green","team":"franchise-03","slot":"SG","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"4622","n":"Jrue Holiday","team":"franchise-03","slot":"Util","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6413","n":"Tyrese Maxey","team":"franchise-13","slot":"BN","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5637","n":"Buddy Hield","team":"franchise-13","slot":"G","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"6499","n":"Naji Marshall","team":"franchise-13","slot":"PF","st":"O","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T07:59:57Z","p":"5840","n":"Kyle Kuzma","team":"franchise-13","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
