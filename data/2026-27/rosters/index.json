@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "current": "snapshots/RS-2026-12-24-3864ef30.json",
+  "current": "snapshots/RS-2026-12-24-f0e25e03.json",
   "history": [
     {
       "snapshotId": "RS-2026-10-14-DRAFT-NIGHT",
@@ -765,6 +765,15 @@
       "digest": "3864ef300aa626747d5e0a55f669ea742bb86986f556ae0e9a56f745d7cd45c3",
       "action": "COMMIT",
       "previous": "snapshots/RS-2026-12-24-9b204582.json"
+    },
+    {
+      "snapshotId": "RS-2026-12-24-f0e25e03",
+      "file": "snapshots/RS-2026-12-24-f0e25e03.json",
+      "verifiedAt": "2026-12-24T17:27:04Z",
+      "source": "Yahoo Fantasy league 85092 team pages, read-only http capture at 2026-12-24T17:27:04Z",
+      "digest": "f0e25e0308a9232e3c81d48a7144de2c90d4a30f72ccb3b1c7ae8842de873984",
+      "action": "COMMIT",
+      "previous": "snapshots/RS-2026-12-24-3864ef30.json"
     }
   ]
 }
