@@ -89,3 +89,7 @@
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:13:45Z","p":"6219","n":"Nic Claxton","team":"franchise-10","slot":"C","st":null,"g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:17:45Z","p":"6709","n":"Jake LaRavia","team":"franchise-15","slot":"F","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:17:45Z","p":"6165","n":"RJ Barrett","team":"franchise-15","slot":"BN","st":null,"g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:21:46Z","p":"6580","n":"Ayo Dosunmu","team":"franchise-07","slot":"PG","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:21:46Z","p":"6401","n":"Deni Avdija","team":"franchise-07","slot":"SG","st":null,"g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:21:46Z","p":"10496","n":"Maxime Raynaud","team":"franchise-07","slot":"FC","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:21:46Z","p":"6175","n":"Tyler Herro","team":"franchise-07","slot":"BN","st":"O","g":null,"pos":["PG","SG"]}
