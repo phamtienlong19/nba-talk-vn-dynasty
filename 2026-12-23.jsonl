@@ -84,3 +84,6 @@
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:53:45Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"Util","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-23T23:53:45Z","p":"4622","n":"Jrue Holiday","team":"franchise-03","slot":"SG","st":null,"g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:09:45Z","p":"10465","n":"Cedric Coward","team":"franchise-01","slot":"Util","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:13:45Z","p":"6568","n":"Bones Hyland","team":"franchise-15","slot":"BN","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:13:45Z","p":"5663","n":"Ivica Zubac","team":"franchise-10","slot":"BN","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-23","capturedAt":"2026-12-24T00:13:45Z","p":"6219","n":"Nic Claxton","team":"franchise-10","slot":"C","st":null,"g":null,"pos":["C"]}
