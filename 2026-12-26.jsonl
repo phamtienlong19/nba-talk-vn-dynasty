@@ -97,3 +97,5 @@
 {"kind":"state","date":"2026-12-26","capturedAt":"2026-12-27T00:55:53Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"G","st":"P","g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-26","capturedAt":"2026-12-27T01:11:53Z","p":"6218","n":"Kevin Porter Jr.","team":"franchise-10","slot":"G","st":"Q","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2026-12-26","capturedAt":"2026-12-27T01:11:53Z","p":"6014","n":"Luka Dončić","team":"franchise-09","slot":"BN","st":"D","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-26","capturedAt":"2026-12-27T01:31:53Z","p":"6028","n":"Donte DiVincenzo","team":"franchise-01","slot":"BN","st":"O","g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2026-12-26","capturedAt":"2026-12-27T01:31:53Z","p":"5832","n":"John Collins","team":"franchise-09","slot":"PF","st":"Q","g":null,"pos":["PF","C"]}
