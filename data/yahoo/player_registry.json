@@ -315,7 +315,7 @@
    "playerId": "10108",
    "playerKey": "478.p.10108",
    "name": "Amen Thompson",
-   "nbaTeam": "ORL",
+   "nbaTeam": "HOU",
    "displayPosition": "PG,SG,SF",
    "eligiblePositions": [
     "PG",
@@ -725,8 +725,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 23.0,
    "oRank": 45,
@@ -871,8 +870,7 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 18.0,
    "oRank": 54,
@@ -1684,8 +1682,7 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 4.0,
    "oRank": 105,
@@ -1797,8 +1794,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 3.0,
    "oRank": 112,
@@ -1911,8 +1907,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 1.0,
    "oRank": 119,
@@ -2219,8 +2214,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 138,
@@ -2548,8 +2542,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 3.0,
    "oRank": 158,
@@ -3002,8 +2995,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 187,
@@ -4982,8 +4974,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 309,
@@ -6479,8 +6470,7 @@
     "SF",
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 401,
@@ -7012,8 +7002,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 435,
@@ -9578,5 +9567,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-27T07:25:08Z"
+ "metadataRefreshedAt": "2026-12-27T16:23:03Z"
 }
