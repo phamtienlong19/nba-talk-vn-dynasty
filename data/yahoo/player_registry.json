@@ -57,7 +57,8 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 57.0,
    "oRank": 4,
@@ -314,7 +315,7 @@
    "playerId": "10108",
    "playerKey": "478.p.10108",
    "name": "Amen Thompson",
-   "nbaTeam": "HOU",
+   "nbaTeam": "ORL",
    "displayPosition": "PG,SG,SF",
    "eligiblePositions": [
     "PG",
@@ -1096,8 +1097,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 16.0,
    "oRank": 68,
@@ -1368,8 +1368,7 @@
    "eligiblePositions": [
     "PF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 10.0,
    "oRank": 85,
@@ -1654,7 +1653,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 5.0,
    "oRank": 103,
@@ -1684,7 +1684,8 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 4.0,
    "oRank": 105,
@@ -1954,8 +1955,7 @@
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 2.0,
    "oRank": 122,
@@ -2003,8 +2003,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 125,
@@ -3115,7 +3114,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 194,
@@ -3149,7 +3149,8 @@
     "G",
     "SF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 196,
@@ -5668,7 +5669,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 351,
@@ -6471,7 +6473,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 401,
@@ -7215,7 +7218,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 448,
@@ -9568,5 +9572,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-26T20:59:06Z"
+ "metadataRefreshedAt": "2026-12-27T00:57:07Z"
 }
