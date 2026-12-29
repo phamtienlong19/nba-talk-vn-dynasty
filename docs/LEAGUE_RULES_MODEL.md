@@ -105,7 +105,8 @@ in order from the 16-seed toward the 8-seed (worst draft position first):
 - Trade Tank: NOW-value gap may widen to ~30–50%; only for teams that
   are mathematically out of playoff contention (Games Back vs. seed 8
   exceeding weeks-remaining-to-PO); one sell-NOW/buy-FUTURE trade per
-  eligible tanker; must occur ≥2 weeks before the trade deadline;
+  eligible tanker; only inside a Trade Tank window (2026-12-29 change
+  below; the rules document said ≥2 weeks before the trade deadline);
   O4S/serious injury changes how NOW/FUTURE are read for that player.
 - Trade evaluation (fairness, tank-intent, injury discounting) is
   **commissioner review**, not an automatic approval — see
@@ -204,3 +205,11 @@ the current authoritative numbers.
    (the worst four records in the published Yahoo standings; a projection, not a lottery result). Recorded in `config/trade_rules.json`
    (`picks.protectedTop`); `scripts/trade_checker.py` and the page's port block a protected pick and send the others to commissioner review.
    The Trade Tank eligibility of the team itself is still not checked.
+
+## Rule change by the commissioner (relayed by the league owner, 2026-12-29)
+
+**Trade Tank runs in fixed windows.** Open Jan 25-31 and Feb 11-18, 2027, both ends included; closed at all other times. Feb 1-10 is normal trades
+only. The trade deadline stays Feb 18. This replaces "at least 2 weeks before the deadline" (cutoff Feb 4). The Jan 25-31 week is an extra one the
+commissioner may still drop: it is its own entry in `config/trade_rules.json` (`yahoo.tankWindows`). Outside a window the trade checker blocks
+next season's picks; inside one they go to commissioner review. Open question for the commissioner: one Trade Tank trade per team in total, or one
+per window (the tool still says one per team).

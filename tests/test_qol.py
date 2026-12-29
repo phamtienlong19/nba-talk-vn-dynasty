@@ -66,13 +66,15 @@ class TestQol(unittest.TestCase):
         self.assertIn("Trade Tank eligibility", r["ne"])
         self.assertIn("LEGAL means the automated rules pass, not that the trade is approved", r["ne"])
 
-    def test_the_calendar_file_has_both_deadlines(self):
+    def test_the_calendar_file_has_the_trade_tank_windows_and_the_deadline(self):
         r = self.drive("""
           var OB=window.Blob;window.Blob=function(parts,o){R.ics=parts.join('');return new OB(parts,o);};URL.createObjectURL=function(){return 'blob:x';};
           R.chips=document.querySelectorAll('#chk .chk-cal .cal-d').length;
           document.getElementById('chk-ics').click();""")
-        self.assertEqual(r["chips"], 2)
+        self.assertEqual(r["chips"], 3)                                                           # two Trade Tank windows and the deadline
         rules = json.loads(re.search(r'id="league-data">(.*?)</script>', HTML, re.S).group(1).replace("<\\/", "</"))["trade"]["rules"]["yahoo"]
         self.assertIn("DTSTART;VALUE=DATE:" + rules["tradeEndDate"].replace("-", ""), r["ics"])
-        self.assertEqual(r["ics"].count("BEGIN:VEVENT"), 2)
+        self.assertEqual(r["ics"].count("BEGIN:VEVENT"), 3)
+        for w, after in zip(rules["tankWindows"], ("20270201", "20270219")):                      # an all-day event ends the day after its last day
+            self.assertIn("DTSTART;VALUE=DATE:%s\r\nDTEND;VALUE=DATE:%s" % (w["start"].replace("-", ""), after), r["ics"])
         self.assertTrue(r["ics"].startswith("BEGIN:VCALENDAR"))

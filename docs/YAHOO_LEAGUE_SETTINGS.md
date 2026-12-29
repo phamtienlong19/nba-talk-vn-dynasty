@@ -6,7 +6,7 @@ Only settings the tool depends on are kept; `config/trade_rules.json` (`yahoo`) 
 | Setting | Value | Used for |
 |---|---|---|
 | Roster positions | PG, SG, G, SF, PF, F, C, FC, Util, BN x3, IL x3 | 15 spots; 12 outside IL (9 + 3), 3 IL slots (trade checker slot rules) |
-| Trade End Date | February 18, 2027 | deadline rule; Trade Tank cutoff = 2 weeks earlier (Feb 4) |
+| Trade End Date | February 18, 2027 | deadline rule; the last Trade Tank window ends that day (`yahoo.tankWindows` in `config/trade_rules.json`) |
 | Allow Draft Pick Trades | Yes | pick moves in the Trade Machine |
 | Trade Review / Reject Time | Commissioner / 2 days | pending-period note |
 | Max Trades / Max Acquisitions | none / 7 per week (adds) | not enforced here |

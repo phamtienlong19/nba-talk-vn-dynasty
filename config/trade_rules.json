@@ -31,7 +31,7 @@
     "nextDraftYear": 2027,
     "maxYearsAhead": 1,
     "lockedRounds": [],
-    "source": "Dynasty-Rule-Oct-2025: 1st-round picks may only be traded in the pre-draft window (after keepers, before the draft) and only the current year's; next season's picks only inside a Trade Tank trade (2+ weeks before the deadline, eligible team); no picks beyond that. Updated 2026-11-12: 1st-round picks of the next draft are allowed inside a Trade Tank trade unless projected in the top 4 (protectedTop).",
+    "source": "Dynasty-Rule-Oct-2025: 1st-round picks may only be traded in the pre-draft window (after keepers, before the draft) and only the current year's; next season's picks only inside a Trade Tank trade (eligible team, inside a Trade Tank window: yahoo.tankWindows); no picks beyond that. Updated 2026-11-12: 1st-round picks of the next draft are allowed inside a Trade Tank trade unless projected in the top 4 (protectedTop).",
     "protectedTop": {
       "round": 1,
       "top": 4,
@@ -51,7 +51,11 @@
       "D"
     ],
     "tradeEndDate": "2027-02-18",
-    "tankCutoffDays": 14,
+    "tankWindows": [
+      {"start": "2027-01-25", "end": "2027-01-31", "note": "Extra week: remove this entry if the commissioner drops it."},
+      {"start": "2027-02-11", "end": "2027-02-18", "note": "Ends on the trade deadline."}
+    ],
+    "tankWindowsSource": "Commissioner rule change, relayed by the league owner, 2026-12-29: Trade Tank runs in fixed windows and is closed outside them (Feb 1-10: normal trades only). Replaces 'at least 2 weeks before the deadline' (cutoff Feb 4).",
     "source": "Yahoo league 85092 settings (owner paste, 2026-10-21): Roster Positions PG, SG, G, SF, PF, F, C, FC, Util, BN x3, IL x3 (= 15 spots); Trade End Date February 18, 2027; Allow Draft Pick Trades: Yes; Trade Review: Commissioner; Trade Reject Time: 2 days. IL-eligible statuses follow Yahoo's basketball IL rule (owner paste, 2026-10-30): only Out (O) and Out For Season (OFS) qualify; Probable, Questionable and Doubtful do not. INJ and SUSP are kept from the earlier inference (Yahoo's text does not mention them)."
   }
 }

@@ -741,7 +741,7 @@ class TestRenderedCards(unittest.TestCase):
         for f in worst:
             cases.append({"moves": [{"key": "2027-R1-" + f, "type": "pick", "from": f, "to": other}], "drops": [], "ils": []})
         cases.append({"moves": [{"key": "2027-R2-" + worst[0], "type": "pick", "from": worst[0], "to": other}], "drops": [], "ils": []})
-        nows = ["2026-10-21T12:00:00Z", "2026-12-31T00:00:00Z", "2027-02-10T00:00:00Z", "2027-03-01T00:00:00Z"]
+        nows = ["2026-10-21T12:00:00Z", "2027-01-28T00:00:00Z", "2026-12-31T00:00:00Z", "2027-01-31T23:00:00Z", "2027-02-10T00:00:00Z", "2027-02-11T00:00:00Z", "2027-03-01T00:00:00Z"]
         expect = [[tc.signature(tc.check_proposal(si, state, c["moves"], n, drops=c["drops"], ils=c.get("ils", []))) for c in cases] for n in nows]
         r = self._drive("var C=%s,N=%s,E=[];N.forEach(function(n){E.push(C.map(function(m){var x=NBA_NAV.check(m.moves,n,m.drops,m.ils||[]);"
                         "return {status:x.status,rules:x.rules.map(function(q){return [q.rule,q.team,q.level];}).sort(function(a,b){return a.join('|')<b.join('|')?-1:1;})};}));});R.out=E;"
@@ -838,7 +838,7 @@ class TestRenderedCards(unittest.TestCase):
           var res=NBA_NAV.check([{key:'2027-R1-franchise-05',type:'pick',from:'franchise-05',to:'franchise-01'}],'2026-12-31T00:00:00Z');
           R.r1Blocked=res.rules.some(function(x){return x.rule==='pick'&&x.level==='blocked'&&x.reason.indexOf('top 4')>=0;});
           var rows=col.querySelectorAll('.pickrow');rows[1].click();                      // a 2nd
-          var rev=document.querySelector('#chk .chk-r.review[data-rule="pick"]');R.r2Review=!!rev&&rev.textContent.indexOf('Trade Tank')>=0;
+          var rev=document.querySelector('#chk .chk-r[data-rule="pick"]');R.r2Row=!!rev&&rev.textContent.indexOf('Trade Tank')>=0;   // blocked or review, by today's date
           R.pickOut=q('#chk .chk-ol').length;R.url=location.search;
           R.slotsInSummary=q('#chk .chk-sc .ck').some(function(c){return c.textContent.indexOf('SLOTS')>=0;});
           // the injured list is its own group, and IL players carry an IL chip
@@ -852,7 +852,7 @@ class TestRenderedCards(unittest.TestCase):
         self.assertEqual(r["locked"], 0)
         self.assertTrue(any("Round 1" in x or "R1" in x for x in r["pickLabels"]), r["pickLabels"])
         self.assertTrue(r["r1Blocked"])
-        self.assertTrue(r["r2Review"])
+        self.assertTrue(r["r2Row"])
         self.assertEqual(r["pickOut"], 1)
         self.assertIn("check=", r["url"])
         self.assertTrue(r["slotsInSummary"])
