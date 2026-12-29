@@ -402,8 +402,7 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 31.0,
    "oRank": 25,
@@ -709,7 +708,8 @@
     "SF",
     "PF",
     "F",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 23.0,
    "oRank": 44,
@@ -719,7 +719,7 @@
    "playerId": "5007",
    "playerKey": "478.p.5007",
    "name": "Anthony Davis",
-   "nbaTeam": "WAS",
+   "nbaTeam": "GSW",
    "displayPosition": "PF,C",
    "eligiblePositions": [
     "PF",
@@ -998,7 +998,8 @@
     "PG",
     "SG",
     "G",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 17.0,
    "oRank": 62,
@@ -1077,8 +1078,7 @@
    "eligiblePositions": [
     "PG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 16.0,
    "oRank": 67,
@@ -1746,8 +1746,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 3.0,
    "oRank": 109,
@@ -1794,7 +1793,8 @@
     "PF",
     "F",
     "C",
-    "Util"
+    "Util",
+    "IL"
    ],
    "projectedAuctionValue": 3.0,
    "oRank": 112,
@@ -2194,14 +2194,13 @@
    "playerId": "5069",
    "playerKey": "478.p.5069",
    "name": "Draymond Green",
-   "nbaTeam": "GSW",
+   "nbaTeam": "WAS",
    "displayPosition": "PF,C",
    "eligiblePositions": [
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 137,
@@ -2444,7 +2443,7 @@
    "playerId": "5464",
    "playerKey": "478.p.5464",
    "name": "Kristaps Porziņģis",
-   "nbaTeam": "GSW",
+   "nbaTeam": "WAS",
    "displayPosition": "C",
    "eligiblePositions": [
     "C",
@@ -3289,8 +3288,7 @@
     "PF",
     "F",
     "C",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 205,
@@ -4199,7 +4197,7 @@
    "playerId": "6556",
    "playerKey": "478.p.6556",
    "name": "Moses Moody",
-   "nbaTeam": "GSW",
+   "nbaTeam": "WAS",
    "displayPosition": "SG,SF,PF",
    "eligiblePositions": [
     "SG",
@@ -4738,8 +4736,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 294,
@@ -5779,8 +5776,7 @@
     "G",
     "SF",
     "F",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 358,
@@ -7004,8 +7000,7 @@
     "PG",
     "SG",
     "G",
-    "Util",
-    "IL"
+    "Util"
    ],
    "projectedAuctionValue": 0.0,
    "oRank": 435,
@@ -9570,5 +9565,5 @@
    "headshotUrl": "https://s.yimg.com/iu/api/res/1.2/6E3CiTDckykS8Ar3_Zph3A--~C/YXBwaWQ9eXNwb3J0cztjaD0yMzM2O2NyPTE7Y3c9MTc5MDtkeD04NTc7ZHk9MDtmaT11bGNyb3A7aD02MDtxPTEwMDt3PTQ2/https://s.yimg.com/xe/i/us/sp/v/nba_cutout/players_l/10172023/6752.png"
   }
  ],
- "metadataRefreshedAt": "2026-12-29T13:44:38Z"
+ "metadataRefreshedAt": "2026-12-29T22:44:44Z"
 }
