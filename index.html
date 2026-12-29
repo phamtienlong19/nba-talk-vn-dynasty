@@ -1226,6 +1226,8 @@ body{background:var(--canvas);color:var(--text)}
 .viol-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#fdecef;color:#a1233a;font:800 10.5px/1.2 "Inter",Arial,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .viol{margin:0 0 4px;padding:10px 12px;border-radius:12px;background:#fdf3f5;border:1px solid #f4cdd5}.viol .tp-h{margin:0 0 6px;color:#a1233a}
 .viol-i b{font:800 12.5px "Inter",Arial,sans-serif;color:#7d1a2c}.viol-i p{margin:4px 0;font:500 12.5px/1.45 "Inter",Arial,sans-serif;color:var(--ink)}.viol-i small{display:block;margin-top:3px;font:500 11.5px/1.4 "Inter",Arial,sans-serif;color:var(--muted)}
+/* a warning is a record without points: amber, never the violation red */
+.viol-tag.warn{background:#fff3d6;color:#7a5200}.viol.warn{background:#fffaf0;border-color:#f0dcae}.viol.warn .tp-h,.viol-i.warn b{color:#7a5200}.viol-i+.viol-i{margin-top:12px}
 .tc-info.over::after{background:#c0392b}
 /* numbers read as data: heavier and ink-coloured wherever a sentence carries them (detail panel, Trade Machine) */
 .tp-l .num,.tp-r .num,.tp-cap .num,.chk-r .num,.chk-bar-t .num,.chk-cap-t .num,.chk-warn .num,.chk-sub .num,.yh-w .num,.chk-yh-n .num,.chk-fa .num,.chk-empty .num,.yh-p .num{font-weight:800!important;font-size:1.06em!important;color:var(--ink)}
@@ -3930,7 +3932,7 @@ function renderTeamCards(){
   if(mv.children.length){strip.appendChild(h("div",{class:"tp-h",text:"Moves"}));strip.appendChild(mv);}
   var vs=(D.violations||[]).filter(function(v){return v.team===t.id;});
   if(vs.length){strip.insertBefore(violNode(vs),strip.firstChild);var tmeta=card.querySelector(".team-meta");
-   if(tmeta)vs.forEach(function(v){tmeta.appendChild(h("span",{class:"viol-tag",title:v.label+", week "+v.week+": "+v.summary+" (recorded by the commissioner)",text:"⚑ "+v.label+" · W"+v.week}));});}
+   if(tmeta)vs.forEach(function(v){tmeta.appendChild(h("span",{class:"viol-tag"+(violWarn(v)?" warn":""),title:v.label+", week "+v.week+": "+v.summary+" (recorded by the commissioner)",text:"⚑ "+v.label+" · W"+v.week}));});}
   var head=card.querySelector("header");if(head)head.insertAdjacentElement("afterend",strip);
   /* the supplementary detail (status, payroll change, healthy payroll, roster limits, moves) sits behind one small button; its dot flags a limit that needs a look */
   if(head){var worst="",why=[];
@@ -5124,7 +5126,7 @@ function renderMePage(){
  locks.slice(0,5).forEach(function(x){kids.push(meRow(x.r.n,"tradable in "+x.l.days+" day"+(x.l.days>1?"s":""),"warn"));});if(locks.length>5)kids.push(meRow("…","+"+(locks.length-5)+" more locked"));
  chkDates().forEach(function(d){kids.push(meRow(d.label,shortDate(d.date)+" · "+meDays(d.date)));});
  var mvs=(D.violations||[]).filter(function(v){return v.team===f;});
- if(mvs.length)grid.appendChild(meCard("Commissioner record",null,null,mvs.map(function(v){return meRow(v.label+" · week "+v.week,v.summary,"bad");}),"viol-c"));
+ if(mvs.length)grid.appendChild(meCard("Commissioner record",null,null,mvs.map(function(v){return meRow(v.label+" · week "+v.week,v.summary,violWarn(v)?"warn":"bad");}),"viol-c"));
  grid.appendChild(meCard("Trades and cooldowns",function(){goTab("trade-lab","");},"Open Trade Lab",kids));
  /* live */
  var F=window.NBA_LIVE&&NBA_LIVE.source()==="live"?NBA_LIVE.feed():null,lk=[];
@@ -5241,10 +5243,11 @@ function plLogFill(sec,k,lv,all){   /* the day-by-day section: one plain line pe
  if(rows.length>PG_SHOW){var more=h("button",{type:"button",class:"plc-more",text:all?"Show the last "+PG_SHOW:"Show all "+rows.length+" games"});more.addEventListener("click",function(){plLogFill(sec,k,lv,!all);});sec.appendChild(more);}
  monoDigits(sec);}
 /* commissioner-recorded violations: the record as written, never a count or a verdict of ours */
+function violWarn(v){return v.kind==="TANK_WARNING";}
 function violNode(vs){
- var box=h("div",{class:"viol"},[h("div",{class:"tp-h",text:"Commissioner record"})]);
+ var box=h("div",{class:"viol"+(vs.every(violWarn)?" warn":"")},[h("div",{class:"tp-h",text:"Commissioner record"})]);
  vs.forEach(function(v){var ev=(v.evidence||[]).map(function(e){return shortDate(e.date)+": "+e.player+" in "+e.slot+(e.status?" ("+e.status+")":"");}).join(" · ");
-  box.appendChild(h("div",{class:"viol-i"},[h("b",{text:v.label+" · week "+v.week}),h("p",{text:v.summary+". "+v.detail}),ev?h("small",{text:"Evidence: "+ev}):null,
+  box.appendChild(h("div",{class:"viol-i"+(violWarn(v)?" warn":"")},[h("b",{text:v.label+" · week "+v.week}),h("p",{text:v.summary+". "+v.detail}),ev?h("small",{text:"Evidence: "+ev}):null,
    h("small",{text:v.priorWarnings||""}),h("small",{text:v.points==null?(v.pointsNote||"Points not set."):"Points: "+v.points})]));});
  return box;}
 /* ---------- COMMISSIONER: every fact waiting for review in one place, each with the time it was read. It states what the data shows; it never rules.
@@ -5266,7 +5269,7 @@ function cmData(){
  var rosterSrc=(feed?"Live rosters ":"Snapshot ")+cmTime(rosterAt),snapSrc="Snapshot "+cmTime(snapAt);
  var teams={};D.teams.forEach(function(t){teams[t.id]={id:t.id,items:[],notes:[]};});
  /* the commissioner's own record */
- (D.violations||[]).forEach(function(v){if(teams[v.team])teams[v.team].items.push({kind:"record",sev:"bad",v:v,text:v.label+" W"+v.week+": "+v.summary,fact:v.points==null?"Points not set":"Points: "+v.points,at:"Recorded by commissioner"});});
+ (D.violations||[]).forEach(function(v){if(teams[v.team])teams[v.team].items.push({kind:"record",sev:violWarn(v)?"warn":"bad",v:v,text:v.label+" W"+v.week+": "+v.summary,fact:violWarn(v)?"Warning, no points":v.points==null?"Points not set":"Points: "+v.points,at:"Recorded by commissioner"});});
  /* the lineup review: only what the engine kept; cleared cases are just counted */
  var F=window.NBA_LIVE&&NBA_LIVE.source()==="live"?NBA_LIVE.feed():null,RV=F&&F.lineupReview;
  if(RV)Object.keys(RV.teams).forEach(function(f){var tm=teams[f],t=RV.teams[f];if(!tm)return;
@@ -5323,7 +5326,7 @@ function cmRender(){
  var grid=h("div",{class:"me-g com-lg"});
  grid.appendChild(meCard("Trades waiting",null,null,d.trades.length||d.unreflected.length?d.trades.map(function(x){return meRow(x.label,x.status+(x.pending?" · unconfirmed":"")+" · "+x.participants.map(function(f){return T[f]?T[f].short:f;}).join(", "),"warn");}).concat(d.unreflected.map(function(id){return meRow(id,"not on Yahoo yet","warn");})):[meRow("Trades","none")]));
  grid.appendChild(meCard("Unverified Yahoo moves",null,null,d.moves.length?d.moves.map(function(m){return row(m.team,m.text,"warn");}):[meRow("Rosters",RF.feed?"none":"not loaded")]));
- var noPts=(D.violations||[]).filter(function(v){return v.points==null;}),open=d.unlinked.map(function(u){return row(u.team,u.n+": no Yahoo id");}).concat(noPts.map(function(v){return row(v.team,v.label+" W"+v.week+": no points","warn");}));
+ var noPts=(D.violations||[]).filter(function(v){return v.points==null&&!violWarn(v);}),open=d.unlinked.map(function(u){return row(u.team,u.n+": no Yahoo id");}).concat(noPts.map(function(v){return row(v.team,v.label+" W"+v.week+": no points","warn");}));
  grid.appendChild(meCard("Open items",null,null,open.length?open:[meRow("Record","none")]));
  var lockBox=h("details",{class:"com-cd"},[h("summary",{text:d.locks.length+" player"+(d.locks.length===1?"":"s")})].concat(d.locks.map(function(x){return row(x.team,x.n+": until "+shortDate(x.l.end.slice(0,10)));})));
  if(CM.open.locks)lockBox.open=true;lockBox.addEventListener("toggle",function(){CM.open.locks=lockBox.open;});
