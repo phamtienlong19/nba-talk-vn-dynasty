@@ -40,3 +40,5 @@
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T18:48:32Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"BN","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T18:48:32Z","p":"5069","n":"Draymond Green","team":"franchise-09","slot":"C","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T20:49:01Z","p":"6707","n":"Tari Eason","team":"franchise-06","slot":"SF","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T21:19:32Z","p":"5012","n":"Damian Lillard","team":"franchise-02","slot":"IL","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T21:19:32Z","p":"5602","n":"Jaylen Brown","team":"franchise-09","slot":"PF","st":"O","g":null,"pos":["SG","SF","PF"]}
