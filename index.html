@@ -4402,14 +4402,19 @@ function lockInfo(k,fid,nowIso){var at=chkAcq(k,fid);if(!at)return null;var end=
  return now<end?{at:at,end:end,days:Math.max(1,Math.ceil((Date.parse(end)-Date.parse(now))/864e5)),top:!!TKTOP[k]}:null;}
 /* checks the Trade Machine does not run: say so next to every verdict, so LEGAL is not read as "approved" */
 var CHK_NOT_CHECKED=["Trade Tank eligibility","bans from past cap violations","salary-drop restrictions"];
-function chkDates(){var end=TKL.yahoo.tradeEndDate,cut=new Date(Date.parse(end+"T00:00:00Z")-TKL.yahoo.tankCutoffDays*864e5).toISOString().slice(0,10);return [{id:"tank",label:"Trade Tank cutoff",date:cut},{id:"deadline",label:"Trade deadline",date:end}];}
+/* Trade Tank windows and the deadline; both ends of a window are inclusive */
+function chkDates(){var Y=TKL.yahoo;return Y.tankWindows.map(function(w){return {id:"tank",label:"Trade Tank",date:w.start,end:w.end};}).concat([{id:"deadline",label:"Trade deadline",date:Y.tradeEndDate,end:Y.tradeEndDate}]);}
+function chkSpan(d){return shortDate(d.date)+(d.end!==d.date?" to "+shortDate(d.end):"");}
+function chkWhen(d){var day=new Date().toISOString().slice(0,10);return day>d.end?"passed":day>=d.date&&d.end!==d.date?"open now":meDays(d.date);}
+function chkTank(day){var w=TKL.yahoo.tankWindows.slice().sort(function(a,b){return a.start<b.start?-1:1;});
+ return {open:w.filter(function(x){return x.start<=day&&day<=x.end;})[0]||null,next:w.filter(function(x){return x.start>day;})[0]||null};}
 function chkIcs(){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//NBA Talk VN Dynasty//EN","CALSCALE:GREGORIAN"],stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
- chkDates().forEach(function(d){var a=d.date.replace(/-/g,""),b=new Date(Date.parse(d.date+"T00:00:00Z")+864e5).toISOString().slice(0,10).replace(/-/g,"");
-  L.push("BEGIN:VEVENT","UID:"+d.id+"-"+a+"@nba-talk-vn-dynasty","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+b,"SUMMARY:NBA Talk VN Dynasty: "+d.label,"DESCRIPTION:"+(d.id==="tank"?"Last day for a Trade Tank trade (next season's picks).":"Last day to trade."),"END:VEVENT");});
+ chkDates().forEach(function(d){var a=d.date.replace(/-/g,""),b=new Date(Date.parse(d.end+"T00:00:00Z")+864e5).toISOString().slice(0,10).replace(/-/g,"");
+  L.push("BEGIN:VEVENT","UID:"+d.id+"-"+a+"@nba-talk-vn-dynasty","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+b,"SUMMARY:NBA Talk VN Dynasty: "+d.label,"DESCRIPTION:"+(d.id==="tank"?"Trade Tank window: next season's picks can only move in a Trade Tank trade.":"Last day to trade."),"END:VEVENT");});
  L.push("END:VCALENDAR");return L.join("\r\n");}
 function chkCalEl(){var now=new Date().toISOString().slice(0,10),box=h("div",{class:"chk-cal"});
- chkDates().forEach(function(d){var n=Math.round((Date.parse(d.date+"T00:00:00Z")-Date.parse(now+"T00:00:00Z"))/864e5);
-  box.appendChild(h("span",{class:"cal-d"+(n<0?" past":n<=14?" soon":""),title:d.date,text:d.label+" "+shortDate(d.date)+(n<0?" · passed":n===0?" · today":" · "+n+" day"+(n>1?"s":""))}));});
+ chkDates().forEach(function(d){var w=chkWhen(d),n=Math.round((Date.parse(d.date+"T00:00:00Z")-Date.parse(now+"T00:00:00Z"))/864e5);
+  box.appendChild(h("span",{class:"cal-d"+(w==="passed"?" past":n<=14?" soon":""),title:d.date+(d.end!==d.date?" to "+d.end:""),text:d.label+" "+chkSpan(d)+" · "+w}));});
  var b=h("button",{type:"button",class:"chk-btn",id:"chk-ics",text:"Add to calendar"});
  b.addEventListener("click",function(){try{var u=URL.createObjectURL(new Blob([chkIcs()],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download="nba-talk-dynasty-deadlines.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}catch(e){}});
  box.appendChild(b);return box;}
@@ -4497,15 +4502,15 @@ function chkRun(moves,now,drops,ils){
  moves.forEach(function(m){var at=chkAcq(m.key,m.from);if(!at)return;var top=!!TKTOP[m.key],days=TKL.cooldown[top?"daysTopRanked":"days"],end=chkEnd(at,days);
   if(now<end){held=true;var left=Math.ceil((Date.parse(end)-Date.parse(now))/864e5);row("cooldown","blocked",CHK_SRC.cool,name[m.key]+" can't be traded for "+left+" more day"+(left!==1?"s":"")+" (until "+end.slice(0,10)+"): "+T[m.from].short+" got him on "+at.slice(0,10)+" (held "+days+" days"+(top?", preseason top "+TKL.cooldown.topRankedCutoff:"")+").",T[m.from].short);}});
  if(!held)row("cooldown","ok",CHK_SRC.cool,"No player in this trade is inside a cooldown.");
- var endD=TKL.yahoo.tradeEndDate,cutD=new Date(Date.parse(endD+"T00:00:00Z")-TKL.yahoo.tankCutoffDays*864e5).toISOString().slice(0,10);
+ var endD=TKL.yahoo.tradeEndDate,TW=chkTank(now.slice(0,10));
  if(now.slice(0,10)>endD)row("deadline","blocked",CHK_SRC.dead,"The trade deadline passed on "+endD+": no trades after that date.");
  else row("deadline","ok",CHK_SRC.dead,"Before the trade deadline ("+endD+").");
  var PRT=TKL.picks.protectedTop,PRJ=chkProjected();
  pm.forEach(function(m){var p=TKP[m.key],who=T[m.from].short,pos=PRJ[p.f];
   if(PRT&&p.r===PRT.round&&pos!=null&&pos<=PRT.top)row("pick","blocked",CHK_SRC.pick,chkPickName(m.key)+" is projected to land in the top "+PRT.top+" (pick "+pos+", from "+T[p.f].short+"'s record): a 1st-round pick can only be traded in a Trade Tank trade when it is not projected in the top "+PRT.top+". This follows the standings and can change.",who);
   else if(TKL.picks.lockedRounds.indexOf(p.r)>=0)row("pick","blocked",CHK_SRC.pick,chkPickName(m.key)+" is a 1st-round pick: it can't be traded in-season. 1st-round picks only move in the pre-draft window (after keepers, before the draft), and only the current year's.",who);
-  else if(now.slice(0,10)>cutD)row("pick","blocked",CHK_SRC.pick,chkPickName(m.key)+" is next season's pick: it can only move in a Trade Tank trade, which must be at least 2 weeks before the deadline. The last day was "+cutD+".",who);
-  else row("pick","review",CHK_SRC.pick,chkPickName(m.key)+" is next season's pick: it can only be traded inside a Trade Tank trade (team out of playoff contention, at least 2 weeks before the deadline, one per team). Eligibility isn't checked here."+(PRT&&p.r===PRT.round?(pos!=null?" Projected pick "+pos+", outside the top "+PRT.top+".":" Its place in the top "+PRT.top+" can't be projected yet (no published standings)."):""),who);});
+  else if(!TW.open)row("pick","blocked",CHK_SRC.pick,chkPickName(m.key)+" is next season's pick: it can only move in a Trade Tank trade, and Trade Tank is closed on "+now.slice(0,10)+". "+(TW.next?"The next window is "+TW.next.start+" to "+TW.next.end+".":"No window is left this season."),who);
+  else row("pick","review",CHK_SRC.pick,chkPickName(m.key)+" is next season's pick: it can only be traded inside a Trade Tank trade (open "+TW.open.start+" to "+TW.open.end+"; team out of playoff contention, one per team). Eligibility isn't checked here."+(PRT&&p.r===PRT.round?(pos!=null?" Projected pick "+pos+", outside the top "+PRT.top+".":" Its place in the top "+PRT.top+" can't be projected yet (no published standings)."):""),who);});
  row("pending","info",CHK_SRC.pend,TKL.pendingDays+"-day pending period; Yahoo trade review is the commissioner (2 days to reject) and a veto needs 7 of 16 team votes. Whether the trade is acceptable is the commissioner's call.");
  row("tank","info",CHK_SRC.tank,"Not checked here: Trade Tank eligibility (needs the standings) and trade bans from earlier cap violations.");
  var rank={ok:0,info:1,review:2,blocked:3},top=R.reduce(function(a,r){return rank[r.level]>a?rank[r.level]:a;},0);
@@ -5124,7 +5129,7 @@ function renderMePage(){
  if(!tr.length)kids.push(meRow("Trades this season","none recorded"));
  var locks=tm.roster.map(function(r){return {r:r,l:lockInfo(r.k,f)};}).filter(function(x){return x.l;}).sort(function(a,b){return a.l.days-b.l.days;});
  locks.slice(0,5).forEach(function(x){kids.push(meRow(x.r.n,"tradable in "+x.l.days+" day"+(x.l.days>1?"s":""),"warn"));});if(locks.length>5)kids.push(meRow("…","+"+(locks.length-5)+" more locked"));
- chkDates().forEach(function(d){kids.push(meRow(d.label,shortDate(d.date)+" · "+meDays(d.date)));});
+ chkDates().forEach(function(d){kids.push(meRow(d.label,chkSpan(d)+" · "+chkWhen(d)));});
  var mvs=(D.violations||[]).filter(function(v){return v.team===f;});
  if(mvs.length)grid.appendChild(meCard("Commissioner record",null,null,mvs.map(function(v){return meRow(v.label+" · week "+v.week,v.summary,violWarn(v)?"warn":"bad");}),"viol-c"));
  grid.appendChild(meCard("Trades and cooldowns",function(){goTab("trade-lab","");},"Open Trade Lab",kids));

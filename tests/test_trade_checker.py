@@ -12,6 +12,7 @@ import season_state as ss  # noqa: E402
 import trade_checker as tc  # noqa: E402
 
 LATER = "2026-12-31T00:00:00Z"   # past every cooldown, before the Feb 18, 2027 deadline
+TANK_OPEN = "2027-01-28T12:00:00Z"   # inside the first Trade Tank window
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 
@@ -293,13 +294,13 @@ class TradeChecker(unittest.TestCase):
             self.assertIn("top 4", row["reason"])
             self.assertIn(f"pick {proj[f]}", row["reason"])
         f = safe[0]                                                                      # the best-placed non-protected pick: projected 5th
-        r = self.verdict([{**self._pk(1, f), "from": f, "to": top4[0]}])
+        r = self.verdict([{**self._pk(1, f), "from": f, "to": top4[0]}], TANK_OPEN)
         row = [x for x in r["rules"] if x["rule"] == "pick"][0]
         self.assertEqual(row["level"], "review")
         self.assertIn("Trade Tank", row["reason"])
         self.assertIn("outside the top 4", row["reason"])
         for rnd in (2, 3):                                                               # later rounds are not protected, even from a top-4 team
-            r = self.verdict([{**self._pk(rnd, top4[0]), "from": top4[0], "to": other}])
+            r = self.verdict([{**self._pk(rnd, top4[0]), "from": top4[0], "to": other}], TANK_OPEN)
             self.assertEqual([x["level"] for x in r["rules"] if x["rule"] == "pick"], ["review"])
 
     def test_without_published_standings_a_first_round_pick_goes_to_review_and_says_it_cannot_be_projected(self):
@@ -307,7 +308,7 @@ class TradeChecker(unittest.TestCase):
         orig = tc.projected_picks
         tc.projected_picks = lambda si: {}
         try:
-            r = self.verdict([{**self._pk(1, a), "from": a, "to": b}])
+            r = self.verdict([{**self._pk(1, a), "from": a, "to": b}], TANK_OPEN)
         finally:
             tc.projected_picks = orig
         row = [x for x in r["rules"] if x["rule"] == "pick"][0]
@@ -323,7 +324,7 @@ class TradeChecker(unittest.TestCase):
 
     def test_picks_do_not_change_payroll_or_roster_counts(self):
         a, b = sorted(self.si["franchises"])[:2]
-        res = self.verdict([{**self._pk(3, a), "from": a, "to": b}, {**self._pk(3, b), "from": b, "to": a}])
+        res = self.verdict([{**self._pk(3, a), "from": a, "to": b}, {**self._pk(3, b), "from": b, "to": a}], TANK_OPEN)
         for x in res["rules"]:
             if x["rule"] == "cap":
                 self.assertEqual(x["before"], x["after"])
@@ -367,7 +368,7 @@ class TradeChecker(unittest.TestCase):
         res = self.verdict([{"key": give, "from": g, "to": f}], ils=many)
         self.assertTrue(any(x["rule"] == "slots" and "IL slots" in x["reason"] for x in res["rules"]))
 
-    def test_deadline_and_trade_tank_cutoff(self):
+    def test_deadline_and_trade_tank_windows(self):
         a, b = sorted(self.si["franchises"])[:2]
         ra, rb = ss.ranked_roster(self.si, self.state, a)[-1]["k"], ss.ranked_roster(self.si, self.state, b)[-1]["k"]
         swap = [{"key": ra, "from": a, "to": b}, {"key": rb, "from": b, "to": a}]
@@ -376,8 +377,20 @@ class TradeChecker(unittest.TestCase):
         self.assertEqual(late["status"], "BLOCKED")
         self.assertEqual([x["level"] for x in late["rules"] if x["rule"] == "deadline"], ["blocked"])
         pick = [{**self._pk(2, a), "from": a, "to": b}]
-        self.assertEqual([x["level"] for x in self.verdict(pick, "2027-02-04T12:00:00Z")["rules"] if x["rule"] == "pick"], ["review"])
-        self.assertEqual([x["level"] for x in self.verdict(pick, "2027-02-05T00:00:00Z")["rules"] if x["rule"] == "pick"], ["blocked"])
+        row = lambda day: next(x for x in self.verdict(pick, day + "T12:00:00Z")["rules"] if x["rule"] == "pick")
+        for day, level in (("2027-01-24", "blocked"), ("2027-01-25", "review"), ("2027-01-31", "review"), ("2027-02-01", "blocked"), ("2027-02-10", "blocked"),
+                           ("2027-02-11", "review"), ("2027-02-18", "review"), ("2027-02-19", "blocked")):
+            self.assertEqual(row(day)["level"], level, day)
+        self.assertIn("next window is 2027-01-25 to 2027-01-31", row("2026-12-30")["reason"])
+        self.assertIn("next window is 2027-02-11 to 2027-02-18", row("2027-02-01")["reason"])
+        self.assertIn("No window is left", row("2027-02-19")["reason"])
+        self.assertIn("open 2027-01-25 to 2027-01-31", row("2027-01-28")["reason"])
+
+    def test_the_trade_tank_windows_are_ordered_and_end_by_the_deadline(self):
+        y = self.rules["yahoo"]
+        days = [d for w in y["tankWindows"] for d in (w["start"], w["end"])]
+        self.assertEqual(days, sorted(set(days)))
+        self.assertLessEqual(days[-1], y["tradeEndDate"])
 
     def test_checking_never_changes_state(self):
         before = json.dumps(self.state, sort_keys=True, default=str)
