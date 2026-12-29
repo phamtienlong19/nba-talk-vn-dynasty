@@ -1,10 +1,7 @@
-# Roster refresh failed READY->red: tests pinned to the ledger (2026-12-22)
+# Commissioner update: tank warnings and a cancelled trade (2026-12-29)
 
-The roster update recorded a processed Maxfixe / DonTrick trade (20 Dec) as designed, but the run's own gate failed on tests that hard-coded
-the list of completed trades (`test_league_state_data`, `test_season_ops`, `test_scenario_rendering`), so no PR opened for 1.5 days (issue #362).
-
-- Those three assertions now read the completed trades from `season_transactions.json`.
-- Report heading no longer says the owner merges the PR (it merges itself).
-
-Checked: dry run on live Yahoo in a scratch worktree is READY (the trade recorded, 11 IL moves); `./validate.sh` and the full suite on that caught-up
-data pass after this fix (1 failing group before it, now 0). Targeted tests + validate on this branch.
+- New record kind `TANK_WARNING` (`scripts/violations.py`): never carries points, shown in amber, not listed as waiting for points.
+- Three warnings in `data/2026-27/violations.json`: HCMC weeks 8 and 9, Dũng week 9. `detail` is the commissioner's statement (and Dũng's reply);
+  `evidence` is only slots and statuses from the lineup log.
+- `PROP-2026-009` (George + Mitchell for Harden) recorded VOID: vetoed on Yahoo 28 Dec 02:49 PT, cancelled by the commissioner. No ownership or cooldown effect.
+- Next, separate PR: the Trade Tank windows (Jan 25-31, Feb 11-18).

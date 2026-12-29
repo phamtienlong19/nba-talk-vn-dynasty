@@ -20,6 +20,68 @@
       "status": "RECORDED",
       "recordedAt": "2026-11-12T00:00:00Z",
       "source": "League owner in chat, 2026-11-12: HCMC kept Jalen Johnson in IL in week 3 although he was healthy, despite previous warnings."
+    },
+    {
+      "id": "VIOL-2026-002",
+      "franchiseId": "franchise-05",
+      "kind": "TANK_WARNING",
+      "week": 8,
+      "summary": "Injured players left off the injured list",
+      "detail": "The commissioner's statement: several injured players were not on the injured list (IL), so on some days a healthy player sat on the bench of a full roster and on others a streaming spot was given up. Called minor, and HCMC still won the week, so a warning only.",
+      "evidence": [
+        {"date": "2026-12-12", "player": "Terrence Shannon Jr.", "playerKey": "478.p.10280", "slot": "F", "status": "Out from 3:49 pm PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-12; no game data in the log that day"},
+        {"date": "2026-12-12", "player": "Jalen Johnson", "playerKey": "478.p.6562", "slot": "PF", "status": "Out from 8:10 pm PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-12; no game data in the log that day"},
+        {"date": "2026-12-13", "player": "Jalen Johnson", "playerKey": "478.p.6562", "slot": "BN", "status": "Out, Q from 8:02 am to 4:12 pm PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-13; no game data in the log that day"}
+      ],
+      "priorWarnings": null,
+      "points": null,
+      "pointsNote": "Warning only, no points (commissioner).",
+      "status": "RECORDED",
+      "recordedAt": "2026-12-29T00:00:00Z",
+      "source": "League commissioner chat, relayed by the league owner, 2026-12-29."
+    },
+    {
+      "id": "VIOL-2026-003",
+      "franchiseId": "franchise-05",
+      "kind": "TANK_WARNING",
+      "week": 9,
+      "summary": "Injured players in the starting lineup on some days",
+      "detail": "The commissioner's statement: the injured players were on the injured list (IL) this week, but on some days an injured player started while a healthy one sat on the bench. A warning only.",
+      "evidence": [
+        {"date": "2026-12-14", "player": "Terrence Shannon Jr.", "playerKey": "478.p.10280", "slot": "G", "status": "Out from 10:50 am PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-14; no game data in the log that day"},
+        {"date": "2026-12-14", "player": "Jalen Johnson", "playerKey": "478.p.6562", "slot": "FC", "status": "Out", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-14; no game data in the log that day"},
+        {"date": "2026-12-15", "player": "Jalen Johnson", "playerKey": "478.p.6562", "slot": "FC", "status": "Out", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-15; no game data in the log that day"},
+        {"date": "2026-12-15", "player": "Darryn Peterson", "playerKey": "478.p.10590", "slot": "Util", "status": "Out from 9:33 am PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-15; no game data in the log that day"},
+        {"date": "2026-12-16", "player": "Terrence Shannon Jr.", "playerKey": "478.p.10280", "slot": "G", "status": "Out from 11:20 am PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-16; no game data in the log that day"},
+        {"date": "2026-12-16", "player": "Darryn Peterson", "playerKey": "478.p.10590", "slot": "Util", "status": "Out", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-16; no game data in the log that day"},
+        {"date": "2026-12-17", "player": "Jalen Johnson", "playerKey": "478.p.6562", "slot": "SF", "status": "Out", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-17; no game data in the log that day"},
+        {"date": "2026-12-17", "player": "Terrence Shannon Jr.", "playerKey": "478.p.10280", "slot": "G", "status": "Out", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-17; no game data in the log that day"},
+        {"date": "2026-12-17", "player": "Darryn Peterson", "playerKey": "478.p.10590", "slot": "Util", "status": "Out", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-17; no game data in the log that day"},
+        {"date": "2026-12-18", "player": "Egor Dëmin", "playerKey": "478.p.10445", "slot": "Util", "status": "Out from 2:45 pm PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-18; no game data in the log that day"}
+      ],
+      "priorWarnings": null,
+      "points": null,
+      "pointsNote": "Warning only, no points (commissioner).",
+      "status": "RECORDED",
+      "recordedAt": "2026-12-29T00:00:00Z",
+      "source": "League commissioner chat, relayed by the league owner, 2026-12-29."
+    },
+    {
+      "id": "VIOL-2026-004",
+      "franchiseId": "franchise-06",
+      "kind": "TANK_WARNING",
+      "week": 9,
+      "summary": "Lineup not set on some days",
+      "detail": "The commissioner's statement: the lineup was not set one day early in the week, after a reminder had been sent, and again on later days, and Jalen Brunson was benched on a full roster. The commissioner said a penalty would be warranted, kept it to a warning because the team won, and said one more day means a penalty. The manager disputes the count: only one day was forgotten, and the week was won 6-3.",
+      "evidence": [
+        {"date": "2026-12-20", "player": "Jalen Brunson", "playerKey": "478.p.6044", "slot": "BN", "status": "no status from 7:50 am PT, Out from 2:47 pm PT", "game": null, "source": "Lineup log (Yahoo team page reads), 2026-12-20; no game data in the log that day"}
+      ],
+      "priorWarnings": null,
+      "points": null,
+      "pointsNote": "Warning only, no points (commissioner).",
+      "status": "RECORDED",
+      "recordedAt": "2026-12-29T00:00:00Z",
+      "source": "League commissioner chat, relayed by the league owner, 2026-12-29."
     }
   ]
 }

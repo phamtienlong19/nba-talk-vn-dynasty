@@ -660,6 +660,22 @@ class TestLongConThinhTradeCompleted(unittest.TestCase):
         self.assertEqual(ss.season_state(self.si)["activeTradeIds"].count("PROP-2026-003"), 1)
 
 
+class TestCancelledHardenTrade(unittest.TestCase):
+    """PROP-2026-009 was vetoed on Yahoo and cancelled by the commissioner (2026-12-29): kept for history, it moves nobody."""
+
+    def test_it_is_void_and_has_no_effect(self):
+        import trade_checker as tc
+        si = ss.load_season(ls.load_inputs())
+        t = next(t for t in si["seasonTxns"] if t["txnId"] == "PROP-2026-009")
+        self.assertEqual(t["status"], "VOID")
+        self.assertEqual({(a["name"], a["to"]) for a in t["assets"]},
+                         {("Kyshawn George", "franchise-16"), ("Ajay Mitchell", "franchise-16"), ("James Harden", "franchise-12")})
+        without = dict(si, seasonTxns=[x for x in si["seasonTxns"] if x is not t])
+        self.assertEqual(tc.acquisitions(si), tc.acquisitions(without))                    # no cooldown starts
+        self.assertEqual(ss.season_state(si)["playerOwner"], ss.season_state(without)["playerOwner"])
+        self.assertNotIn("PROP-2026-009", [x["txnId"] for x in ss.selectable(si)])
+
+
 class TestInjuryStatusPartition(unittest.TestCase):
     def test_out_and_soft_statuses_never_overlap(self):
         """Yahoo's codes fall into out / soft / anything else; an unknown or new code is never assumed out (nor hidden)."""

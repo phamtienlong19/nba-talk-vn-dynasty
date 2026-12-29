@@ -1,6 +1,6 @@
 # Review Packet
 
-Generated: 2026-12-22T01:51:51Z
+Generated: 2026-12-29T14:31:59Z
 
 ## Task
 Active Task
@@ -9,8 +9,8 @@ Active Task
 READY_FOR_REVIEW
 
 ## Git
-Branch: fix/ledger-pinned-tests
-Commit: d1b3148
+Branch: data/commissioner-tank-warnings
+Commit: a5ad97a
 Base: main
 Working tree: dirty
 
@@ -27,14 +27,12 @@ Fingerprint: FRESH
 
 ## Changes
 ```
- tests/test_league_state_data.py | 13 ++++++++-----
- tests/test_season_ops.py        |  3 ++-
- 2 files changed, 10 insertions(+), 6 deletions(-)
+
 ```
 
 ## Validation
 - site validation: PASS
-- tests: PASS (named run, 195 ran, 2 skipped, at d1b3148 with uncommitted changes)
+- tests: PASS (named run, 112 ran, 0 skipped, at a5ad97a with uncommitted changes)
 - Yahoo refresh: last local snapshot: draft_analysis_2026-10-05T032730Z.json
 - live HTTP: OK
 
@@ -44,18 +42,15 @@ Cap snapshot: 131-178
 Yahoo source timestamp: 2026-10-05T03:27:30Z
 
 ## Files Changed
-- tests/test_league_state_data.py
-- tests/test_season_ops.py
+(none)
 
 ## Issues
-- New manual workflow `Update Yahoo Rosters` (`.github/workflows/update-yahoo-rosters.yml`), authorised by the owner on 2026-10-20 (this replaces the earlier "no Yahoo credentials in Actions" rule for this one workflow). Setup, run and failure guide: `docs/YAHOO_ROSTER_WORKFLOW.md`.
-- It has NOT been run on GitHub yet (it needs the `YAHOO_STORAGE_STATE` secret and two repo settings). Logic is tested locally; see the PR for exactly what was and was not exercised.
-- Lineup-slot moves (bench <-> active) are treated as "no material change": 102 players moved on 2026-10-20 alone, they affect nothing, and a PR per lineup change would be noise. IL moves and status changes are material.
-- Live cross-check on 2026-10-20: no metadata drift, no ineligible slots, IL labels intact, payroll matches. Flags for the commissioner: Porziņģis (BN), Strus (Util) and Harris (PF) are listed Out but not on IL; DHA is short at PG; HCMC, TT and Thịnh have 6 single-position players.
+- The lineup log has no game or lock records from 2026-12-07 on (cause unknown, not fixed here), so the evidence cannot show whether a benched player had a game, or a status at tip-off.
+- Dũng week 9: the log shows Brunson moved to the bench on Dec 20 with no injury status, then listed Out about seven hours later. It confirms nothing else in the statement.
 
 ## Decisions Required
 
-- Set the secret and repo settings (docs/YAHOO_ROSTER_WORKFLOW.md), then run the workflow once from main.
+- HCMC week 9: the statement says the injured players were on IL. The log shows only Edwards on IL until Dec 18, with Johnson, Shannon and Peterson listed Out in other slots on Dec 14-17. Confirm the wording, or whether the weeks were mixed up, before merging.
 
 ## Suggested Next Step
-Open/update the PR from `fix/ledger-pinned-tests` if not already done, then request human/ChatGPT review of this packet.
+Open/update the PR from `data/commissioner-tank-warnings` if not already done, then request human/ChatGPT review of this packet.

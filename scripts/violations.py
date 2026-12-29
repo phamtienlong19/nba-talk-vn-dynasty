@@ -14,7 +14,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "2026-27", "violations.json")
-KINDS = {"TANK_VIOLATION": "Tank violation"}
+KINDS = {"TANK_VIOLATION": "Tank violation", "TANK_WARNING": "Tank warning"}
 STATUSES = ("RECORDED", "WITHDRAWN")
 
 
@@ -43,6 +43,8 @@ def load(franchise_ids, path=PATH) -> list:
             raise ViolationError("%s: week must be 1-20" % where)
         if v.get("points") is not None and not (isinstance(v["points"], int) and v["points"] >= 0):
             raise ViolationError("%s: points must be null or a whole number" % where)
+        if v["kind"] == "TANK_WARNING" and v.get("points") is not None:
+            raise ViolationError("%s: a warning carries no points" % where)
         for e in v.get("evidence") or []:
             try:
                 datetime.date.fromisoformat(e["date"])

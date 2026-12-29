@@ -474,6 +474,55 @@
         }
       ],
       "effectiveAt": "2026-12-20T11:58:00Z"
+    },
+    {
+      "txnId": "PROP-2026-009",
+      "type": "TRADE",
+      "status": "VOID",
+      "label": "SUP FAM ↔ TT",
+      "participants": [
+        "franchise-12",
+        "franchise-16"
+      ],
+      "assets": [
+        {
+          "type": "player",
+          "playerKey": "478.p.10272",
+          "name": "Kyshawn George",
+          "from": "franchise-12",
+          "to": "franchise-16"
+        },
+        {
+          "type": "player",
+          "playerKey": "478.p.10304",
+          "name": "Ajay Mitchell",
+          "from": "franchise-12",
+          "to": "franchise-16"
+        },
+        {
+          "type": "player",
+          "playerKey": "478.p.4563",
+          "name": "James Harden",
+          "from": "franchise-16",
+          "to": "franchise-12"
+        }
+      ],
+      "recordedAt": "2026-12-29T00:00:00Z",
+      "directionCheck": {
+        "status": "VERIFIED",
+        "described": "Kyshawn George and Ajay Mitchell to TT; James Harden to sup fam",
+        "verified": "Yahoo's public transaction log lists the vetoed trade in these directions, and roster snapshot RS-2026-12-29-b9e94233 still has George and Mitchell on sup fam (franchise-12) and Harden on TT (franchise-16)."
+      },
+      "note": "Cancelled by the commissioner for now, to be redone in the Trade Tank phase; the reason given was the two players' current value. Vetoed on Yahoo, 28 Dec 2026. Never applied.",
+      "source": "League commissioner chat, relayed by the league owner, 2026-12-29; Yahoo public transaction log (read-only, read 2026-12-29).",
+      "statusHistory": [
+        {
+          "status": "VOID",
+          "at": "2026-12-28T10:49:00Z",
+          "by": "Yahoo transaction log",
+          "note": "Vetoed: Yahoo's public transaction log shows 'Vetoed Trade' for all three players, 28 Dec 02:49 PT (read 2026-12-29). Cancelled by the commissioner (relayed 2026-12-29). Nothing was applied."
+        }
+      ]
     }
   ]
 }
