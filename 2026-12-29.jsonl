@@ -34,3 +34,6 @@
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T17:48:32Z","p":"10470","n":"Kobe Sanders","team":"franchise-13","slot":"FC","st":null,"g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T17:48:32Z","p":"10313","n":"Oso Ighodaro","team":"franchise-13","slot":null,"st":null,"g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T18:03:32Z","p":"10623","n":"Baba Miller","team":"franchise-01","slot":"PF","st":"P","g":null,"pos":["PF"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T18:18:32Z","p":"5602","n":"Jaylen Brown","team":"franchise-09","slot":"PF","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T18:18:32Z","p":"5832","n":"John Collins","team":"franchise-09","slot":"BN","st":"O","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T18:18:32Z","p":"6734","n":"Ryan Rollins","team":"franchise-14","slot":"PG","st":"O","g":null,"pos":["PG","SG"]}
