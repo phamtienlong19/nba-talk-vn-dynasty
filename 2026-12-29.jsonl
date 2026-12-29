@@ -22,3 +22,6 @@
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T10:46:19Z","p":"5769","n":"Lauri Markkanen","team":"franchise-06","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T11:46:19Z","p":"6408","n":"Isaiah Stewart","team":"franchise-15","slot":"Util","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T11:46:19Z","p":"10391","n":"Jamison Battle","team":"franchise-15","slot":null,"st":null,"g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T15:32:28Z","p":"5069","n":"Draymond Green","team":"franchise-09","slot":"C","st":"P","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T15:32:28Z","p":"4245","n":"Al Horford","team":"franchise-09","slot":"BN","st":"P","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-29","capturedAt":"2026-12-29T15:32:28Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"G","st":"Q","g":null,"pos":["PG"]}
