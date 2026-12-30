@@ -1,6 +1,6 @@
 {
   "note": "Yahoo standings snapshots. `current` is the one the site shows; every earlier snapshot is kept.",
-  "current": "snapshots/ST-20261229T085900Z-8015fe23.json",
+  "current": "snapshots/ST-20261230T083900Z-929e5b63.json",
   "history": [
     {
       "snapshotId": "ST-20261020T032209Z-7c49a8e0",
@@ -389,6 +389,15 @@
       "digest": "8015fe238471168c8b86e8f1b852f21114c11a2021ba749b49b53901a579deb4",
       "action": "IMPORT",
       "previous": "snapshots/ST-20261228T084200Z-fae86b7f.json"
+    },
+    {
+      "snapshotId": "ST-20261230T083900Z-929e5b63",
+      "file": "snapshots/ST-20261230T083900Z-929e5b63.json",
+      "sourceUpdatedAt": "2026-12-30T08:39:00Z",
+      "capturedAt": "2026-12-30T16:55:50Z",
+      "digest": "929e5b63b97f16977215351b3d7c59959ef2d39dd89b30f9bd0919f418e1ab30",
+      "action": "IMPORT",
+      "previous": "snapshots/ST-20261229T085900Z-8015fe23.json"
     }
   ]
 }
