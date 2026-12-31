@@ -81,3 +81,6 @@
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T19:51:48Z","p":"5765","n":"Jayson Tatum","team":"franchise-01","slot":"PF","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T19:51:48Z","p":"6733","n":"Moussa Diabaté","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T19:51:48Z","p":"10623","n":"Baba Miller","team":"franchise-01","slot":"IL","st":"O","g":null,"pos":["PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T20:22:20Z","p":"5836","n":"OG Anunoby","team":"franchise-04","slot":"F","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T20:22:20Z","p":"6044","n":"Jalen Brunson","team":"franchise-06","slot":"PG","st":"Q","g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T20:22:20Z","p":"6037","n":"Landry Shamet","team":"franchise-13","slot":"G","st":"O","g":null,"pos":["SG","SF"]}
