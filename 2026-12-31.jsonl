@@ -19,3 +19,15 @@
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:03:40Z","p":"5765","n":"Jayson Tatum","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:03:40Z","p":"10465","n":"Cedric Coward","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:03:40Z","p":"6595","n":"Charles Bassey","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"5727","n":"Fred VanVleet","team":"franchise-02","slot":"G","st":"Q","g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"6170","n":"Jaxson Hayes","team":"franchise-15","slot":"BN","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"6025","n":"Michael Porter Jr.","team":"franchise-06","slot":"IL","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"6707","n":"Tari Eason","team":"franchise-06","slot":"IL","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"IL","st":"Q","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"6417","n":"Immanuel Quickley","team":"franchise-05","slot":"BN","st":"Q","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"5294","n":"Joel Embiid","team":"franchise-07","slot":"BN","st":"Q","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"10449","n":"Will Riley","team":"franchise-16","slot":"SF","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"6411","n":"Saddiq Bey","team":"franchise-14","slot":"SF","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"4244","n":"Kevin Durant","team":"franchise-14","slot":"BN","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"3704","n":"LeBron James","team":"franchise-14","slot":"BN","st":"Q","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"IL","st":"Q","g":null,"pos":["PG"]}
