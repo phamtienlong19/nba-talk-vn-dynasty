@@ -33,3 +33,7 @@
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T09:18:40Z","p":"4612","n":"Stephen Curry","team":"franchise-14","slot":"IL","st":"Q","g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T10:19:24Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"BN","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T10:19:24Z","p":"10272","n":"Kyshawn George","team":"franchise-12","slot":"IL","st":"O","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T12:19:56Z","p":"10333","n":"Jamal Shead","team":"franchise-09","slot":"BN","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T12:19:56Z","p":"6014","n":"Luka Dončić","team":"franchise-09","slot":"G","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T12:19:56Z","p":"6548","n":"Josh Giddey","team":"franchise-09","slot":"BN","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T12:19:56Z","p":"5161","n":"CJ McCollum","team":"franchise-09","slot":"PG","st":null,"g":null,"pos":["PG","SG"]}
