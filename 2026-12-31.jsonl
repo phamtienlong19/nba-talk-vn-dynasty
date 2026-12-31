@@ -62,3 +62,8 @@
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:06:10Z","p":"10277","n":"Baylor Scheierman","team":"franchise-13","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:06:10Z","p":"6413","n":"Tyrese Maxey","team":"franchise-13","slot":"BN","st":null,"g":null,"pos":["PG"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:06:10Z","p":"5840","n":"Kyle Kuzma","team":"franchise-13","slot":"IL","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:21:09Z","p":"5727","n":"Fred VanVleet","team":"franchise-02","slot":"G","st":"P","g":null,"pos":["PG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:21:09Z","p":"6166","n":"De'Andre Hunter","team":"franchise-07","slot":"F","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:21:09Z","p":"5294","n":"Joel Embiid","team":"franchise-07","slot":"BN","st":"P","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:21:09Z","p":"4244","n":"Kevin Durant","team":"franchise-14","slot":"BN","st":"P","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2026-12-31T18:21:09Z","p":"3704","n":"LeBron James","team":"franchise-14","slot":"BN","st":"P","g":null,"pos":["SF","PF"]}
