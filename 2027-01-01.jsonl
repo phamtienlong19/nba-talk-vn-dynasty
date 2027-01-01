@@ -49,3 +49,5 @@
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T18:20:44Z","p":"10623","n":"Baba Miller","team":"franchise-01","slot":"IL","st":"O","g":null,"pos":["PF"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T19:20:44Z","p":"5765","n":"Jayson Tatum","team":"franchise-01","slot":"PF","st":"O","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T19:20:44Z","p":"6047","n":"Mitchell Robinson","team":"franchise-14","slot":"C","st":"O","g":null,"pos":["C"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T20:21:07Z","p":"6733","n":"Moussa Diabaté","team":"franchise-01","slot":"PF","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T20:21:07Z","p":"5765","n":"Jayson Tatum","team":"franchise-01","slot":"IL","st":"O","g":null,"pos":["SF","PF"]}
