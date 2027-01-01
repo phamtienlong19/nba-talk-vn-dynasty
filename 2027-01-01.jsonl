@@ -45,3 +45,5 @@
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T17:05:17Z","p":"5007","n":"Anthony Davis","team":"franchise-12","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T17:35:17Z","p":"10290","n":"Stephon Castle","team":"franchise-12","slot":"SF","st":"O","g":null,"pos":["PG","SG","SF"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T17:35:17Z","p":"6754","n":"Julian Champagnie","team":"franchise-09","slot":"SF","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T18:20:44Z","p":"6167","n":"Darius Garland","team":"franchise-04","slot":"PG","st":"O","g":null,"pos":["PG"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-01T18:20:44Z","p":"10623","n":"Baba Miller","team":"franchise-01","slot":"IL","st":"O","g":null,"pos":["PF"]}
