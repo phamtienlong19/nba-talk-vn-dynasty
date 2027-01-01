@@ -111,3 +111,5 @@
 {"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T00:28:42Z","p":"6577","n":"Herbert Jones","team":"franchise-15","slot":null,"st":"O","g":null,"pos":["SG","SF"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T00:12:42Z","p":"6170","n":"Jaxson Hayes","team":"franchise-15","slot":null,"st":"O","g":null,"pos":["C"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T00:56:43Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"F","st":"Q","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T01:16:43Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"F","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T01:16:43Z","p":"5660","n":"Dejounte Murray","team":"franchise-16","slot":"PG","st":"O","g":null,"pos":["PG","SG"]}
