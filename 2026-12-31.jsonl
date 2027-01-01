@@ -113,3 +113,6 @@
 {"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T00:56:43Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"F","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T01:16:43Z","p":"5642","n":"Domantas Sabonis","team":"franchise-03","slot":"F","st":null,"g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T01:16:43Z","p":"5660","n":"Dejounte Murray","team":"franchise-16","slot":"PG","st":"O","g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T03:33:52Z","p":"5658","n":"Pascal Siakam","team":"franchise-10","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T03:33:52Z","p":"6226","n":"Daniel Gafford","team":"franchise-10","slot":"IL","st":"D","g":null,"pos":["C"]}
+{"kind":"state","date":"2026-12-31","capturedAt":"2027-01-01T03:33:52Z","p":"10586","n":"Sergio De Larrea","team":"franchise-10","slot":null,"st":null,"g":null,"pos":["PG"]}
