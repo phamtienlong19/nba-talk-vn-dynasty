@@ -23,3 +23,7 @@
 {"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:16:14Z","p":"6175","n":"Tyler Herro","team":"franchise-07","slot":"BN","st":null,"g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:16:14Z","p":"5601","n":"Brandon Ingram","team":"franchise-07","slot":"BN","st":null,"g":null,"pos":["SG","SF","PF"]}
 {"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:16:14Z","p":"10592","n":"Cameron Boozer","team":"franchise-07","slot":"BN","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:31:13Z","p":"10468","n":"Cooper Flagg","team":"franchise-12","slot":"SG","st":"Q","g":null,"pos":["SG","SF","PF"]}
+{"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:31:13Z","p":"10517","n":"Myron Gardner","team":"franchise-12","slot":"Util","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:31:13Z","p":"10288","n":"Reed Sheppard","team":"franchise-12","slot":"BN","st":null,"g":null,"pos":["PG","SG"]}
+{"kind":"state","date":"2027-01-02","capturedAt":"2027-01-02T09:31:13Z","p":"10570","n":"Allen Graves","team":"franchise-12","slot":null,"st":null,"g":null,"pos":["PF"]}
