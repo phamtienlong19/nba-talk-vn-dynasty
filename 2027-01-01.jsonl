@@ -77,3 +77,4 @@
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:03:27Z","p":"6450","n":"Paul Reed","team":"franchise-12","slot":"C","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:11:27Z","p":"5636","n":"Kris Dunn","team":"franchise-04","slot":"SG","st":"O","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:31:28Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"PF","st":"Q","g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:43:28Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"PF","st":null,"g":null,"pos":["PF","C"]}
