@@ -78,3 +78,7 @@
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:11:27Z","p":"5636","n":"Kris Dunn","team":"franchise-04","slot":"SG","st":"O","g":null,"pos":["PG","SG"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:31:28Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"PF","st":"Q","g":null,"pos":["PF","C"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T02:43:28Z","p":"10443","n":"Collin Murray-Boyles","team":"franchise-12","slot":"PF","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T03:47:52Z","p":"6696","n":"Bennedict Mathurin","team":"franchise-01","slot":"BN","st":null,"g":null,"pos":["SG","SF"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T03:47:52Z","p":"5747","n":"Derrick Jones Jr.","team":"franchise-09","slot":"F","st":"O","g":null,"pos":["SF","PF"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T03:47:52Z","p":"5827","n":"Bam Adebayo","team":"franchise-09","slot":"C","st":null,"g":null,"pos":["PF","C"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T03:47:52Z","p":"5161","n":"CJ McCollum","team":"franchise-09","slot":"Util","st":null,"g":null,"pos":["PG","SG"]}
