@@ -67,3 +67,6 @@
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T00:02:59Z","p":"10468","n":"Cooper Flagg","team":"franchise-12","slot":"IL","st":"O","g":null,"pos":["SG","SF","PF"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T00:10:59Z","p":"6275","n":"Caleb Martin","team":"franchise-11","slot":"SF","st":"O","g":null,"pos":["SF","PF"]}
 {"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T00:10:59Z","p":"6226","n":"Daniel Gafford","team":"franchise-10","slot":"IL","st":"O","g":null,"pos":["C"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T00:31:00Z","p":"10574","n":"Kingston Flemings","team":"franchise-12","slot":"BN","st":null,"g":null,"pos":["PG"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T00:31:00Z","p":"10570","n":"Allen Graves","team":"franchise-12","slot":"Util","st":null,"g":null,"pos":["PF"]}
+{"kind":"state","date":"2027-01-01","capturedAt":"2027-01-02T00:31:00Z","p":"10573","n":"Bennett Stirtz","team":"franchise-12","slot":null,"st":null,"g":null,"pos":["PG"]}
